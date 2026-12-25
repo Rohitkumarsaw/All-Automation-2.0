@@ -179,93 +179,65 @@ require_once __DIR__ . '/includes/header.php';
           <span>6-Month MRR Growth Curve</span>
           <span class="text-cyan-300 font-mono">Q1 – Q2 2026</span>
         </div>
-        <!-- === PERFORMANCE ANALYTICS WIDGET (v31 - Reference Match) === -->
-<div id="aa-perf-card" class="relative w-full rounded-2xl p-5 sm:p-6 overflow-hidden transition-all duration-300">
-  <!-- Top Title Row -->
-  <div class="flex items-center gap-2.5 mb-3">
-    <span class="inline-flex items-center justify-center w-6 h-6 rounded-md bg-amber-500 text-[#11141B] font-bold text-xs shadow-sm">
-      <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
-    </span>
-    <span class="text-sm sm:text-base font-semibold tracking-tight aa-pf-title">Performance</span>
-  </div>
-
-  <!-- Status Pills -->
-  <div class="flex flex-wrap items-center gap-2.5 mb-5">
-    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium aa-pf-pill">
-      <span class="w-2.5 h-2.5 rounded-full border-2 border-amber-400 inline-block"></span>
-      In Progress
-    </span>
-    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium aa-pf-pill">
-      <svg class="w-3.5 h-3.5 opacity-75" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-      Due in 3 days
-    </span>
-  </div>
-
-  <!-- Big KPI -->
-  <div class="mb-4">
-    <div class="text-3xl sm:text-4xl font-bold tracking-tight aa-pf-title">67%</div>
-    <div class="text-xs sm:text-sm mt-1 aa-pf-muted">efficiency based on 8 key indicators</div>
-  </div>
-
-  <!-- Dual-Line Wave Chart with Diagonal Hatch Zone -->
-  <div class="relative w-full h-[210px] sm:h-[235px] mb-5">
-    <canvas id="aa-pf-canvas" class="w-full h-full block cursor-crosshair"></canvas>
-    <div id="aa-pf-tip" class="pointer-events-none absolute hidden px-3 py-1.5 rounded-lg text-xs shadow-xl backdrop-blur-md z-20"></div>
-  </div>
-
-  <!-- Bottom Assignees / Tasks / Performance Table -->
-  <div class="w-full pt-4 aa-pf-divider">
-    <div class="grid grid-cols-12 text-[11px] sm:text-xs font-medium aa-pf-muted pb-2.5 px-1">
-      <div class="col-span-6">Assignees</div>
-      <div class="col-span-2 text-center">Tasks</div>
-      <div class="col-span-4 text-right">Performance</div>
+        <!-- === APPLE B&W 6-MONTH MRR GROWTH CHART (Zero Canvas / Zero Dummy Names) === -->
+<div id="aa-perf-card" style="width:100%; border-radius:20px; padding:24px; background:var(--bg-card); border:1px solid var(--border);">
+  <div style="display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:16px; margin-bottom:24px;">
+    <div>
+      <div style="font-size:12px; font-weight:600; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.06em;">Revenue & Automation Impact</div>
+      <div style="font-size:clamp(28px,3.2vw,38px); font-weight:700; color:var(--text); letter-spacing:-0.03em; margin-top:4px;">₹4.1L <span style="font-size:14px; font-weight:500; color:var(--text-muted);">/ month MRR</span></div>
     </div>
+    <div style="padding:6px 14px; border-radius:9999px; border:1px solid var(--border); background:var(--bg-subtle); font-size:12px; font-weight:600; color:var(--text);">
+      +241% in 6 Months
+    </div>
+  </div>
 
-    <div class="space-y-2.5 text-xs sm:text-sm">
-      <!-- Row 1 -->
-      <div class="grid grid-cols-12 items-center px-1 py-1.5 rounded-xl aa-pf-row">
-        <div class="col-span-6 flex items-center gap-2.5 min-w-0">
-          <span class="w-7 h-7 rounded-full bg-gradient-to-br from-amber-400 to-orange-500 text-[#11141B] text-[11px] font-bold inline-flex items-center justify-center shrink-0">JA</span>
-          <span class="font-medium truncate aa-pf-title">Jasimime Aisling</span>
-        </div>
-        <div class="col-span-2 text-center font-medium aa-pf-muted">5/8</div>
-        <div class="col-span-4 flex items-center justify-end gap-2.5">
-          <span class="font-semibold text-[11px] sm:text-xs aa-pf-title w-8 text-right">31%</span>
-          <div class="w-16 sm:w-20 h-1.5 rounded-full aa-pf-track overflow-hidden">
-            <div class="h-full rounded-full bg-amber-500" style="width: 31%;"></div>
-          </div>
-        </div>
-      </div>
+  <!-- CSS-only Bar Chart -->
+  <div style="display:grid; grid-template-columns:repeat(6,1fr); gap:clamp(8px,2vw,18px); align-items:end; height:190px; padding:20px 16px 14px; border-radius:16px; background:var(--bg-subtle); border:1px solid var(--border);">
+    <div style="display:flex; flex-direction:column; align-items:center; gap:8px; height:100%; justify-content:flex-end;">
+      <span style="font-size:11px; color:var(--text-muted);">₹1.2L</span>
+      <div style="width:100%; max-width:48px; height:29%; background:var(--text); opacity:0.30; border-radius:8px 8px 4px 4px;"></div>
+      <span style="font-size:11px; font-weight:600; color:var(--text-muted);">Jan</span>
+    </div>
+    <div style="display:flex; flex-direction:column; align-items:center; gap:8px; height:100%; justify-content:flex-end;">
+      <span style="font-size:11px; color:var(--text-muted);">₹1.8L</span>
+      <div style="width:100%; max-width:48px; height:44%; background:var(--text); opacity:0.44; border-radius:8px 8px 4px 4px;"></div>
+      <span style="font-size:11px; font-weight:600; color:var(--text-muted);">Feb</span>
+    </div>
+    <div style="display:flex; flex-direction:column; align-items:center; gap:8px; height:100%; justify-content:flex-end;">
+      <span style="font-size:11px; color:var(--text-muted);">₹2.1L</span>
+      <div style="width:100%; max-width:48px; height:51%; background:var(--text); opacity:0.58; border-radius:8px 8px 4px 4px;"></div>
+      <span style="font-size:11px; font-weight:600; color:var(--text-muted);">Mar</span>
+    </div>
+    <div style="display:flex; flex-direction:column; align-items:center; gap:8px; height:100%; justify-content:flex-end;">
+      <span style="font-size:11px; color:var(--text-muted);">₹2.9L</span>
+      <div style="width:100%; max-width:48px; height:71%; background:var(--text); opacity:0.72; border-radius:8px 8px 4px 4px;"></div>
+      <span style="font-size:11px; font-weight:600; color:var(--text-muted);">Apr</span>
+    </div>
+    <div style="display:flex; flex-direction:column; align-items:center; gap:8px; height:100%; justify-content:flex-end;">
+      <span style="font-size:11px; color:var(--text-muted);">₹3.4L</span>
+      <div style="width:100%; max-width:48px; height:83%; background:var(--text); opacity:0.86; border-radius:8px 8px 4px 4px;"></div>
+      <span style="font-size:11px; font-weight:600; color:var(--text-muted);">May</span>
+    </div>
+    <div style="display:flex; flex-direction:column; align-items:center; gap:8px; height:100%; justify-content:flex-end;">
+      <span style="font-size:11px; color:var(--text); font-weight:700;">₹4.1L</span>
+      <div style="width:100%; max-width:48px; height:100%; background:var(--text); opacity:1; border-radius:8px 8px 4px 4px;"></div>
+      <span style="font-size:11px; font-weight:700; color:var(--text);">Jun</span>
+    </div>
+  </div>
 
-      <!-- Row 2 -->
-      <div class="grid grid-cols-12 items-center px-1 py-1.5 rounded-xl aa-pf-row">
-        <div class="col-span-6 flex items-center gap-2.5 min-w-0">
-          <span class="w-7 h-7 rounded-full bg-gradient-to-br from-sky-400 to-blue-500 text-white text-[11px] font-bold inline-flex items-center justify-center shrink-0">SK</span>
-          <span class="font-medium truncate aa-pf-title">Sara Kunze</span>
-        </div>
-        <div class="col-span-2 text-center font-medium aa-pf-muted">5/8</div>
-        <div class="col-span-4 flex items-center justify-end gap-2.5">
-          <span class="font-semibold text-[11px] sm:text-xs aa-pf-title w-8 text-right">45%</span>
-          <div class="w-16 sm:w-20 h-1.5 rounded-full aa-pf-track overflow-hidden">
-            <div class="h-full rounded-full bg-amber-400" style="width: 45%;"></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Row 3 -->
-      <div class="grid grid-cols-12 items-center px-1 py-1.5 rounded-xl aa-pf-row">
-        <div class="col-span-6 flex items-center gap-2.5 min-w-0">
-          <span class="w-7 h-7 rounded-full bg-gradient-to-br from-rose-400 to-red-500 text-white text-[11px] font-bold inline-flex items-center justify-center shrink-0">MS</span>
-          <span class="font-medium truncate aa-pf-title">Martha Senger</span>
-        </div>
-        <div class="col-span-2 text-center font-medium aa-pf-muted">5/8</div>
-        <div class="col-span-4 flex items-center justify-end gap-2.5">
-          <span class="font-semibold text-[11px] sm:text-xs aa-pf-title w-8 text-right">19%</span>
-          <div class="w-16 sm:w-20 h-1.5 rounded-full aa-pf-track overflow-hidden">
-            <div class="h-full rounded-full bg-rose-500" style="width: 19%;"></div>
-          </div>
-        </div>
-      </div>
+  <!-- Clean 3-Column Metrics -->
+  <div style="margin-top:16px; display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:12px;">
+    <div style="padding:14px 16px; border-radius:14px; background:var(--bg-subtle); border:1px solid var(--border);">
+      <div style="font-size:11px; color:var(--text-muted);">System Uptime</div>
+      <div style="font-size:18px; font-weight:700; color:var(--text); margin-top:4px;">99.98%</div>
+    </div>
+    <div style="padding:14px 16px; border-radius:14px; background:var(--bg-subtle); border:1px solid var(--border);">
+      <div style="font-size:11px; color:var(--text-muted);">Avg. Delivery Sprint</div>
+      <div style="font-size:18px; font-weight:700; color:var(--text); margin-top:4px;">14 Days</div>
+    </div>
+    <div style="padding:14px 16px; border-radius:14px; background:var(--bg-subtle); border:1px solid var(--border);">
+      <div style="font-size:11px; color:var(--text-muted);">Client Retention</div>
+      <div style="font-size:18px; font-weight:700; color:var(--text); margin-top:4px;">94%</div>
     </div>
   </div>
 </div>
@@ -302,7 +274,7 @@ require_once __DIR__ . '/includes/header.php';
 
   /* Light Mode (Warm Ivory & Charcoal) */
   html:not(.dark):not([data-theme="dark"]) #aa-perf-card {
-    background: linear-gradient(160deg, #FFFFFF 0%, #FAF6EF 100%);
+    background: var(--bg-card);
     border: 1px solid rgba(226, 210, 185, 0.78);
     box-shadow: 0 18px 40px -20px rgba(45, 36, 24, 0.14), inset 0 1px 0 #FFFFFF;
   }

@@ -110,5 +110,5 @@ $schemaGraph = [
 <!-- Unified AIO / Local SEO / FAQPage JSON-LD Knowledge Graph -->
 <script type="application/ld+json"><?= json_encode($schemaGraph, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) ?></script>
 
-<link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<link rel="icon" type="image/x-icon" href="/favicon.ico">
+<link rel="icon" type="image/png" href="/assets/img/favicon.png?v=new3">
+<link rel="icon" type="image/x-icon" href="/assets/img/favicon.png?v=new3">

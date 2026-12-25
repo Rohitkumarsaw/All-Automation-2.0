@@ -16,85 +16,16 @@ if (!isset($PAGE_TITLE)) $PAGE_TITLE = $SITE_NAME . ' — Automation & Custom We
     tailwind.config = { darkMode: 'class' };
   </script>
   <link rel="stylesheet" href="/assets/css/style.css?v=1797664087">
-    <link rel="icon" type="image/png" href="/assets/img/favicon.png?v=1797664552">
-  <link rel="shortcut icon" type="image/png" href="/assets/img/favicon.png?v=1797664552">
-<style id="aa-light-contrast-fix">
-  /* 1) Light mode: saare dark text classes ko crisp dark banao */
-  html:not([data-theme="dark"]):not(.dark) .text-white,
-  html[data-theme="light"] .text-white {
-    color: #0f172a !important;
-  }
-  html:not([data-theme="dark"]):not(.dark) .text-slate-100,
-  html:not([data-theme="dark"]):not(.dark) .text-slate-200,
-  html:not([data-theme="dark"]):not(.dark) .text-slate-300,
-  html:not([data-theme="dark"]):not(.dark) .text-slate-400,
-  html[data-theme="light"] .text-slate-300,
-  html[data-theme="light"] .text-slate-400 {
-    color: #334155 !important;
-  }
-
-  /* 2) Light mode: koi bhi dark slate/zinc/neutral card ya gradient card ko clean white frosted banao */
-  html:not([data-theme="dark"]):not(.dark) [class*="bg-slate-8"],
-  html:not([data-theme="dark"]):not(.dark) [class*="bg-slate-9"],
-  html:not([data-theme="dark"]):not(.dark) [class*="bg-zinc-9"],
-  html:not([data-theme="dark"]):not(.dark) [class*="bg-gray-9"],
-  html:not([data-theme="dark"]):not(.dark) [class*="bg-black"],
-  html:not([data-theme="dark"]):not(.dark) .bg-white\/5,
-  html:not([data-theme="dark"]):not(.dark) .bg-white\/10,
-  html[data-theme="light"] [class*="bg-slate-9"],
-  html:not([data-theme="dark"]):not(.dark) [class*="from-slate-8"],
-  html:not([data-theme="dark"]):not(.dark) [class*="from-slate-9"],
-  html:not([data-theme="dark"]):not(.dark) [class*="to-slate-9"],
-  html[data-theme="light"] [class*="from-slate-9"],
-  html[data-theme="light"] .bg-white\/5 {
-    background-color: rgba(255, 255, 255, 0.82) !important;
-    background-image: none !important;
-    border-color: rgba(15, 23, 42, 0.12) !important;
-  }
-
-  html:not([data-theme="dark"]):not(.dark) [class*="border-white/"] {
-    border-color: rgba(15, 23, 42, 0.12) !important;
-  }
-
-  /* 3) Solid/gradient colored buttons par text white hi rakho */
-  html:not([data-theme="dark"]):not(.dark) a[class*="from-"],
-  html:not([data-theme="dark"]):not(.dark) button[class*="from-"],
-  html:not([data-theme="dark"]):not(.dark) a[class*="bg-violet"],
-  html:not([data-theme="dark"]):not(.dark) a[class*="bg-purple"],
-  html:not([data-theme="dark"]):not(.dark) a[class*="bg-cyan"],
-  html:not([data-theme="dark"]):not(.dark) a[class*="bg-sky"],
-  html:not([data-theme="dark"]):not(.dark) a[class*="bg-blue"],
-  html:not([data-theme="dark"]):not(.dark) button[class*="bg-violet"],
-  html:not([data-theme="dark"]):not(.dark) button[class*="bg-purple"],
-  html:not([data-theme="dark"]):not(.dark) button[class*="bg-cyan"],
-  html:not([data-theme="dark"]):not(.dark) button[class*="bg-sky"],
-  html:not([data-theme="dark"]):not(.dark) button[class*="bg-blue"] {
-    color: #ffffff !important;
-  }
-
-  /* Light mode: light cyan/sky badge text ko crisp dark cyan banao */
-  html:not([data-theme="dark"]):not(.dark) .text-cyan-200,
-  html:not([data-theme="dark"]):not(.dark) .text-cyan-300,
-  html:not([data-theme="dark"]):not(.dark) .text-cyan-400,
-  html[data-theme="light"] .text-cyan-300,
-  html[data-theme="light"] .text-cyan-400 {
-    color: #0e7490 !important;
-  }
-  html:not([data-theme="dark"]):not(.dark) .text-sky-300,
-  html:not([data-theme="dark"]):not(.dark) .text-sky-400,
-  html[data-theme="light"] .text-sky-300,
-  html[data-theme="light"] .text-sky-400 {
-    color: #0369a1 !important;
-  }
-</style>
-<link rel="stylesheet" href="/assets/css/aa-master-theme.css?v=54">
+    <link rel="icon" type="image/png" href="/assets/img/favicon.png?v=new3">
+  <link rel="shortcut icon" type="image/png" href="/assets/img/favicon.png?v=new3">
+<link rel="stylesheet" href="/assets/css/aa-master-theme.css?v=82">
 <script src="/assets/js/star-rain.js?v=36" defer></script>
 </head>
 <body class="min-h-screen flex flex-col has-bottom-dock">
 
 <header class="sticky top-0 z-50 px-3 sm:px-6 pt-3">
   <div class="max-w-7xl mx-auto liquid-glass rounded-2xl px-4 sm:px-6 py-3 flex items-center justify-between gap-4">
-    <a href="/index.php" class="flex items-center gap-2.5 font-bold text-lg tracking-tight"><img src="/assets/img/logo.png?v=1797664552" alt="Logo" class="h-7 w-7 rounded-lg object-contain inline-block mr-2 align-middle">
+    <a href="/index.php" class="flex items-center gap-2.5 font-bold text-lg tracking-tight"><img src="/assets/img/logo.png?v=new2" alt="Logo" class="h-7 w-7 rounded-lg object-contain inline-block mr-2 align-middle">
       <span><?= e($SITE_NAME) ?></span>
     </a>
 
@@ -123,21 +54,22 @@ if (!isset($PAGE_TITLE)) $PAGE_TITLE = $SITE_NAME . ' — Automation & Custom We
         <a href="/login.php" class="hidden sm:inline-block liquid-glass text-xs font-semibold px-4 py-2 rounded-xl">Login</a>
       <?php endif; ?>
 
-      <button type="button" onclick="toggleMobileNav()" class="md:hidden liquid-glass rounded-xl px-3 py-2 text-xs cursor-pointer" aria-label="Menu">☰</button>
+      <button type="button" id="mobileMenuBtn" aria-controls="mobileNav" aria-expanded="false" onclick="window.aaToggleMobileMenu()" class="md:hidden liquid-glass rounded-xl px-3 py-2 text-xs cursor-pointer" aria-label="Menu">☰</button>
     </div>
   </div>
 
   <div id="mobileNav" class="hidden md:hidden max-w-7xl mx-auto mt-2 liquid-glass rounded-2xl p-4 space-y-2 text-sm font-medium">
-    <a href="/index.php#services" onclick="toggleMobileNav()" class="block py-1.5">Services</a>
+    <a href="/index.php#home" onclick="window.aaToggleMobileMenu()" class="block py-1.5">Home</a>
+    <a href="/index.php#services" onclick="window.aaToggleMobileMenu()" class="block py-1.5">Services</a>
       <a href="/ai-calling.php" class="hover:opacity-80">AI Calling</a>
     <a href="/domains.php" class="block py-1.5">Domains</a>
     <a href="/#comparison" class="block py-1.5">Why Us</a>
 
     <a href="/roi.php" class="block py-1.5">ROI Calculator</a>
-    <a href="/index.php#faq" onclick="toggleMobileNav()" class="block py-1.5">FAQ</a>
-    <a href="/index.php#contact" onclick="toggleMobileNav()" class="block py-1.5">Contact</a>
+    <a href="/index.php#faq" onclick="window.aaToggleMobileMenu()" class="block py-1.5">FAQ</a>
+    <a href="/index.php#contact" onclick="window.aaToggleMobileMenu()" class="block py-1.5">Contact</a>
     <div class="pt-2 border-t border-white/10">
-    <a href="/index.php#our-works" onclick="toggleMobileNav()" class="block py-2 px-3 rounded-xl hover:bg-white/10 transition">Our Works</a>
+    <a href="/index.php#our-works" onclick="window.aaToggleMobileMenu()" class="block py-2 px-3 rounded-xl hover:bg-white/10 transition">Our Works</a>
       <?php if (isLoggedIn()): ?>
         <a href="<?= isAdmin() ? '/admin/dashboard.php' : '/user/dashboard.php' ?>" class="block text-center btn-primary py-2 rounded-xl text-xs">Dashboard</a>
       <?php else: ?>
@@ -148,3 +80,25 @@ if (!isset($PAGE_TITLE)) $PAGE_TITLE = $SITE_NAME . ' — Automation & Custom We
 </header>
 
 <main class="flex-1">
+
+<script id="aaMobileMenuInit">
+window.aaToggleMobileMenu = function() {
+  var nav = document.getElementById("mobileNav");
+  var btn = document.getElementById("mobileMenuBtn");
+  if (!nav) return;
+  var willOpen = !nav.classList.contains("is-open");
+  if (willOpen) {
+    nav.classList.remove("hidden");
+    nav.classList.add("is-open");
+    nav.style.setProperty("display", "block", "important");
+    nav.style.setProperty("pointer-events", "auto", "important");
+    if (btn) btn.setAttribute("aria-expanded", "true");
+  } else {
+    nav.classList.remove("is-open");
+    nav.classList.add("hidden");
+    nav.style.setProperty("display", "none", "important");
+    if (btn) btn.setAttribute("aria-expanded", "false");
+  }
+};
+window.toggleMobileNav = window.aaToggleMobileMenu;
+</script>

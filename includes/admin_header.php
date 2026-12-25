@@ -14,9 +14,9 @@ $currentAdminPage = basename($_SERVER['SCRIPT_NAME'] ?? '');
   <script src="https://cdn.tailwindcss.com"></script>
   <script>tailwind.config = { darkMode: 'class' };</script>
   <link rel="stylesheet" href="/assets/css/style.css?v=1797664087">
-    <link rel="icon" type="image/png" href="/assets/img/favicon.png?v=1797664552">
-  <link rel="shortcut icon" type="image/png" href="/assets/img/favicon.png?v=1797664552">
-<link rel="stylesheet" href="/assets/css/aa-master-theme.css?v=54">
+    <link rel="icon" type="image/png" href="/assets/img/favicon.png?v=new3">
+  <link rel="shortcut icon" type="image/png" href="/assets/img/favicon.png?v=new3">
+<link rel="stylesheet" href="/assets/css/aa-master-theme.css?v=82">
 <script src="/assets/js/star-rain.js?v=36" defer></script>
 </head>
 <body class="min-h-screen flex flex-col has-bottom-dock">
@@ -24,7 +24,7 @@ $currentAdminPage = basename($_SERVER['SCRIPT_NAME'] ?? '');
 <?php if ($currentAdminPage !== 'login.php'): ?>
 <header class="sticky top-0 z-50 px-3 sm:px-6 pt-3">
   <div class="max-w-7xl mx-auto liquid-glass rounded-2xl px-4 sm:px-6 py-3 flex items-center justify-between gap-4">
-    <a href="/admin/dashboard.php" class="flex items-center gap-2.5 font-bold text-base tracking-tight"><img src="/assets/img/logo.png?v=1797664552" alt="Logo" class="h-7 w-7 rounded-lg object-contain inline-block mr-2 align-middle">
+    <a href="/admin/dashboard.php" class="flex items-center gap-2.5 font-bold text-base tracking-tight"><img src="/assets/img/logo.png?v=new2" alt="Logo" class="h-7 w-7 rounded-lg object-contain inline-block mr-2 align-middle">
       <span><?= e($SITE_NAME) ?> <span class="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-400 ml-1">Admin</span></span>
     </a>
 
@@ -48,12 +48,12 @@ $currentAdminPage = basename($_SERVER['SCRIPT_NAME'] ?? '');
         <span class="theme-icon-moon">🌙</span>
       </button>
       <a href="/admin/logout.php" class="liquid-glass text-xs font-semibold text-red-400 px-3.5 py-2 rounded-xl">Logout</a>
-      <button type="button" onclick="toggleMobileNav()" class="md:hidden liquid-glass rounded-xl px-3 py-2 text-xs cursor-pointer">☰</button>
+      <button type="button" onclick="window.aaToggleMobileMenu()" class="md:hidden liquid-glass rounded-xl px-3 py-2 text-xs cursor-pointer">☰</button>
     </div>
   </div>
 
   <div id="mobileNav" class="hidden md:hidden max-w-7xl mx-auto mt-2 liquid-glass rounded-2xl p-4 space-y-2 text-xs font-semibold">
-    <a href="/admin/works.php" onclick="toggleMobileNav()" class="block py-2 px-3 rounded-xl hover:bg-white/10 transition">Our Works</a>
+    <a href="/admin/works.php" onclick="window.aaToggleMobileMenu()" class="block py-2 px-3 rounded-xl hover:bg-white/10 transition">Our Works</a>
     <a href="/admin/dashboard.php" class="block py-1.5">Dashboard</a>
     <a href="/admin/leads.php" class="block py-1.5">Leads</a>
     <a href="/admin/messages.php" class="block py-1.5">Messages</a>
@@ -70,3 +70,22 @@ $currentAdminPage = basename($_SERVER['SCRIPT_NAME'] ?? '');
 <?php endif; ?>
 
 <main class="flex-1">
+
+<script id="aaAdminMobileMenuInit">
+window.aaToggleMobileMenu = function() {
+  var nav = document.getElementById("mobileNav") || document.getElementById("adminMobileNav");
+  if (!nav) return;
+  var willOpen = !nav.classList.contains("is-open");
+  if (willOpen) {
+    nav.classList.remove("hidden");
+    nav.classList.add("is-open");
+    nav.style.setProperty("display", "block", "important");
+    nav.style.setProperty("pointer-events", "auto", "important");
+  } else {
+    nav.classList.remove("is-open");
+    nav.classList.add("hidden");
+    nav.style.setProperty("display", "none", "important");
+  }
+};
+window.toggleMobileNav = window.aaToggleMobileMenu;
+</script>

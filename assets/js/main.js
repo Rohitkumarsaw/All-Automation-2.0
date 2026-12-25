@@ -21,7 +21,7 @@ function toggleTheme() {
   applyTheme(nextTheme);
 }
 
-function toggleMobileNav() {
+function _oldToggleMobileNav() {
   const nav = document.getElementById('mobile-nav');
   if (nav) nav.classList.toggle('hidden');
 }

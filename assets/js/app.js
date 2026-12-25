@@ -18,7 +18,7 @@
     document.querySelectorAll('.theme-icon-moon').forEach(el => el.classList.toggle('hidden', isDark));
   }
 
-  window.toggleMobileNav = function () {
+  window._oldToggleMobileNav = function () {
     const nav = document.getElementById('mobileNav');
     if (nav) nav.classList.toggle('hidden');
   };

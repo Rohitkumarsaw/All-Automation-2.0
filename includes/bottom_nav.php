@@ -9,7 +9,6 @@ if (!function_exists('aaNavActive')) {
 }
 ?>
 <style>
-  /* Theme-native Liquid Glass Rectangle Box for + FAB Menu */
   #aaFabWrap { position: relative; }
   #aaFabWrap .aa-fab-rect-box {
     position: fixed;
@@ -24,24 +23,21 @@ if (!function_exists('aaNavActive')) {
     gap: 8px;
     opacity: 0;
     pointer-events: none;
-    transition: opacity 0.22s ease, transform 0.24s cubic-bezier(0.2, 0.9, 0.3, 1);
-    z-index: 90;
-    background: rgba(255, 255, 255, 0.90);
-    /* Inherits your site's frosted glass look */
-    backdrop-filter: blur(26px) saturate(190%);
-    -webkit-backdrop-filter: blur(26px) saturate(190%);
-    box-shadow: 0 22px 48px -12px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.28);
-  }
-  .dark #aaFabWrap .aa-fab-rect-box,
-  [data-theme="dark"] #aaFabWrap .aa-fab-rect-box {
-    background: rgba(15, 23, 42, 0.92);
+    transition: opacity 0.2s ease, transform 0.22s ease;
+    z-index: 9999;
+    background: var(--bg-glass) !important;
+    border: 1px solid var(--border-strong) !important;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    box-shadow: var(--shadow) !important;
   }
   #aaFabWrap.open .aa-fab-rect-box {
     opacity: 1;
     pointer-events: auto;
     transform: translateX(-50%) translateY(0) scale(1);
   }
-  #aaFabWrap .aa-fab-tile {
+  #aaFabWrap .aa-fab-tile,
+  #aaFabWrap .aa-fab-tile.is-danger {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -52,39 +48,22 @@ if (!function_exists('aaNavActive')) {
     font-size: 10.5px;
     font-weight: 600;
     text-decoration: none;
-    color: inherit;
-    background: rgba(128, 128, 160, 0.10);
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    transition: background 0.18s ease, transform 0.18s ease, border-color 0.18s ease;
+    color: var(--text) !important;
+    background: var(--bg-subtle) !important;
+    border: 1px solid var(--border) !important;
+    transition: background 0.16s ease, transform 0.16s ease;
   }
   #aaFabWrap .aa-fab-tile:hover,
-  #aaFabWrap .aa-fab-tile:active {
-    background: rgba(0, 229, 255, 0.14);
-    border-color: rgba(0, 229, 255, 0.38);
-    transform: scale(0.96);
-  }
-  #aaFabWrap .aa-fab-tile svg {
-    width: 19px;
-    height: 19px;
-    opacity: 0.92;
-  }
-  #aaFabWrap .aa-fab-tile.is-danger {
-    color: #f43f5e;
-    background: rgba(244, 63, 94, 0.10);
-    border-color: rgba(244, 63, 94, 0.26);
-  }
+  #aaFabWrap .aa-fab-tile:active,
   #aaFabWrap .aa-fab-tile.is-danger:hover,
   #aaFabWrap .aa-fab-tile.is-danger:active {
-    background: rgba(244, 63, 94, 0.20);
-    border-color: rgba(244, 63, 94, 0.45);
+    background: var(--border) !important;
+    border-color: var(--border-strong) !important;
+    transform: scale(0.96);
   }
-  #aaFabWrap.open .aa-fab-btn svg {
-    transform: rotate(45deg);
-    transition: transform 0.2s ease;
-  }
-  #aaFabWrap .aa-fab-btn svg {
-    transition: transform 0.2s ease;
-  }
+  #aaFabWrap .aa-fab-tile svg { width: 19px; height: 19px; color: var(--text) !important; }
+  #aaFabWrap .aa-fab-btn svg { transition: transform 0.2s ease; }
+  #aaFabWrap.open .aa-fab-btn svg { transform: rotate(45deg); }
 </style>
 
 <nav class="aa-bottom-dock md:hidden" aria-label="Bottom Navigation">

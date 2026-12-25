@@ -1,0 +1,699 @@
+/* ==========================================================================
+   ALL AUTOMATION — APPLE LIGHT & DARK MASTER THEME (v55)
+   Pure Minimalist Apple Aesthetic • Zero Orange/Cyan Glow • Fast GPU Blur
+   ========================================================================== */
+
+:root {
+  --apple-font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+
+  /* Light Mode Tokens (Default) */
+  --bg: #FBFBFD;
+  --bg-elevated: #FFFFFF;
+  --surface: rgba(255, 255, 255, 0.82);
+  --surface-solid: #FFFFFF;
+  --surface-subtle: #F5F5F7;
+  --border: rgba(0, 0, 0, 0.08);
+  --border-strong: rgba(0, 0, 0, 0.14);
+  --text: #1D1D1F;
+  --text-muted: #6E6E73;
+  --accent: #0071E3;
+  --btn-bg: #1D1D1F;
+  --btn-text: #FFFFFF;
+  --btn-hover: #000000;
+  --glass-shadow: 0 4px 24px -4px rgba(0, 0, 0, 0.06);
+  --input-bg: #FFFFFF;
+  --danger: #D70015;
+  --success: #248A3D;
+}
+
+html.dark,
+html[data-theme="dark"] {
+  --bg: #000000;
+  --bg-elevated: #161617;
+  --surface: rgba(22, 22, 23, 0.78);
+  --surface-solid: #161617;
+  --surface-subtle: #1D1D1F;
+  --border: rgba(255, 255, 255, 0.10);
+  --border-strong: rgba(255, 255, 255, 0.18);
+  --text: #F5F5F7;
+  --text-muted: #A1A1A6;
+  --accent: #2997FF;
+  --btn-bg: #F5F5F7;
+  --btn-text: #000000;
+  --btn-hover: #FFFFFF;
+  --glass-shadow: 0 8px 30px -6px rgba(0, 0, 0, 0.70);
+  --input-bg: #111112;
+  --danger: #FF453A;
+  --success: #32D74B;
+}
+
+/* Global Reset & Typography */
+html {
+  scroll-behavior: smooth;
+  font-family: var(--apple-font) !important;
+  background-color: var(--bg) !important;
+  color: var(--text) !important;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--apple-font) !important;
+  background-color: var(--bg) !important;
+  background-image: none !important;
+  color: var(--text) !important;
+  margin: 0;
+  min-height: 100vh;
+}
+
+/* Headings & Text */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--apple-font) !important;
+  color: var(--text) !important;
+  letter-spacing: -0.025em;
+}
+
+p, li, span, label, small {
+  color: inherit;
+}
+
+.text-muted,
+.aa-contact-subtitle {
+  color: var(--text-muted) !important;
+}
+
+/* Frosted Glass Surfaces (Fast GPU Blur) */
+.liquid-glass,
+.aa-contact-card,
+.aa-contact-form,
+header > div,
+#mobileNav,
+.aa-fab-rect-box {
+  background: var(--surface) !important;
+  background-image: none !important;
+  border: 1px solid var(--border) !important;
+  box-shadow: var(--glass-shadow) !important;
+  backdrop-filter: saturate(180%) blur(14px) !important;
+  -webkit-backdrop-filter: saturate(180%) blur(14px) !important;
+  color: var(--text) !important;
+}
+
+/* Header & Pill Navigation */
+header > div {
+  border-radius: 9999px !important;
+}
+
+.aa-pill-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.aa-pill-nav a {
+  padding: 6px 14px !important;
+  border-radius: 9999px !important;
+  color: var(--text-muted) !important;
+  font-weight: 500 !important;
+  text-decoration: none !important;
+  background: transparent !important;
+  background-image: none !important;
+  border: 1px solid transparent !important;
+  transition: color 0.18s ease, background-color 0.18s ease !important;
+}
+
+.aa-pill-nav a:hover,
+.aa-pill-nav a.active,
+.aa-pill-nav a.text-white {
+  color: var(--text) !important;
+  background: var(--surface-subtle) !important;
+}
+
+/* Primary Buttons (Monochrome Apple Pill — Zero Orange/Cyan Glow) */
+.btn-gradient,
+.aa-contact-submit,
+a[href^="mailto:"]:not(.aa-contact-card a),
+button[type="submit"]:not(.liquid-glass) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--btn-bg) !important;
+  background-image: none !important;
+  color: var(--btn-text) !important;
+  -webkit-text-fill-color: var(--btn-text) !important;
+  border: 1px solid transparent !important;
+  border-radius: 9999px !important;
+  box-shadow: none !important;
+  font-weight: 600 !important;
+  cursor: pointer;
+  transition: background-color 0.18s ease, transform 0.18s ease, opacity 0.18s ease !important;
+}
+
+.btn-gradient:hover,
+.aa-contact-submit:hover,
+a[href^="mailto:"]:not(.aa-contact-card a):hover,
+button[type="submit"]:not(.liquid-glass):hover {
+  background: var(--btn-hover) !important;
+  transform: translateY(-1px);
+  opacity: 0.94;
+}
+
+/* Secondary / Glass Pills & Links */
+#contact .aa-contact-card a,
+.aa-fab-tile:not(.is-danger) {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: var(--surface-subtle) !important;
+  background-image: none !important;
+  border: 1px solid var(--border) !important;
+  color: var(--text) !important;
+  -webkit-text-fill-color: var(--text) !important;
+  box-shadow: none !important;
+  text-decoration: none !important;
+  transition: background-color 0.18s ease, border-color 0.18s ease !important;
+}
+
+#contact .aa-contact-card a {
+  padding: 5px 14px !important;
+  border-radius: 9999px !important;
+}
+
+#contact .aa-contact-card a:hover,
+.aa-fab-tile:not(.is-danger):hover {
+  background: var(--border) !important;
+  border-color: var(--border-strong) !important;
+}
+
+.aa-fab-tile:not(.is-danger) * {
+  color: var(--text) !important;
+  -webkit-text-fill-color: var(--text) !important;
+}
+
+.aa-fab-tile.is-danger {
+  color: var(--danger) !important;
+  border: 1px solid rgba(255, 69, 58, 0.30) !important;
+  background: rgba(255, 69, 58, 0.08) !important;
+}
+
+/* Inputs, Textareas & Dropdowns */
+input,
+textarea,
+select {
+  font-family: var(--apple-font) !important;
+  background-color: var(--input-bg) !important;
+  color: var(--text) !important;
+  border: 1px solid var(--border-strong) !important;
+  border-radius: 14px !important;
+  outline: none !important;
+  box-shadow: none !important;
+  max-width: 100%;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.18) !important;
+}
+
+html.dark select,
+html[data-theme="dark"] select {
+  color-scheme: dark !important;
+}
+html.dark select option,
+html[data-theme="dark"] select option {
+  background-color: #161617 !important;
+  color: #F5F5F7 !important;
+}
+
+html:not(.dark):not([data-theme="dark"]) select,
+html[data-theme="light"] select {
+  color-scheme: light !important;
+}
+html:not(.dark):not([data-theme="dark"]) select option,
+html[data-theme="light"] select option {
+  background-color: #FFFFFF !important;
+  color: #1D1D1F !important;
+}
+
+/* Contact Section Layout */
+#contact {
+  scroll-margin-top: 96px;
+  content-visibility: auto;
+  contain-intrinsic-size: 600px;
+}
+
+.aa-contact-section {
+  position: relative;
+  z-index: 2;
+  padding: 80px 20px 92px;
+}
+
+.aa-contact-container {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.aa-contact-header {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 48px;
+}
+
+.aa-contact-badge {
+  display: inline-block;
+  padding: 6px 16px;
+  border-radius: 9999px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  margin-bottom: 14px;
+  background: var(--surface-subtle) !important;
+  border: 1px solid var(--border) !important;
+  color: var(--text-muted) !important;
+}
+
+.aa-contact-title {
+  font-size: clamp(30px, 4.2vw, 44px);
+  font-weight: 700;
+  line-height: 1.12;
+  margin: 0 0 12px;
+}
+
+.aa-contact-subtitle {
+  font-size: 16px;
+  line-height: 1.55;
+  margin: 0;
+}
+
+.aa-contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.35fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.aa-contact-info {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.aa-contact-card,
+.aa-contact-form {
+  border-radius: 24px !important;
+}
+
+.aa-contact-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 18px 20px;
+}
+
+.aa-contact-icon {
+  font-size: 19px;
+  width: 42px;
+  height: 42px;
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  background: var(--surface-subtle) !important;
+  border: 1px solid var(--border) !important;
+}
+
+.aa-contact-card h3 {
+  font-size: 15px;
+  font-weight: 600;
+  margin: 0 0 4px;
+}
+
+.aa-contact-card p,
+.aa-contact-card a {
+  font-size: 14px;
+  margin: 0;
+  color: var(--text-muted);
+}
+
+.aa-contact-form {
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.aa-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.aa-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.aa-form-group label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.aa-form-group input,
+.aa-form-group select,
+.aa-form-group textarea {
+  width: 100%;
+  padding: 11px 16px;
+  font-size: 14px;
+}
+
+.aa-contact-submit {
+  align-self: flex-start;
+  padding: 12px 28px;
+  font-size: 14px;
+}
+
+/* Footer */
+footer {
+  background: var(--surface-subtle) !important;
+  border-top: 1px solid var(--border) !important;
+  color: var(--text-muted) !important;
+  content-visibility: auto;
+  contain-intrinsic-size: 320px;
+}
+
+footer h1, footer h2, footer h3, footer h4 {
+  color: var(--text) !important;
+}
+
+footer a {
+  color: var(--text-muted) !important;
+  transition: color 0.16s ease;
+}
+
+footer a:hover {
+  color: var(--text) !important;
+}
+
+/* Toast Notification */
+.aa-toast {
+  position: fixed;
+  right: 20px;
+  bottom: 24px;
+  z-index: 99999;
+  padding: 12px 20px;
+  border-radius: 9999px;
+  font-size: 14px;
+  font-weight: 600;
+  backdrop-filter: saturate(180%) blur(14px);
+  -webkit-backdrop-filter: saturate(180%) blur(14px);
+  box-shadow: var(--glass-shadow);
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  pointer-events: none;
+}
+.aa-toast.is-visible { opacity: 1; transform: translateY(0); }
+.aa-toast.is-success {
+  background: var(--surface-solid) !important;
+  border: 1px solid var(--success) !important;
+  color: var(--success) !important;
+}
+.aa-toast.is-error {
+  background: var(--surface-solid) !important;
+  border: 1px solid var(--danger) !important;
+  color: var(--danger) !important;
+}
+
+/* Responsive & Low-Lag Mobile */
+@media (max-width: 820px) {
+  .aa-contact-grid,
+  .aa-form-row {
+    grid-template-columns: 1fr;
+  }
+  .aa-contact-form {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .liquid-glass,
+  .aa-contact-card,
+  .aa-contact-form,
+  header > div,
+  .aa-toast {
+    backdrop-filter: blur(10px) !important;
+    -webkit-backdrop-filter: blur(10px) !important;
+  }
+  .aa-toast {
+    left: 16px;
+    right: 16px;
+    bottom: 92px;
+    text-align: center;
+  }
+}
+
+/* Hide heavy decorative star canvas so Apple theme stays pure & zero-lag */
+#star-rain-canvas,
+canvas.star-rain {
+  display: none !important;
+}
+
+/* ==========================================================================
+   APPLE.COM PURE MONOCHROME OVERRIDE (v56)
+   Kills ALL cyan/purple/amber/emerald gradients, colored text & neon borders
+   ========================================================================== */
+
+/* 1. Kill ALL gradient text (like "Predictable Engineering") */
+[class*="bg-clip-text"],
+[class*="text-transparent"],
+.gradient-text,
+h1 span, h2 span, h3 span {
+  background: none !important;
+  background-image: none !important;
+  -webkit-background-clip: initial !important;
+  background-clip: initial !important;
+  -webkit-text-fill-color: var(--text) !important;
+  color: var(--text) !important;
+}
+
+/* 2. Neutralize Tailwind neon/colored text utilities into crisp Apple monochrome */
+[class*="text-cyan-"],
+[class*="text-sky-"],
+[class*="text-blue-"],
+[class*="text-indigo-"],
+[class*="text-purple-"],
+[class*="text-violet-"],
+[class*="text-emerald-"],
+[class*="text-green-"],
+[class*="text-teal-"],
+[class*="text-amber-"],
+[class*="text-yellow-"],
+[class*="text-orange-"],
+[class*="text-pink-"],
+[class*="text-fuchsia-"] {
+  color: var(--text) !important;
+  -webkit-text-fill-color: var(--text) !important;
+}
+
+/* Keep Sign-off / muted meta lines clean Apple secondary gray */
+[class*="text-slate-"],
+[class*="text-gray-"],
+[class*="text-zinc-"],
+[class*="text-neutral-"] {
+  color: var(--text-muted) !important;
+}
+
+/* 3. Kill colored borders & glowing boxes (01–05 badges, Home pill, cards) */
+[class*="border-cyan-"],
+[class*="border-sky-"],
+[class*="border-blue-"],
+[class*="border-indigo-"],
+[class*="border-purple-"],
+[class*="border-violet-"],
+[class*="border-emerald-"],
+[class*="border-green-"],
+[class*="border-teal-"],
+[class*="border-amber-"],
+[class*="border-yellow-"],
+[class*="border-orange-"],
+[class*="border-pink-"] {
+  border-color: var(--border-strong) !important;
+  box-shadow: none !important;
+}
+
+/* 4. Clean Apple subtle fills for all numbered badges (01–05) & tags */
+[class*="bg-cyan-"],
+[class*="bg-sky-"],
+[class*="bg-blue-"],
+[class*="bg-indigo-"],
+[class*="bg-purple-"],
+[class*="bg-violet-"],
+[class*="bg-emerald-"],
+[class*="bg-green-"],
+[class*="bg-teal-"],
+[class*="bg-amber-"],
+[class*="bg-yellow-"],
+[class*="bg-orange-"],
+[class*="bg-pink-"] {
+  background: var(--surface-subtle) !important;
+  background-image: none !important;
+  color: var(--text) !important;
+  border-color: var(--border) !important;
+  box-shadow: none !important;
+}
+
+/* 5. Apple Header & Active Pill ("Home") — zero cyan ring */
+header nav a,
+.aa-pill-nav a {
+  border: 1px solid transparent !important;
+  box-shadow: none !important;
+  color: var(--text-muted) !important;
+}
+
+header nav a:hover,
+header nav a.active,
+header nav a[class*="active"],
+header nav a[class*="text-cyan"],
+header nav a[class*="text-white"],
+.aa-pill-nav a:hover,
+.aa-pill-nav a.active {
+  background: var(--surface-subtle) !important;
+  border-color: var(--border) !important;
+  color: var(--text) !important;
+  -webkit-text-fill-color: var(--text) !important;
+}
+
+/* 6. Apple Bento Cards — flat, clean, generous radius, zero neon border glow */
+main section > div > div[class*="rounded"],
+section [class*="rounded-2xl"],
+section [class*="rounded-3xl"],
+[class*="glass-card"],
+.card {
+  background-color: var(--surface-solid) !important;
+  background-image: none !important;
+  border: 1px solid var(--border) !important;
+  box-shadow: var(--glass-shadow) !important;
+  border-radius: 20px !important;
+}
+
+/* Inner mini stat boxes (+42%, 99.98%, 3.2x) */
+section [class*="rounded-xl"],
+section [class*="rounded-lg"] {
+  background-color: var(--surface-subtle) !important;
+  border: 1px solid var(--border) !important;
+  box-shadow: none !important;
+}
+
+/* 7. Clean subtle horizontal spacing like Apple Store */
+main section {
+  padding-top: 72px !important;
+  padding-bottom: 72px !important;
+}
+
+/* ==========================================================================
+   APPLE.COM FINAL CLEANUP (v57)
+   Kills remaining Hero button gradient, Home cyan border, canvas bg & cluster neon
+   ========================================================================== */
+
+/* 1. Kill ALL decorative canvases / background meshes completely */
+canvas {
+  display: none !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+}
+
+/* 2. Hero primary button ("Book a Discovery Call →") & ALL anchor buttons */
+main a[href*="#book"],
+main a[href*="book-call"],
+main a[href*="contact"],
+main a[class*="btn"],
+main a[class*="rounded-"],
+main button {
+  background-image: none !important;
+  box-shadow: none !important;
+}
+
+main a[href*="#book"],
+main a[href*="book-call"] {
+  background: var(--btn-bg) !important;
+  background-image: none !important;
+  color: var(--btn-text) !important;
+  -webkit-text-fill-color: var(--btn-text) !important;
+  border: 1px solid transparent !important;
+  border-radius: 9999px !important;
+  box-shadow: none !important;
+}
+
+main a[href*="#book"]:hover,
+main a[href*="book-call"]:hover {
+  background: var(--btn-hover) !important;
+  opacity: 0.92 !important;
+}
+
+/* 3. Kill cyan border/glow on Header "Home" active pill */
+header a[href="#home"],
+header a[href="/"],
+header a[href="index.php"],
+header a[href="/index.php"],
+header nav a {
+  border: 1px solid transparent !important;
+  box-shadow: none !important;
+  background-image: none !important;
+}
+
+header a[href="#home"],
+header nav a.active,
+header nav a[aria-current="page"] {
+  background: var(--surface-subtle) !important;
+  border-color: var(--border) !important;
+  color: var(--text) !important;
+  -webkit-text-fill-color: var(--text) !important;
+}
+
+/* 4. Monochrome Apple finish for the right-side "automation.live // cluster-01" card */
+[class*="cluster"],
+#aa-cluster-card,
+main section svg,
+main section svg path,
+main section svg circle,
+main section svg line,
+main section svg polyline {
+  filter: grayscale(100%) !important;
+}
+
+/* Keep the card borders & inline status pills strictly Apple monochrome */
+main section div[style*="background"],
+main section span[style*="background"],
+main section div[style*="border-color"],
+main section span[style*="border-color"],
+main section div[style*="linear-gradient"],
+main section a[style*="linear-gradient"],
+main section button[style*="linear-gradient"] {
+  background: var(--surface-subtle) !important;
+  background-image: none !important;
+  border-color: var(--border-strong) !important;
+  color: var(--text) !important;
+  -webkit-text-fill-color: var(--text) !important;
+  box-shadow: none !important;
+}
+
+/* Inline colored text overrides inside cluster card (+38.4%, Optimal, 99.98%, Synced, Active) */
+main section span[style*="color"],
+main section div[style*="color"],
+main section p[style*="color"] {
+  color: var(--text-muted) !important;
+  -webkit-text-fill-color: var(--text-muted) !important;
+}
+
+/* Fix footer/hero button contrast */
+main a[style*="linear-gradient"],
+main button[style*="linear-gradient"] {
+  background: var(--btn-bg) !important;
+  color: var(--btn-text) !important;
+  -webkit-text-fill-color: var(--btn-text) !important;
+}

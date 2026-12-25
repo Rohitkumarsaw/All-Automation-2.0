@@ -18,7 +18,7 @@ if (!isset($PAGE_TITLE)) $PAGE_TITLE = $SITE_NAME . ' — Automation & Custom We
   <link rel="stylesheet" href="/assets/css/style.css?v=1797664087">
     <link rel="icon" type="image/png" href="/assets/img/favicon.png?v=new3">
   <link rel="shortcut icon" type="image/png" href="/assets/img/favicon.png?v=new3">
-<link rel="stylesheet" href="/assets/css/aa-master-theme.css?v=82">
+<link rel="stylesheet" href="/assets/css/aa-master-theme.css?v=83">
 <script src="/assets/js/star-rain.js?v=36" defer></script>
 </head>
 <body class="min-h-screen flex flex-col has-bottom-dock">

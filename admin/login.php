@@ -50,7 +50,7 @@ $PAGE_TITLE = 'Admin Login — ' . $SITE_NAME;
   <link rel="shortcut icon" type="image/png" href="/assets/img/favicon.png?v=new3">
   <link rel="stylesheet" href="/assets/css/premium-dark.css?v=1797667974">
   <link rel="stylesheet" href="/assets/css/premium-light.css?v=1797668056">
-<link rel="stylesheet" href="/assets/css/aa-master-theme.css?v=82">
+<link rel="stylesheet" href="/assets/css/aa-master-theme.css?v=83">
 </head>
 <body class="min-h-screen flex flex-col items-center justify-center p-4"><?php
 ?>

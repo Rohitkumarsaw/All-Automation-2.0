@@ -166,7 +166,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       color: var(--link);
     }
   </style>
-<link rel="stylesheet" href="/assets/css/aa-master-theme.css?v=82">
+<link rel="stylesheet" href="/assets/css/aa-master-theme.css?v=83">
 <link rel="icon" type="image/png" href="/assets/img/favicon.png?v=new3">
 <link rel="shortcut icon" type="image/png" href="/assets/img/favicon.png?v=new3">
 </head>

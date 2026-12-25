@@ -1191,3 +1191,25 @@ main .btn-primary:hover {
 body.has-bottom-dock main {
   padding-bottom: 96px !important;
 }
+
+/* === REMOVE MOBILE / ANDROID BOTTOM NAV COMPLETELY (v83) === */
+#bottomNav,
+.bottom-nav,
+.aa-bottom-dock,
+.aa-bottom-nav,
+.aa-fab-dock,
+.aa-fab-wrap,
+.aa-fab-sheet,
+nav.fixed.bottom-0,
+div[class*="bottom-dock"] {
+  display: none !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  height: 0 !important;
+  overflow: hidden !important;
+}
+
+body.has-bottom-dock main {
+  padding-bottom: 24px !important;
+}

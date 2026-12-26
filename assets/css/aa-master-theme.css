@@ -1213,3 +1213,261 @@ div[class*="bottom-dock"] {
 body.has-bottom-dock main {
   padding-bottom: 24px !important;
 }
+
+/* === NEW STANDALONE EMBLEM LOGO — FULL, CRISP & AUTO-INVERT (v84) === */
+header img[src*="logo.png"],
+img[src*="logo.png"] {
+  height: 36px !important;
+  width: 36px !important;
+  max-height: none !important;
+  max-width: none !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  object-fit: contain !important;
+  background: transparent !important;
+  mix-blend-mode: normal !important;
+}
+
+html.dark img[src*="logo.png"],
+html[data-theme="dark"] img[src*="logo.png"] {
+  filter: invert(1) brightness(1.1) !important;
+}
+
+html:not(.dark):not([data-theme="dark"]) img[src*="logo.png"],
+html[data-theme="light"] img[src*="logo.png"] {
+  filter: none !important;
+}
+
+/* === CLEAN LIVE CLUSTER CARD — 1ST IMAGE STYLE (v85) === */
+html:not(.dark):not([data-theme="dark"]) .aa-live-card,
+html[data-theme="light"] .aa-live-card {
+  background: #FFFFFF !important;
+  border-color: rgba(0, 0, 0, 0.08) !important;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.06) !important;
+}
+html:not(.dark):not([data-theme="dark"]) .aa-live-box,
+html:not(.dark):not([data-theme="dark"]) .aa-live-row,
+html[data-theme="light"] .aa-live-box,
+html[data-theme="light"] .aa-live-row {
+  background: #FFFFFF !important;
+  border-color: rgba(0, 0, 0, 0.08) !important;
+}
+html:not(.dark):not([data-theme="dark"]) .aa-live-divider,
+html[data-theme="light"] .aa-live-divider {
+  border-color: rgba(0, 0, 0, 0.07) !important;
+}
+html:not(.dark):not([data-theme="dark"]) .aa-live-title,
+html[data-theme="light"] .aa-live-title { color: #0F172A !important; }
+html:not(.dark):not([data-theme="dark"]) .aa-live-muted,
+html[data-theme="light"] .aa-live-muted { color: #64748B !important; }
+html:not(.dark):not([data-theme="dark"]) .aa-live-pill,
+html[data-theme="light"] .aa-live-pill {
+  background: #ECFDF5 !important;
+  color: #059669 !important;
+  border: 1px solid #A7F3D0 !important;
+}
+html:not(.dark):not([data-theme="dark"]) .aa-live-track,
+html[data-theme="light"] .aa-live-track { background: #F1F5F9 !important; }
+
+html.dark .aa-live-card,
+html[data-theme="dark"] .aa-live-card {
+  background: #0F1115 !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+}
+html.dark .aa-live-box,
+html.dark .aa-live-row,
+html[data-theme="dark"] .aa-live-box,
+html[data-theme="dark"] .aa-live-row {
+  background: #14171D !important;
+  border-color: rgba(255, 255, 255, 0.10) !important;
+}
+html.dark .aa-live-divider,
+html[data-theme="dark"] .aa-live-divider {
+  border-color: rgba(255, 255, 255, 0.10) !important;
+}
+html.dark .aa-live-title,
+html[data-theme="dark"] .aa-live-title { color: #F8FAFC !important; }
+html.dark .aa-live-muted,
+html[data-theme="dark"] .aa-live-muted { color: #94A3B8 !important; }
+html.dark .aa-live-pill,
+html[data-theme="dark"] .aa-live-pill {
+  background: rgba(16, 185, 129, 0.15) !important;
+  color: #34D399 !important;
+  border: 1px solid rgba(52, 211, 153, 0.35) !important;
+}
+html.dark .aa-live-track,
+html[data-theme="dark"] .aa-live-track { background: rgba(255, 255, 255, 0.10) !important; }
+
+/* === FIX: FLEXIBLE ENGAGEMENT MODELS BUTTON TEXT (1st & 3rd) (v87) === */
+html:not(.dark):not([data-theme="dark"]) a[href*="contact"],
+html:not(.dark):not([data-theme="dark"]) a[class*="rounded-"],
+html:not(.dark):not([data-theme="dark"]) button[class*="rounded-"],
+html[data-theme="light"] a[href*="contact"],
+html[data-theme="light"] a[class*="rounded-"],
+html[data-theme="light"] button[class*="rounded-"] {
+  -webkit-text-fill-color: currentColor;
+}
+
+/* Specific force for the 3 engagement model buttons inside Flexible Engagement Models */
+html:not(.dark):not([data-theme="dark"]) section a[href*="#contact"][class*="w-full"],
+html:not(.dark):not([data-theme="dark"]) section a[href*="#contact"][class*="rounded-"],
+html:not(.dark):not([data-theme="dark"]) section button[class*="w-full"],
+html[data-theme="light"] section a[href*="#contact"][class*="w-full"],
+html[data-theme="light"] section a[href*="#contact"][class*="rounded-"],
+html[data-theme="light"] section button[class*="w-full"] {
+  background-color: #0A0A0A !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+}
+
+html.dark section a[href*="#contact"][class*="w-full"],
+html.dark section a[href*="#contact"][class*="rounded-"],
+html.dark section button[class*="w-full"],
+html[data-theme="dark"] section a[href*="#contact"][class*="w-full"],
+html[data-theme="dark"] section a[href*="#contact"][class*="rounded-"],
+html[data-theme="dark"] section button[class*="w-full"] {
+  background-color: #FFFFFF !important;
+  color: #0A0A0A !important;
+  -webkit-text-fill-color: #0A0A0A !important;
+}
+
+/* === FIX: FLEXIBLE ENGAGEMENT MODELS (#book-call) BUTTON TEXT (v88) === */
+html:not(.dark):not([data-theme="dark"]) a[href="#book-call"],
+html:not(.dark):not([data-theme="dark"]) a[href="#book-call"] *,
+html[data-theme="light"] a[href="#book-call"],
+html[data-theme="light"] a[href="#book-call"] * {
+  background-color: #0A0A0A !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+}
+
+html.dark a[href="#book-call"],
+html.dark a[href="#book-call"] *,
+html[data-theme="dark"] a[href="#book-call"],
+html[data-theme="dark"] a[href="#book-call"] * {
+  background-color: #FFFFFF !important;
+  color: #0A0A0A !important;
+  -webkit-text-fill-color: #0A0A0A !important;
+}
+
+/* === PROJECT TYPE CHIP (.project-chip) SELECTED STATE (v89) === */
+/* Light mode: unselected */
+html:not(.dark):not([data-theme="dark"]) .project-chip,
+html[data-theme="light"] .project-chip {
+  background-color: #FFFFFF !important;
+  color: #111827 !important;
+  -webkit-text-fill-color: #111827 !important;
+  border: 1px solid rgba(0, 0, 0, 0.14) !important;
+}
+
+/* Light mode: selected -> BLACK bg, WHITE text */
+html:not(.dark):not([data-theme="dark"]) .project-chip.aa-chip-selected,
+html:not(.dark):not([data-theme="dark"]) .project-chip.selected,
+html:not(.dark):not([data-theme="dark"]) .project-chip.active,
+html:not(.dark):not([data-theme="dark"]) .project-chip[aria-pressed="true"],
+html[data-theme="light"] .project-chip.aa-chip-selected,
+html[data-theme="light"] .project-chip.selected,
+html[data-theme="light"] .project-chip.active,
+html[data-theme="light"] .project-chip[aria-pressed="true"] {
+  background-color: #0A0A0A !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  border-color: #0A0A0A !important;
+}
+
+/* Dark mode: unselected */
+html.dark .project-chip,
+html[data-theme="dark"] .project-chip {
+  background-color: rgba(255, 255, 255, 0.05) !important;
+  color: #E2E8F0 !important;
+  -webkit-text-fill-color: #E2E8F0 !important;
+  border: 1px solid rgba(255, 255, 255, 0.15) !important;
+}
+
+/* Dark mode: selected -> WHITE bg, BLACK text */
+html.dark .project-chip.aa-chip-selected,
+html.dark .project-chip.selected,
+html.dark .project-chip.active,
+html.dark .project-chip[aria-pressed="true"],
+html[data-theme="dark"] .project-chip.aa-chip-selected,
+html[data-theme="dark"] .project-chip.selected,
+html[data-theme="dark"] .project-chip.active,
+html[data-theme="dark"] .project-chip[aria-pressed="true"] {
+  background-color: #FFFFFF !important;
+  color: #0A0A0A !important;
+  -webkit-text-fill-color: #0A0A0A !important;
+  border-color: #FFFFFF !important;
+}
+
+/* === FIX: SEARCH DOMAIN BUTTON SIZE & ALIGNMENT (v90) === */
+form button[type="submit"],
+button[onclick*="searchDomain"],
+button[id*="domain"],
+button[class*="domain"] {
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+}
+
+/* Specifically align the Find & Register Your Perfect Domain bar */
+input[placeholder*="mybrand.com"] {
+  height: 50px !important;
+  min-height: 50px !important;
+  box-sizing: border-box !important;
+}
+
+input[placeholder*="mybrand.com"] + button,
+input[placeholder*="mybrand.com"] ~ button,
+form:has(input[placeholder*="mybrand.com"]) button {
+  height: 50px !important;
+  min-height: 50px !important;
+  padding: 0 26px !important;
+  width: auto !important;
+  min-width: fit-content !important;
+  white-space: nowrap !important;
+  flex-shrink: 0 !important;
+  border-radius: 14px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+  align-self: center !important;
+}
+
+form:has(input[placeholder*="mybrand.com"]) {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+}
+
+/* === FIX: ADMIN & SITE INPUT/TEXTAREA TEXT VISIBILITY (v91) === */
+html:not(.dark):not([data-theme="dark"]) input,
+html:not(.dark):not([data-theme="dark"]) textarea,
+html:not(.dark):not([data-theme="dark"]) select,
+html[data-theme="light"] input,
+html[data-theme="light"] textarea,
+html[data-theme="light"] select {
+  color: #111827 !important;
+  -webkit-text-fill-color: #111827 !important;
+  background-color: #F9FAFB !important;
+  border-color: rgba(0, 0, 0, 0.16) !important;
+}
+
+html:not(.dark):not([data-theme="dark"]) input::placeholder,
+html:not(.dark):not([data-theme="dark"]) textarea::placeholder,
+html[data-theme="light"] input::placeholder,
+html[data-theme="light"] textarea::placeholder {
+  color: #6B7280 !important;
+  -webkit-text-fill-color: #6B7280 !important;
+  opacity: 1 !important;
+}
+
+html.dark input,
+html.dark textarea,
+html.dark select,
+html[data-theme="dark"] input,
+html[data-theme="dark"] textarea,
+html[data-theme="dark"] select {
+  color: #F8FAFC !important;
+  -webkit-text-fill-color: #F8FAFC !important;
+}

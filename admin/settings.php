@@ -28,7 +28,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     } else {
         $keys = [
             'site_name', 'business_email', 'whatsapp_number', 'contact_phone',
-            'location', 'gstin_udyam', 'office_hours', 'uptime_target',
+            'location', 'gstin_udyam', 'office_hours', 'uptime_target', 'stat_load_time', 'stat_uptime_sla', 'stat_response_sla',
             'footer_tagline', 'footer_note', 'footer_copyright',
             'social_instagram', 'social_facebook', 'social_youtube',
             'social_telegram', 'social_linkedin', 'social_github', 'tier_price_squad', 'tier_price_mvp', 'tier_price_advisory', 'social_instagram', 'social_gbp', 'social_twitter', 'social_whatsapp_link', 'razorpay_key_id', 'razorpay_key_secret', 'rc_auth_userid', 'rc_api_key', 'rc_env', 'agency_markup_percent', 'calcom_url'
@@ -143,7 +143,7 @@ require_once __DIR__ . '/../includes/admin_header.php';
         </div>
         <div>
           <label class="block text-xs text-muted mb-1">Uptime Target</label>
-          <input type="text" name="uptime_target" value="<?= e(getSetting('uptime_target', '99.9% target')) ?>" class="input-glass text-sm">
+          <input type="text" name="uptime_target" value="<?= e(getSetting('uptime_target', 'stat_load_time', 'stat_uptime_sla', 'stat_response_sla', '99.9% target')) ?>" class="input-glass text-sm">
         </div>
       </div>
     </div>
@@ -224,6 +224,27 @@ require_once __DIR__ . '/../includes/admin_header.php';
       </div>
     </div>
 
+
+        <div class="rounded-2xl border border-white/15 bg-slate-900/60 p-6 space-y-4 mt-6">
+      <div class="border-b border-white/10 pb-3">
+        <h2 class="text-base font-bold">Hero Stats (Load Time, Uptime SLA, Response SLA)</h2>
+        <p class="text-xs text-muted mt-1">Yeh teeno numbers homepage ke hero section mein dikhenge.</p>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div>
+          <label class="block text-xs font-medium text-slate-300 mb-1.5">Load Time</label>
+          <input type="text" name="stat_load_time" value="<?= e(getSetting('stat_load_time', '<2s')) ?>" placeholder="e.g. <2s" class="input-glass text-sm">
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-slate-300 mb-1.5">Uptime SLA</label>
+          <input type="text" name="stat_uptime_sla" value="<?= e(getSetting('stat_uptime_sla', '99.98%')) ?>" placeholder="e.g. 99.98%" class="input-glass text-sm">
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-slate-300 mb-1.5">Response SLA</label>
+          <input type="text" name="stat_response_sla" value="<?= e(getSetting('stat_response_sla', '24h')) ?>" placeholder="e.g. 24h" class="input-glass text-sm">
+        </div>
+      </div>
+    </div>
 
     <button type="submit" class="btn-primary px-6 py-2.5 rounded-xl text-xs cursor-pointer">Save All Settings</button>
   

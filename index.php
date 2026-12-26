@@ -66,15 +66,15 @@ require_once __DIR__ . '/includes/header.php';
       <!-- SLA Metrics -->
       <div class="grid grid-cols-3 gap-4 max-w-lg pt-4 border-t border-white/10">
         <div>
-          <div class="text-lg sm:text-xl font-bold text-white">&lt;2s</div>
+          <div class="text-lg sm:text-xl font-bold text-white"><?= e(function_exists('get_setting') ? get_setting('stat_load_time', '<2s') : '<2s') ?></div>
           <div class="text-xs text-slate-400">Load Time</div>
         </div>
         <div>
-          <div class="text-lg sm:text-xl font-bold text-white">99.98%</div>
+          <div class="text-lg sm:text-xl font-bold text-white"><?= e(function_exists('get_setting') ? get_setting('stat_uptime_sla', '99.98%') : '99.98%') ?></div>
           <div class="text-xs text-slate-400">Uptime SLA</div>
         </div>
         <div>
-          <div class="text-lg sm:text-xl font-bold text-white">24h</div>
+          <div class="text-lg sm:text-xl font-bold text-white"><?= e(function_exists('get_setting') ? get_setting('stat_response_sla', '24h') : '24h') ?></div>
           <div class="text-xs text-slate-400">Response SLA</div>
         </div>
       </div>
@@ -191,38 +191,94 @@ require_once __DIR__ . '/includes/header.php';
     </div>
   </div>
 
-  <!-- CSS-only Bar Chart -->
-  <div style="display:grid; grid-template-columns:repeat(6,1fr); gap:clamp(8px,2vw,18px); align-items:end; height:190px; padding:20px 16px 14px; border-radius:16px; background:var(--bg-subtle); border:1px solid var(--border);">
-    <div style="display:flex; flex-direction:column; align-items:center; gap:8px; height:100%; justify-content:flex-end;">
-      <span style="font-size:11px; color:var(--text-muted);">₹1.2L</span>
-      <div style="width:100%; max-width:48px; height:29%; background:var(--text); opacity:0.30; border-radius:8px 8px 4px 4px;"></div>
-      <span style="font-size:11px; font-weight:600; color:var(--text-muted);">Jan</span>
-    </div>
-    <div style="display:flex; flex-direction:column; align-items:center; gap:8px; height:100%; justify-content:flex-end;">
-      <span style="font-size:11px; color:var(--text-muted);">₹1.8L</span>
-      <div style="width:100%; max-width:48px; height:44%; background:var(--text); opacity:0.44; border-radius:8px 8px 4px 4px;"></div>
-      <span style="font-size:11px; font-weight:600; color:var(--text-muted);">Feb</span>
-    </div>
-    <div style="display:flex; flex-direction:column; align-items:center; gap:8px; height:100%; justify-content:flex-end;">
-      <span style="font-size:11px; color:var(--text-muted);">₹2.1L</span>
-      <div style="width:100%; max-width:48px; height:51%; background:var(--text); opacity:0.58; border-radius:8px 8px 4px 4px;"></div>
-      <span style="font-size:11px; font-weight:600; color:var(--text-muted);">Mar</span>
-    </div>
-    <div style="display:flex; flex-direction:column; align-items:center; gap:8px; height:100%; justify-content:flex-end;">
-      <span style="font-size:11px; color:var(--text-muted);">₹2.9L</span>
-      <div style="width:100%; max-width:48px; height:71%; background:var(--text); opacity:0.72; border-radius:8px 8px 4px 4px;"></div>
-      <span style="font-size:11px; font-weight:600; color:var(--text-muted);">Apr</span>
-    </div>
-    <div style="display:flex; flex-direction:column; align-items:center; gap:8px; height:100%; justify-content:flex-end;">
-      <span style="font-size:11px; color:var(--text-muted);">₹3.4L</span>
-      <div style="width:100%; max-width:48px; height:83%; background:var(--text); opacity:0.86; border-radius:8px 8px 4px 4px;"></div>
-      <span style="font-size:11px; font-weight:600; color:var(--text-muted);">May</span>
-    </div>
-    <div style="display:flex; flex-direction:column; align-items:center; gap:8px; height:100%; justify-content:flex-end;">
-      <span style="font-size:11px; color:var(--text); font-weight:700;">₹4.1L</span>
-      <div style="width:100%; max-width:48px; height:100%; background:var(--text); opacity:1; border-radius:8px 8px 4px 4px;"></div>
-      <span style="font-size:11px; font-weight:700; color:var(--text);">Jun</span>
-    </div>
+    <!-- Growth Bar Chart with Blue->Gold Bars & Glowing Curve (Zero Watermark SVG) -->
+  <div style="position:relative; width:100%; border-radius:16px; padding:16px 14px 10px; background:linear-gradient(180deg, #071022 0%, #0b1936 100%); border:1px solid rgba(56,189,248,0.18); overflow:hidden;">
+    <svg viewBox="0 0 800 260" xmlns="http://www.w3.org/2000/svg" style="width:100%; height:auto; display:block;">
+      <defs>
+        <linearGradient id="aaBlueBar" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.95"/>
+          <stop offset="60%" stop-color="#2563eb" stop-opacity="0.65"/>
+          <stop offset="100%" stop-color="#0b1936" stop-opacity="0.05"/>
+        </linearGradient>
+        <linearGradient id="aaGoldBar" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#fbbf24" stop-opacity="1"/>
+          <stop offset="55%" stop-color="#f59e0b" stop-opacity="0.75"/>
+          <stop offset="100%" stop-color="#0b1936" stop-opacity="0.05"/>
+        </linearGradient>
+        <linearGradient id="aaCurve" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stop-color="#93c5fd" stop-opacity="0.25"/>
+          <stop offset="50%" stop-color="#e0f2fe" stop-opacity="0.95"/>
+          <stop offset="100%" stop-color="#ffffff" stop-opacity="1"/>
+        </linearGradient>
+        <filter id="aaGlow" x="-30%" y="-30%" width="160%" height="160%">
+          <feGaussianBlur stdDeviation="4" result="blur"/>
+          <feMerge>
+            <feMergeNode in="blur"/>
+            <feMergeNode in="SourceGraphic"/>
+          </feMerge>
+        </filter>
+        <radialGradient id="aaSpark" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#ffffff" stop-opacity="1"/>
+          <stop offset="40%" stop-color="#bae6fd" stop-opacity="0.8"/>
+          <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+        </radialGradient>
+      </defs>
+
+      <!-- Subtle baseline grid -->
+      <line x1="28" y1="228" x2="772" y2="228" stroke="rgba(148,163,184,0.12)" stroke-width="1"/>
+
+      <!-- 24 Blue Gradient Bars -->
+      <rect x="34"  y="168" width="14" height="60"  rx="2" fill="url(#aaBlueBar)"/>
+      <rect x="60"  y="184" width="14" height="44"  rx="2" fill="url(#aaBlueBar)"/>
+      <rect x="86"  y="166" width="14" height="62"  rx="2" fill="url(#aaBlueBar)"/>
+      <rect x="112" y="192" width="14" height="36"  rx="2" fill="url(#aaBlueBar)"/>
+      <rect x="138" y="176" width="14" height="52"  rx="2" fill="url(#aaBlueBar)"/>
+      <rect x="164" y="152" width="14" height="76"  rx="2" fill="url(#aaBlueBar)"/>
+      <rect x="190" y="142" width="14" height="86"  rx="2" fill="url(#aaBlueBar)"/>
+      <rect x="216" y="122" width="14" height="106" rx="2" fill="url(#aaBlueBar)"/>
+      <rect x="242" y="158" width="14" height="70"  rx="2" fill="url(#aaBlueBar)"/>
+      <rect x="268" y="136" width="14" height="92"  rx="2" fill="url(#aaBlueBar)"/>
+      <rect x="294" y="114" width="14" height="114" rx="2" fill="url(#aaBlueBar)"/>
+      <rect x="320" y="124" width="14" height="104" rx="2" fill="url(#aaBlueBar)"/>
+      <rect x="346" y="154" width="14" height="74"  rx="2" fill="url(#aaBlueBar)"/>
+      <rect x="372" y="140" width="14" height="88"  rx="2" fill="url(#aaBlueBar)"/>
+      <rect x="398" y="168" width="14" height="60"  rx="2" fill="url(#aaBlueBar)"/>
+      <rect x="424" y="106" width="14" height="122" rx="2" fill="url(#aaBlueBar)"/>
+      <rect x="450" y="116" width="14" height="112" rx="2" fill="url(#aaBlueBar)"/>
+      <rect x="476" y="88"  width="14" height="140" rx="2" fill="url(#aaBlueBar)"/>
+      <rect x="502" y="132" width="14" height="96"  rx="2" fill="url(#aaBlueBar)"/>
+      <rect x="528" y="112" width="14" height="116" rx="2" fill="url(#aaBlueBar)"/>
+      <rect x="554" y="96"  width="14" height="132" rx="2" fill="url(#aaBlueBar)"/>
+      <rect x="580" y="126" width="14" height="102" rx="2" fill="url(#aaBlueBar)"/>
+      <rect x="606" y="82"  width="14" height="146" rx="2" fill="url(#aaBlueBar)"/>
+      <rect x="632" y="90"  width="14" height="138" rx="2" fill="url(#aaBlueBar)"/>
+
+      <!-- 3 Golden-Orange Highlight Bars -->
+      <rect x="662" y="64"  width="16" height="164" rx="2" fill="url(#aaGoldBar)"/>
+      <rect x="692" y="48"  width="16" height="180" rx="2" fill="url(#aaGoldBar)"/>
+      <rect x="722" y="34"  width="16" height="194" rx="2" fill="url(#aaGoldBar)"/>
+
+      <!-- Glowing Upward Growth Curve -->
+      <path d="M 42 158 C 200 170, 390 156, 560 96 C 640 68, 695 44, 732 20"
+            fill="none" stroke="url(#aaCurve)" stroke-width="3.2" stroke-linecap="round" filter="url(#aaGlow)"/>
+
+      <!-- Sparkle Nodes -->
+      <circle cx="42"  cy="158" r="7"  fill="url(#aaSpark)"/>
+      <circle cx="404" cy="140" r="10" fill="url(#aaSpark)"/>
+      <circle cx="578" cy="89"  r="11" fill="url(#aaSpark)"/>
+      <circle cx="732" cy="20"  r="18" fill="url(#aaSpark)"/>
+      <circle cx="732" cy="20"  r="4"  fill="#ffffff"/>
+
+      <!-- Month Labels -->
+      <g fill="#94a3b8" font-size="11" font-weight="600" font-family="-apple-system, BlinkMacSystemFont, sans-serif" text-anchor="middle">
+        <text x="67"  y="248">Jan</text>
+        <text x="197" y="248">Feb</text>
+        <text x="327" y="248">Mar</text>
+        <text x="457" y="248">Apr</text>
+        <text x="587" y="248">May</text>
+        <text x="716" y="248" fill="#fbbf24">Jun</text>
+      </g>
+    </svg>
   </div>
 
   <!-- Clean 3-Column Metrics -->
@@ -1329,7 +1385,7 @@ function selectProjectType(type, btn) {
   document.querySelectorAll(".project-chip").forEach(c => {
     c.className = "project-chip px-4 py-3.5 rounded-2xl text-xs sm:text-sm font-semibold border border-white/15 bg-white/[0.04] text-slate-200 hover:border-cyan-400/50 transition";
   });
-  btn.className = "project-chip px-4 py-3.5 rounded-2xl text-xs sm:text-sm font-semibold border border-cyan-400 bg-cyan-500/20 text-white transition";
+  btn.className = "project-chip aa-chip-selected px-4 py-3.5 rounded-2xl text-xs sm:text-sm font-semibold border border-cyan-400 bg-cyan-500/20 text-white transition";
   showLeadError("");
 }
 

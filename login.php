@@ -46,11 +46,11 @@ $PAGE_TITLE = 'Client Login — ' . $SITE_NAME;
   <script src="https://cdn.tailwindcss.com"></script>
   <script>tailwind.config = { darkMode: "class" };</script>
   <link rel="stylesheet" href="/assets/css/style.css?v=1797664087">
-  <link rel="icon" type="image/png" href="/assets/img/favicon.png?v=new3">
-  <link rel="shortcut icon" type="image/png" href="/assets/img/favicon.png?v=new3">
+  <link rel="icon" type="image/png" href="/assets/img/favicon.png?v=emblem1">
+  <link rel="shortcut icon" type="image/png" href="/assets/img/favicon.png?v=emblem1">
   <link rel="stylesheet" href="/assets/css/premium-dark.css?v=1797667974">
   <link rel="stylesheet" href="/assets/css/premium-light.css?v=1797668056">
-<link rel="stylesheet" href="/assets/css/aa-master-theme.css?v=83">
+<link rel="stylesheet" href="/assets/css/aa-master-theme.css?v=91">
 </head>
 <body class="min-h-screen flex flex-col items-center justify-center p-4"><?php
 ?>

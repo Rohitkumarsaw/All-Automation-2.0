@@ -1,14 +1,15 @@
-*.bak
-*.log
-.DS_Store
-Thumbs.db
-config/domain_config.php
-.env
-*.env
-config/secrets.php
-uploads/leads.log
 
-logs/
 *.bak
+*.bak_*
 *.bak_rc
+config/domain_config.php
+config/secrets.php
+.DS_Store
+*.env
+.env
+*.log
+logs/
 node_modules/
+*.sql
+Thumbs.db
+uploads/leads.log

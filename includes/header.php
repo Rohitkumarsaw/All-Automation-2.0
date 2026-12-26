@@ -7,7 +7,69 @@ if (!isset($PAGE_TITLE)) $PAGE_TITLE = $SITE_NAME . ' — Automation & Custom We
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title><?= e($PAGE_TITLE) ?></title>
-  <meta name="description" content="Custom websites, workflow automation, AI calling agents, and business dashboards for teams in India.">
+  <meta name="description" content="<?= e(isset($PAGE_DESC) && $PAGE_DESC !== "" ? $PAGE_DESC : "Custom websites, PHP/MySQL portals, workflow automation, AI calling agents, and business dashboards for growing businesses and institutions in India.") ?>">
+<?php
+// === aaSeoBlock: Next-Level Dynamic SEO ===
+$seo_site_name = function_exists("get_setting") ? get_setting("site_name", "All Automation") : "All Automation";
+$seo_desc      = isset($PAGE_DESC) && $PAGE_DESC !== "" ? $PAGE_DESC : "Custom websites, PHP/MySQL portals, workflow automation, AI calling agents, and business dashboards for growing businesses and institutions in India.";
+$seo_script    = basename($_SERVER["SCRIPT_NAME"] ?? "index.php");
+$seo_canonical = "https://allautomation.in/" . ($seo_script === "index.php" ? "" : $seo_script);
+$seo_noindex   = in_array($seo_script, ["login.php", "register.php", "forgot-password.php", "reset-password.php", "logout.php", "invoice_pdf.php", "clean_sandbox.php"], true);
+$seo_robots    = $seo_noindex ? "noindex, nofollow" : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1";
+$seo_image     = "https://allautomation.in/assets/img/favicon.png";
+$seo_email     = function_exists("get_setting") ? get_setting("business_email", "info@allautomation.in") : "info@allautomation.in";
+$seo_phone     = function_exists("get_setting") ? get_setting("whatsapp_number", "919257796174") : "919257796174";
+$seo_location  = function_exists("get_setting") ? get_setting("location", "Patna, Bihar, India") : "Patna, Bihar, India";
+?>
+  <meta name="robots" content="<?= e($seo_robots) ?>">
+  <meta name="theme-color" content="#0A0A0A">
+  <link rel="canonical" href="<?= e($seo_canonical) ?>">
+
+  <!-- Open Graph / WhatsApp / LinkedIn Preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="<?= e($seo_site_name) ?>">
+  <meta property="og:locale" content="en_IN">
+  <meta property="og:title" content="<?= e($PAGE_TITLE) ?>">
+  <meta property="og:description" content="<?= e($seo_desc) ?>">
+  <meta property="og:url" content="<?= e($seo_canonical) ?>">
+  <meta property="og:image" content="<?= e($seo_image) ?>">
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="<?= e($PAGE_TITLE) ?>">
+  <meta name="twitter:description" content="<?= e($seo_desc) ?>">
+  <meta name="twitter:image" content="<?= e($seo_image) ?>">
+
+  <!-- JSON-LD Structured Data (Organization + LocalBusiness + WebSite) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://allautomation.in/#organization",
+        "name": <?= json_encode($seo_site_name) ?>,
+        "url": "https://allautomation.in/",
+        "logo": <?= json_encode($seo_image) ?>,
+        "email": <?= json_encode($seo_email) ?>,
+        "telephone": <?= json_encode("+" . ltrim(preg_replace("/\D+/", "", $seo_phone), "+")) ?>,
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": <?= json_encode($seo_location) ?>,
+          "addressCountry": "IN"
+        }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://allautomation.in/#website",
+        "url": "https://allautomation.in/",
+        "name": <?= json_encode($seo_site_name) ?>,
+        "publisher": { "@id": "https://allautomation.in/#organization" },
+        "inLanguage": "en-IN"
+      }
+    ]
+  }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
@@ -16,16 +78,16 @@ if (!isset($PAGE_TITLE)) $PAGE_TITLE = $SITE_NAME . ' — Automation & Custom We
     tailwind.config = { darkMode: 'class' };
   </script>
   <link rel="stylesheet" href="/assets/css/style.css?v=1797664087">
-    <link rel="icon" type="image/png" href="/assets/img/favicon.png?v=new3">
-  <link rel="shortcut icon" type="image/png" href="/assets/img/favicon.png?v=new3">
-<link rel="stylesheet" href="/assets/css/aa-master-theme.css?v=83">
+    <link rel="icon" type="image/png" href="/assets/img/favicon.png?v=emblem1">
+  <link rel="shortcut icon" type="image/png" href="/assets/img/favicon.png?v=emblem1">
+<link rel="stylesheet" href="/assets/css/aa-master-theme.css?v=91">
 <script src="/assets/js/star-rain.js?v=36" defer></script>
 </head>
 <body class="min-h-screen flex flex-col has-bottom-dock">
 
 <header class="sticky top-0 z-50 px-3 sm:px-6 pt-3">
   <div class="max-w-7xl mx-auto liquid-glass rounded-2xl px-4 sm:px-6 py-3 flex items-center justify-between gap-4">
-    <a href="/index.php" class="flex items-center gap-2.5 font-bold text-lg tracking-tight"><img src="/assets/img/logo.png?v=new2" alt="Logo" class="h-7 w-7 rounded-lg object-contain inline-block mr-2 align-middle">
+    <a href="/index.php" class="flex items-center gap-2.5 font-bold text-lg tracking-tight"><img src="/assets/img/logo.png?v=emblem1" alt="Logo" class="h-7 w-7 rounded-lg object-contain inline-block mr-2 align-middle">
       <span><?= e($SITE_NAME) ?></span>
     </a>
 

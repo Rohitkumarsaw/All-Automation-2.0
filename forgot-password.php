@@ -166,9 +166,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       color: var(--link);
     }
   </style>
-<link rel="stylesheet" href="/assets/css/aa-master-theme.css?v=83">
-<link rel="icon" type="image/png" href="/assets/img/favicon.png?v=new3">
-<link rel="shortcut icon" type="image/png" href="/assets/img/favicon.png?v=new3">
+<link rel="stylesheet" href="/assets/css/aa-master-theme.css?v=91">
+<link rel="icon" type="image/png" href="/assets/img/favicon.png?v=emblem1">
+<link rel="shortcut icon" type="image/png" href="/assets/img/favicon.png?v=emblem1">
 </head>
 <body class="min-h-screen flex items-center justify-center p-4">
   <div class="relative w-full max-w-md auth-card rounded-3xl p-8 space-y-6">

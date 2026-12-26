@@ -1,5 +1,34 @@
 </main>
 
+<?php
+$ft_site_name  = function_exists('get_setting') ? get_setting('site_name', $SITE_NAME ?? 'All Automation') : ($SITE_NAME ?? 'All Automation');
+$ft_email      = function_exists('get_setting') ? get_setting('business_email', '') : '';
+$ft_whatsapp   = function_exists('get_setting') ? preg_replace('/\D+/', '', get_setting('whatsapp_number', $WHATSAPP_NUM ?? '')) : preg_replace('/\D+/', '', $WHATSAPP_NUM ?? '');
+$ft_phone      = function_exists('get_setting') ? get_setting('contact_phone', '') : '';
+$ft_location   = function_exists('get_setting') ? get_setting('location', '') : '';
+$ft_hours      = function_exists('get_setting') ? get_setting('office_hours', '') : '';
+$ft_gstin      = function_exists('get_setting') ? get_setting('gstin_udyam', '') : '';
+$ft_tagline    = function_exists('get_setting') ? get_setting('footer_tagline', 'Practical websites, custom PHP/MySQL portals, and workflow automation for growing businesses and institutions in India.') : 'Practical websites, custom PHP/MySQL portals, and workflow automation for growing businesses and institutions in India.';
+$ft_note       = function_exists('get_setting') ? get_setting('footer_note', '') : '';
+$ft_copyright  = function_exists('get_setting') ? get_setting('footer_copyright', '© ' . date('Y') . ' ' . $ft_site_name . '. All rights reserved.') : ('© ' . date('Y') . ' ' . $ft_site_name . '. All rights reserved.');
+
+$ft_socials = [
+    'Instagram' => function_exists('get_setting') ? trim(get_setting('social_instagram', '')) : '',
+    'Facebook'  => function_exists('get_setting') ? trim(get_setting('social_facebook', '')) : '',
+    'WhatsApp'  => function_exists('get_setting') ? trim(get_setting('social_whatsapp_link', '')) : '',
+    'Telegram'  => function_exists('get_setting') ? trim(get_setting('social_telegram', '')) : '',
+    'YouTube'   => function_exists('get_setting') ? trim(get_setting('social_youtube', '')) : '',
+    'LinkedIn'  => function_exists('get_setting') ? trim(get_setting('social_linkedin', '')) : '',
+    'Google'    => function_exists('get_setting') ? trim(get_setting('social_gbp', '')) : '',
+    'X'         => function_exists('get_setting') ? trim(get_setting('social_twitter', '')) : '',
+];
+// Agar WhatsApp channel URL khali ho par WhatsApp number ho, to direct wa.me link dikhao
+if ($ft_socials['WhatsApp'] === '' && $ft_whatsapp !== '') {
+    $ft_socials['WhatsApp'] = 'https://wa.me/' . $ft_whatsapp;
+}
+$ft_socials = array_filter($ft_socials, fn($url) => $url !== '' && $url !== '#');
+?>
+
 <footer class="w-full mt-16 px-3 sm:px-6 pb-8">
   <div class="liquid-glass rounded-3xl p-6 sm:p-10 space-y-8">
     <!-- Top Mini CTA Strip -->
@@ -10,8 +39,8 @@
       </div>
       <div class="flex flex-wrap gap-3">
         <a href="/index.php#contact" class="btn-primary px-5 py-2.5 rounded-xl text-xs font-semibold">Book Free Consultation</a>
-        <?php if (!empty($WHATSAPP_NUM)): ?>
-          <a href="https://wa.me/<?= e($WHATSAPP_NUM) ?>?text=Hi%20All%20Automation%2C%20I%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener" class="liquid-glass px-5 py-2.5 rounded-xl text-xs font-semibold">WhatsApp Us</a>
+        <?php if ($ft_whatsapp !== ''): ?>
+          <a href="https://wa.me/<?= e($ft_whatsapp) ?>?text=Hi%20<?= rawurlencode($ft_site_name) ?>%2C%20I%20would%20like%20to%20discuss%20a%20project." target="_blank" rel="noopener" class="liquid-glass px-5 py-2.5 rounded-xl text-xs font-semibold">WhatsApp Us</a>
         <?php endif; ?>
       </div>
     </div>
@@ -20,14 +49,23 @@
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 text-sm">
       <!-- Brand -->
       <div class="space-y-3">
-        <a href="/index.php" class="text-lg font-extrabold tracking-tight inline-block"><?= e($SITE_NAME ?? 'All Automation') ?></a>
-        <p class="text-xs text-muted leading-relaxed">
-          Practical websites, custom PHP/MySQL portals, and workflow automation for growing businesses and institutions in India.
-        </p>
-        <div class="text-xs text-muted space-y-1 pt-1">
-          <div>Patna, Bihar, India</div>
-          <div>GSTIN / Udyam: Add GSTIN / Udyam Number</div>
-        </div>
+        <a href="/index.php" class="text-lg font-extrabold tracking-tight inline-block"><?= e($ft_site_name) ?></a>
+        <?php if ($ft_tagline !== ''): ?>
+          <p class="text-xs text-muted leading-relaxed"><?= e($ft_tagline) ?></p>
+        <?php endif; ?>
+        <?php if ($ft_location !== '' || $ft_hours !== '' || ($ft_gstin !== '' && stripos($ft_gstin, 'Add GSTIN') === false)): ?>
+          <div class="text-xs text-muted space-y-1 pt-1">
+            <?php if ($ft_location !== ''): ?>
+              <div><?= e($ft_location) ?></div>
+            <?php endif; ?>
+            <?php if ($ft_hours !== ''): ?>
+              <div><?= e($ft_hours) ?></div>
+            <?php endif; ?>
+            <?php if ($ft_gstin !== '' && stripos($ft_gstin, 'Add GSTIN') === false): ?>
+              <div>GSTIN / Udyam: <?= e($ft_gstin) ?></div>
+            <?php endif; ?>
+          </div>
+        <?php endif; ?>
       </div>
 
       <!-- Quick Links -->
@@ -47,34 +85,37 @@
       <div class="space-y-3">
         <h4 class="text-xs font-bold uppercase tracking-widest text-muted">Contact</h4>
         <ul class="space-y-2 text-xs text-muted">
-          <li>Email: <a href="mailto:info@allautomation.in" class="hover:underline text-current font-medium">info@allautomation.in</a></li>
-          <?php if (!empty($WHATSAPP_NUM)): ?>
-            <li>WhatsApp: <a href="https://wa.me/<?= e($WHATSAPP_NUM) ?>" target="_blank" rel="noopener" class="hover:underline text-current font-medium">+<?= e($WHATSAPP_NUM) ?></a></li>
-          <?php else: ?>
-            <li>WhatsApp: <a href="https://wa.me/919257796174" target="_blank" rel="noopener" class="hover:underline text-current font-medium">+91 9257796174</a></li>
+          <?php if ($ft_email !== ''): ?>
+            <li>Email: <a href="mailto:<?= e($ft_email) ?>" class="hover:underline text-current font-medium"><?= e($ft_email) ?></a></li>
           <?php endif; ?>
-          <li class="pt-1 text-[11px] leading-relaxed">We follow security best practices and respect full client data ownership.</li>
+          <?php if ($ft_phone !== ''): ?>
+            <li>Phone: <a href="tel:<?= e(preg_replace('/\s+/', '', $ft_phone)) ?>" class="hover:underline text-current font-medium"><?= e($ft_phone) ?></a></li>
+          <?php endif; ?>
+          <?php if ($ft_whatsapp !== ''): ?>
+            <li>WhatsApp: <a href="https://wa.me/<?= e($ft_whatsapp) ?>" target="_blank" rel="noopener" class="hover:underline text-current font-medium">+<?= e($ft_whatsapp) ?></a></li>
+          <?php endif; ?>
+          <?php if ($ft_note !== ''): ?>
+            <li class="pt-1 text-[11px] leading-relaxed"><?= e($ft_note) ?></li>
+          <?php endif; ?>
         </ul>
       </div>
 
       <!-- Social Links -->
-      <div class="space-y-3">
-        <h4 class="text-xs font-bold uppercase tracking-widest text-muted">Connect</h4>
-        <div class="flex flex-wrap gap-2">
-          <a href="#" target="_blank" rel="noopener" class="liquid-glass px-3 py-1.5 rounded-lg text-[11px] font-medium">Instagram</a>
-          <a href="#" target="_blank" rel="noopener" class="liquid-glass px-3 py-1.5 rounded-lg text-[11px] font-medium">Facebook</a>
-          <a href="https://wa.me/<?= e(!empty($WHATSAPP_NUM) ? $WHATSAPP_NUM : '919257796174') ?>" target="_blank" rel="noopener" class="liquid-glass px-3 py-1.5 rounded-lg text-[11px] font-medium">WhatsApp</a>
-          <a href="#" target="_blank" rel="noopener" class="liquid-glass px-3 py-1.5 rounded-lg text-[11px] font-medium">Telegram</a>
-          <a href="#" target="_blank" rel="noopener" class="liquid-glass px-3 py-1.5 rounded-lg text-[11px] font-medium">YouTube</a>
-          <a href="#" target="_blank" rel="noopener" class="liquid-glass px-3 py-1.5 rounded-lg text-[11px] font-medium">LinkedIn</a>
-          <a href="#" target="_blank" rel="noopener" class="liquid-glass px-3 py-1.5 rounded-lg text-[11px] font-medium">X</a>
+      <?php if (!empty($ft_socials)): ?>
+        <div class="space-y-3">
+          <h4 class="text-xs font-bold uppercase tracking-widest text-muted">Connect</h4>
+          <div class="flex flex-wrap gap-2">
+            <?php foreach ($ft_socials as $label => $url): ?>
+              <a href="<?= e($url) ?>" target="_blank" rel="noopener" class="liquid-glass px-3 py-1.5 rounded-lg text-[11px] font-medium"><?= e($label) ?></a>
+            <?php endforeach; ?>
+          </div>
         </div>
-      </div>
+      <?php endif; ?>
     </div>
 
     <!-- Bottom Copyright Bar -->
     <div class="pt-5 border-t border-black/10 dark:border-white/10 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] text-muted">
-      <div>&copy; <?= 2027 ?> <?= e($SITE_NAME ?? 'All Automation') ?>. All rights reserved.</div>
+      <div><?= e($ft_copyright) ?></div>
       <div class="flex items-center gap-4"><a href="/privacy.php" class="hover:underline">Privacy Policy</a><a href="/terms.php" class="hover:underline">Terms of Service</a></div>
     </div>
   </div>

@@ -59,6 +59,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     $stmt->execute([$k, trim($_POST[$k])]);
                 }
             }
+            unset($GLOBALS["_AA_SETTINGS_CACHE"]);
             $msg = 'Contact section details updated successfully!';
         } elseif ($action === 'toggle_read') {
             $id = (int)($_POST['id'] ?? 0);
@@ -79,6 +80,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
+// Direct fresh fetch from site_settings (no stale cache)
 // Fetch messages
 $messages = $pdo->query("SELECT * FROM contact_messages ORDER BY created_at DESC")->fetchAll(PDO::FETCH_ASSOC);
 $unreadCount = 0;
@@ -90,6 +92,65 @@ $PAGE_TITLE = 'Contact Messages & Details — ' . $SITE_NAME;
 include __DIR__ . '/../includes/admin_header.php';
 ?>
 
+
+<style id="aaAdminInputFix">
+  /* LIGHT MODE: Pure black text on white input */
+  html:not(.dark) body main section.liquid-glass form input[type="text"],
+  html:not(.dark) body main section.liquid-glass form input[type="email"],
+  html:not(.dark) body main section.liquid-glass form textarea,
+  html:not(.dark) body main section form input[type="text"],
+  html:not(.dark) body main section form input[type="email"],
+  html:not(.dark) body main section form textarea {
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+    background-color: #FFFFFF !important;
+    border: 1px solid rgba(0, 0, 0, 0.22) !important;
+    caret-color: #000000 !important;
+    opacity: 1 !important;
+  }
+
+  /* DARK MODE: Pure white text on dark input */
+  html.dark body main section.liquid-glass form input[type="text"],
+  html.dark body main section.liquid-glass form input[type="email"],
+  html.dark body main section.liquid-glass form textarea,
+  html.dark body main section form input[type="text"],
+  html.dark body main section form input[type="email"],
+  html.dark body main section form textarea {
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+    background-color: #0A0A0A !important;
+    border: 1px solid rgba(255, 255, 255, 0.24) !important;
+    caret-color: #FFFFFF !important;
+    opacity: 1 !important;
+  }
+
+  html:not(.dark) body main section form input:focus,
+  html:not(.dark) body main section form textarea:focus,
+  html.dark body main section form input:focus,
+  html.dark body main section form textarea:focus {
+    border-color: #F59E0B !important;
+    outline: none !important;
+  }
+
+  html:not(.dark) body textarea#aaSubtitleField,
+  html:not(.dark) textarea#aaSubtitleField {
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+    background-color: #FFFFFF !important;
+    border: 1px solid rgba(0, 0, 0, 0.22) !important;
+    caret-color: #000000 !important;
+    opacity: 1 !important;
+  }
+  html.dark body textarea#aaSubtitleField,
+  html.dark textarea#aaSubtitleField {
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+    background-color: #0A0A0A !important;
+    border: 1px solid rgba(255, 255, 255, 0.24) !important;
+    caret-color: #FFFFFF !important;
+    opacity: 1 !important;
+  }
+</style>
 <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-8 space-y-8">
   <div class="flex flex-wrap items-center justify-between gap-4">
     <div>
@@ -120,7 +181,9 @@ include __DIR__ . '/../includes/admin_header.php';
   <!-- Section 1: Edit Contact Section Details -->
   <section class="liquid-glass rounded-3xl p-6 sm:p-7">
     <h2 class="text-lg font-bold mb-4">Edit #contact Section Details</h2>
-    <form method="POST" class="space-y-4">
+    
+
+<form method="POST" class="space-y-4">
       <input type="hidden" name="csrf_token" value="<?= e(csrf_token()) ?>">
       <input type="hidden" name="action" value="save_contact_details">
 
@@ -137,7 +200,7 @@ include __DIR__ . '/../includes/admin_header.php';
 
       <div>
         <label class="block text-xs font-semibold mb-1.5 text-muted">Subtitle</label>
-        <textarea name="contact_subtitle" rows="2" class="w-full rounded-xl px-4 py-2.5 text-sm bg-black/20 border border-white/10 focus:outline-none focus:border-amber-400"><?= e(get_setting('contact_subtitle', 'Custom web apps, mobile apps, ya AI automation workflows ke liye message drop karo—24 hours ke andar reply mil jayega.')) ?></textarea>
+        <textarea name="contact_subtitle" id="aaSubtitleField" rows="2" class="w-full rounded-xl px-4 py-2.5 text-sm bg-black/20 border border-white/10 focus:outline-none focus:border-amber-400"><?= e(get_setting('contact_subtitle', 'Custom web apps, mobile apps, ya AI automation workflows ke liye message drop karo—24 hours ke andar reply mil jayega.')) ?></textarea>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -195,7 +258,9 @@ include __DIR__ . '/../includes/admin_header.php';
               </div>
 
               <div class="flex items-center gap-2">
-                <form method="POST" class="inline">
+                
+
+<form method="POST" class="inline">
                   <input type="hidden" name="csrf_token" value="<?= e(csrf_token()) ?>">
                   <input type="hidden" name="action" value="toggle_read">
                   <input type="hidden" name="id" value="<?= (int)$item['id'] ?>">
@@ -205,7 +270,9 @@ include __DIR__ . '/../includes/admin_header.php';
                   </button>
                 </form>
 
-                <form method="POST" class="inline" onsubmit="return confirm('Delete this message?');">
+                
+
+<form method="POST" class="inline" onsubmit="return confirm('Delete this message?');">
                   <input type="hidden" name="csrf_token" value="<?= e(csrf_token()) ?>">
                   <input type="hidden" name="action" value="delete_message">
                   <input type="hidden" name="id" value="<?= (int)$item['id'] ?>">

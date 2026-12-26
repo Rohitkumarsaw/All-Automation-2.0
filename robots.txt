@@ -1,26 +1,14 @@
-User-agent: Googlebot
-Allow: /
-
-User-agent: OAI-SearchBot
-Allow: /
-
-User-agent: ChatGPT-User
-Allow: /
-
-User-agent: Google-Extended
-Allow: /
-
-User-agent: PerplexityBot
-Allow: /
-
-User-agent: ClaudeBot
-Allow: /
-
 User-agent: *
 Allow: /
 Disallow: /admin/
 Disallow: /config/
 Disallow: /includes/
-Disallow: /api/
+Disallow: /login.php
+Disallow: /register.php
+Disallow: /forgot-password.php
+Disallow: /reset-password.php
+Disallow: /logout.php
+Disallow: /invoice_pdf.php
+Disallow: /clean_sandbox.php
 
 Sitemap: https://allautomation.in/sitemap.xml

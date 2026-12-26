@@ -79,3 +79,20 @@ $WHATSAPP_NUM = getSetting('whatsapp_number', '919257796174');
 $BUSINESS_EMAIL = getSetting('business_email', 'info@allautomation.in');
 $LOCATION = getSetting('location', 'Patna, Bihar, India');
 $GSTIN = getSetting('gstin_udyam', '');
+
+if (!function_exists("get_setting")) {
+    function get_setting(string $key, string $default = ""): string {
+        global $pdo;
+        if (!isset($GLOBALS["_AA_SETTINGS_CACHE"])) {
+            $GLOBALS["_AA_SETTINGS_CACHE"] = [];
+            try {
+                $stmt = $pdo->query("SELECT setting_key, setting_value FROM site_settings");
+                foreach ($stmt->fetchAll(PDO::FETCH_ASSOC) as $row) {
+                    $GLOBALS["_AA_SETTINGS_CACHE"][$row["setting_key"]] = (string)$row["setting_value"];
+                }
+            } catch (Throwable $e) {}
+        }
+        $c = $GLOBALS["_AA_SETTINGS_CACHE"];
+        return (array_key_exists($key, $c) && $c[$key] !== "") ? $c[$key] : $default;
+    }
+}

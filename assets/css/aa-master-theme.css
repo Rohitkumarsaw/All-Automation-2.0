@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
 
 /* ==========================================================================
    ALL AUTOMATION — STRICT BLACK & WHITE MONOCHROME THEME (v61)
@@ -1474,19 +1474,16 @@ html[data-theme="dark"] select {
   -webkit-text-fill-color: #F8FAFC !important;
 }
 
-/* === GLOBAL CUSTOM FONT: Inter + Noto Sans Devanagari + Playfair Display === */
+/* === GLOBAL CUSTOM FONT: Playfair Display (100% Site-Wide) === */
 html,
 body,
 *,
 *::before,
 *::after,
+h1, h2, h3, h4, h5, h6,
 p, span, a, li, div, label, td, th,
 button, input, select, textarea, code, pre,
 #aa-exact-cluster,
 #aa-exact-cluster * {
-  font-family: 'Inter', 'Noto Sans Devanagari', sans-serif !important;
-}
-
-h1, h2, h3, h4, .font-serif, .heading-serif {
-  font-family: 'Playfair Display', 'Noto Sans Devanagari', serif !important;
+  font-family: 'Playfair Display', serif !important;
 }

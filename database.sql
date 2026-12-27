@@ -129,11 +129,11 @@ CREATE TABLE IF NOT EXISTS activity_logs (
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
-INSERT INTO users (name, email, phone, company, password_hash, role) VALUES
+INSERT IGNORE INTO users (name, email, phone, company, password_hash, role) VALUES
 ('Admin', 'admin@allautomation.in', '+919257796174', 'All Automation', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'admin'),
 ('Demo Client', 'demo@allautomation.in', '+919876543210', 'Sample Business Pvt Ltd', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'user');
 
-INSERT INTO site_settings (setting_key, setting_value) VALUES
+INSERT IGNORE INTO site_settings (setting_key, setting_value) VALUES
 ('site_name', 'All Automation'),
 ('business_email', 'info@allautomation.in'),
 ('whatsapp_number', '919257796174'),
@@ -141,13 +141,13 @@ INSERT INTO site_settings (setting_key, setting_value) VALUES
 ('gstin_udyam', 'Add GSTIN / Udyam Number'),
 ('uptime_target', '99.9% target');
 
-INSERT INTO services (title, slug, category, short_desc, starting_price, is_featured, sort_order) VALUES
+INSERT IGNORE INTO services (title, slug, category, short_desc, starting_price, is_featured, sort_order) VALUES
 ('Starter Automation & Landing Page', 'starter-automation', 'starter', 'Fast responsive website with WhatsApp lead capture and basic workflow setup.', 5000.00, 1, 1),
 ('AI Voice & Calling Agent', 'ai-voice-agent', 'ai', 'Automated fee reminders, appointment calls, and lead qualification with clear AI disclosure.', 15000.00, 1, 2),
 ('Custom Web Platform', 'custom-web-platform', 'web', 'Bespoke PHP/MySQL or modern web applications built for speed and security.', 25000.00, 1, 3),
 ('ERP, CRM & Workflow Automation', 'erp-crm-automation', 'automation', 'Connect billing, inventory, WhatsApp alerts, and admin dashboards in one system.', 35000.00, 1, 4);
 
-INSERT INTO faqs (question, answer, sort_order) VALUES
+INSERT IGNORE INTO faqs (question, answer, sort_order) VALUES
 ('What is your typical delivery timeline?', 'Starter pages and single workflow automations typically take 1 to 2 weeks. Larger portals and ERP systems generally take 4 to 6 weeks.', 1),
 ('Do I get full ownership of the code and database?', 'Yes. Once milestones are completed, you retain full ownership of your source code and database.', 2),
 ('How does support work after launch?', 'We include 30 days of post-launch bug-fix support. Ongoing maintenance plans are available with target response times defined in your agreement.', 3);

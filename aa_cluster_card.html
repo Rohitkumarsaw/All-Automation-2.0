@@ -2,7 +2,7 @@
   #aa-exact-cluster,
   #aa-exact-cluster * {
     box-sizing: border-box !important;
-    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif !important;
+    font-family: "Inter", "Noto Sans Devanagari", sans-serif !important;
   }
 
   #aa-exact-cluster {
@@ -48,7 +48,7 @@
   }
 
   #aa-exact-cluster .ec-host {
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
+    font-family: "Inter", "Noto Sans Devanagari", sans-serif !important;
     font-size: 12.5px !important;
     color: #334155 !important;
     letter-spacing: 0.02em !important;
@@ -178,7 +178,7 @@
   }
 
   #aa-exact-cluster .ec-status {
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
+    font-family: "Inter", "Noto Sans Devanagari", sans-serif !important;
     font-size: 12px !important;
     font-weight: 600 !important;
   }
@@ -283,3 +283,108 @@
     </div>
   </div>
 </div>
+<style id="aaClusterMono">
+  /* === STRICT MONOCHROME (LIGHT MODE) === */
+  #aa-exact-cluster {
+    background: #FFFFFF !important;
+    border-color: rgba(0, 0, 0, 0.14) !important;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.06) !important;
+  }
+  #aa-exact-cluster .ec-top {
+    border-bottom-color: rgba(0, 0, 0, 0.10) !important;
+  }
+  #aa-exact-cluster .ec-dot {
+    background: #171717 !important;
+    opacity: 0.28 !important;
+  }
+  #aa-exact-cluster .ec-dot:first-child { opacity: 0.90 !important; }
+  #aa-exact-cluster .ec-dot:nth-child(2) { opacity: 0.50 !important; }
+  #aa-exact-cluster .ec-dot:nth-child(3) { opacity: 0.25 !important; }
+  #aa-exact-cluster .ec-host {
+    color: #262626 !important;
+    -webkit-text-fill-color: #262626 !important;
+  }
+  #aa-exact-cluster .ec-live {
+    background: #F4F4F5 !important;
+    color: #09090B !important;
+    -webkit-text-fill-color: #09090B !important;
+    border: 1px solid #D4D4D8 !important;
+  }
+  #aa-exact-cluster .ec-live span,
+  #aa-exact-cluster .ec-live i,
+  #aa-exact-cluster .ec-live::before {
+    background-color: #09090B !important;
+    color: #09090B !important;
+  }
+  /* Force all colored dots, status badges & subtexts to B&W in Light mode */
+  #aa-exact-cluster [style*="color"],
+  #aa-exact-cluster [class*="status"],
+  #aa-exact-cluster [class*="sub"],
+  #aa-exact-cluster [class*="badge"],
+  #aa-exact-cluster [class*="trend"] {
+    color: #27272A !important;
+    -webkit-text-fill-color: #27272A !important;
+  }
+  #aa-exact-cluster [style*="background"]:not(#aa-exact-cluster) {
+    filter: grayscale(100%) contrast(1.1) !important;
+  }
+  /* Progress bar monochrome */
+  #aa-exact-cluster [class*="bar"] > div,
+  #aa-exact-cluster [class*="progress"] > div,
+  #aa-exact-cluster [class*="fill"] {
+    background: linear-gradient(90deg, #09090B 0%, #52525B 100%) !important;
+  }
+  /* Overall safety net for any inline SVG / colored dot */
+  #aa-exact-cluster {
+    filter: grayscale(100%) !important;
+  }
+
+  /* === STRICT MONOCHROME (DARK MODE) === */
+  html.dark #aa-exact-cluster,
+  html[data-theme="dark"] #aa-exact-cluster {
+    background: #0A0A0A !important;
+    border-color: rgba(255, 255, 255, 0.16) !important;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55) !important;
+  }
+  html.dark #aa-exact-cluster .ec-top,
+  html[data-theme="dark"] #aa-exact-cluster .ec-top {
+    border-bottom-color: rgba(255, 255, 255, 0.12) !important;
+  }
+  html.dark #aa-exact-cluster .ec-dot,
+  html[data-theme="dark"] #aa-exact-cluster .ec-dot {
+    background: #FFFFFF !important;
+  }
+  html.dark #aa-exact-cluster .ec-host,
+  html[data-theme="dark"] #aa-exact-cluster .ec-host {
+    color: #D4D4D8 !important;
+    -webkit-text-fill-color: #D4D4D8 !important;
+  }
+  html.dark #aa-exact-cluster .ec-live,
+  html[data-theme="dark"] #aa-exact-cluster .ec-live {
+    background: rgba(255, 255, 255, 0.10) !important;
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+    border: 1px solid rgba(255, 255, 255, 0.25) !important;
+  }
+  html.dark #aa-exact-cluster [style*="color"],
+  html.dark #aa-exact-cluster [class*="status"],
+  html.dark #aa-exact-cluster [class*="sub"],
+  html.dark #aa-exact-cluster [class*="badge"],
+  html.dark #aa-exact-cluster [class*="trend"],
+  html[data-theme="dark"] #aa-exact-cluster [style*="color"],
+  html[data-theme="dark"] #aa-exact-cluster [class*="status"],
+  html[data-theme="dark"] #aa-exact-cluster [class*="sub"],
+  html[data-theme="dark"] #aa-exact-cluster [class*="badge"],
+  html[data-theme="dark"] #aa-exact-cluster [class*="trend"] {
+    color: #E4E4E7 !important;
+    -webkit-text-fill-color: #E4E4E7 !important;
+  }
+  html.dark #aa-exact-cluster [class*="bar"] > div,
+  html.dark #aa-exact-cluster [class*="progress"] > div,
+  html.dark #aa-exact-cluster [class*="fill"],
+  html[data-theme="dark"] #aa-exact-cluster [class*="bar"] > div,
+  html[data-theme="dark"] #aa-exact-cluster [class*="progress"] > div,
+  html[data-theme="dark"] #aa-exact-cluster [class*="fill"] {
+    background: linear-gradient(90deg, #FFFFFF 0%, #A1A1AA 100%) !important;
+  }
+</style>

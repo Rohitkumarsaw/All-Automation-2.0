@@ -2,7 +2,7 @@
 if (!isset($PAGE_TITLE)) $PAGE_TITLE = $SITE_NAME . ' — Automation & Custom Web Systems';
 ?>
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -70,9 +70,6 @@ $seo_location  = function_exists("get_setting") ? get_setting("location", "Patna
     ]
   }
   </script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = { darkMode: 'class' };
@@ -82,13 +79,19 @@ $seo_location  = function_exists("get_setting") ? get_setting("location", "Patna
   <link rel="shortcut icon" type="image/png" href="/assets/img/favicon.png?v=emblem1">
 <link rel="stylesheet" href="/assets/css/aa-master-theme.css?v=91">
 <script src="/assets/js/star-rain.js?v=36" defer></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
 </head>
 <body class="min-h-screen flex flex-col has-bottom-dock">
 
 <header class="sticky top-0 z-50 px-3 sm:px-6 pt-3">
   <div class="max-w-7xl mx-auto liquid-glass rounded-2xl px-4 sm:px-6 py-3 flex items-center justify-between gap-4">
     <a href="/index.php" class="flex items-center gap-2.5 font-bold text-lg tracking-tight"><img src="/assets/img/logo.png?v=emblem1" alt="Logo" class="h-7 w-7 rounded-lg object-contain inline-block mr-2 align-middle">
-      <span><?= e($SITE_NAME) ?></span>
+      <span class="flex flex-col leading-tight">
+        <span><?= e($SITE_NAME) ?></span>
+        <span class="text-[11.5px] font-medium tracking-wide text-slate-500 dark:text-slate-400 mt-0.5">Your Vision Our Technology</span>
+      </span>
     </a>
 
     <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-muted aa-pill-nav">

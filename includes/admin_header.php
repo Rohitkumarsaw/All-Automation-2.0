@@ -5,14 +5,11 @@ if (!isset($PAGE_TITLE)) $PAGE_TITLE = 'Admin Panel — ' . $SITE_NAME;
 $currentAdminPage = basename($_SERVER['SCRIPT_NAME'] ?? '');
 ?>
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title><?= e($PAGE_TITLE) ?></title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
   <script src="https://cdn.tailwindcss.com"></script>
   <script>tailwind.config = { darkMode: 'class' };</script>
   <link rel="stylesheet" href="/assets/css/style.css?v=<?= @filemtime(__DIR__ . "/../assets/css/style.css") ?: time() ?>">
@@ -20,6 +17,9 @@ $currentAdminPage = basename($_SERVER['SCRIPT_NAME'] ?? '');
   <link rel="shortcut icon" type="image/png" href="/assets/img/favicon.png?v=emblem1">
 <link rel="stylesheet" href="/assets/css/aa-master-theme.css?v=<?= @filemtime(__DIR__ . "/../assets/css/aa-master-theme.css") ?: time() ?>">
 <script src="/assets/js/star-rain.js?v=<?= @filemtime(__DIR__ . "/../assets/js/star-rain.js") ?: time() ?>" defer></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
 </head>
 <body class="min-h-screen flex flex-col has-bottom-dock">
 
@@ -27,7 +27,10 @@ $currentAdminPage = basename($_SERVER['SCRIPT_NAME'] ?? '');
 <header class="sticky top-0 z-50 px-3 sm:px-6 pt-3">
   <div class="max-w-7xl mx-auto liquid-glass rounded-2xl px-4 sm:px-6 py-3 flex items-center justify-between gap-4">
     <a href="/admin/dashboard.php" class="flex items-center gap-2.5 font-bold text-base tracking-tight"><img src="/assets/img/logo.png?v=emblem1" alt="Logo" class="h-7 w-7 rounded-lg object-contain inline-block mr-2 align-middle">
-      <span><?= e($SITE_NAME) ?> <span class="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-400 ml-1">Admin</span></span>
+      <span class="flex flex-col leading-tight">
+        <span class="flex items-center gap-1.5"><?= e($SITE_NAME) ?> <span class="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-400">Admin</span></span>
+        <span class="text-[11.5px] font-medium tracking-wide text-slate-500 dark:text-slate-400 mt-0.5">Your Vision Our Technology</span>
+      </span>
     </a>
 
     <nav class="hidden md:flex items-center gap-5 text-xs font-semibold text-muted aa-pill-nav">

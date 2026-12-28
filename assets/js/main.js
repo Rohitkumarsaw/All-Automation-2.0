@@ -27,7 +27,7 @@ function _oldToggleMobileNav() {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-  const saved = localStorage.getItem('aa_theme') || 'dark';
+  const saved = localStorage.getItem('aa_theme') || 'light';
   applyTheme(saved);
 });
 

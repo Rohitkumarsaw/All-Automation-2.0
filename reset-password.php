@@ -49,7 +49,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 ?>
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -57,7 +57,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     (function () {
-      const saved = localStorage.getItem('aa_theme') || 'dark';
+      const saved = localStorage.getItem('aa_theme') || 'light';
       document.documentElement.setAttribute('data-theme', saved);
       document.documentElement.classList.toggle('dark', saved === 'dark');
     })();
@@ -80,7 +80,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       --msg-err-bg: rgba(239, 68, 68, 0.12);
       --msg-err-border: rgba(220, 38, 38, 0.35);
     }
-    html[data-theme="dark"] {
+    html[data-theme="light"] {
       --bg: radial-gradient(circle at top left, #083344 0%, #090d16 45%, #2e1065 100%);
       --card-bg: rgba(15, 23, 42, 0.62);
       --card-border: rgba(255, 255, 255, 0.14);

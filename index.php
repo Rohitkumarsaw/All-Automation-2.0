@@ -301,56 +301,56 @@ require_once __DIR__ . '/includes/header.php';
 <style>
   /* Dark Mode (Obsidian match to reference screenshot) */
   html.dark #aa-perf-card,
-  html[data-theme="dark"] #aa-perf-card {
+  html[data-theme="light"] #aa-perf-card {
     background: #14161B;
     border: 1px solid rgba(255, 255, 255, 0.08);
     box-shadow: 0 22px 48px -24px rgba(0, 0, 0, 0.9);
   }
-  html.dark .aa-pf-title, html[data-theme="dark"] .aa-pf-title { color: #F8FAFC; }
-  html.dark .aa-pf-muted, html[data-theme="dark"] .aa-pf-muted { color: #94A3B8; }
-  html.dark .aa-pf-pill, html[data-theme="dark"] .aa-pf-pill {
+  html.dark .aa-pf-title, html[data-theme="light"] .aa-pf-title { color: #F8FAFC; }
+  html.dark .aa-pf-muted, html[data-theme="light"] .aa-pf-muted { color: #94A3B8; }
+  html.dark .aa-pf-pill, html[data-theme="light"] .aa-pf-pill {
     background: rgba(255, 255, 255, 0.05);
     border: 1px solid rgba(255, 255, 255, 0.12);
     color: #CBD5E1;
   }
-  html.dark .aa-pf-divider, html[data-theme="dark"] .aa-pf-divider {
+  html.dark .aa-pf-divider, html[data-theme="light"] .aa-pf-divider {
     border-top: 1px solid rgba(255, 255, 255, 0.08);
   }
-  html.dark .aa-pf-track, html[data-theme="dark"] .aa-pf-track {
+  html.dark .aa-pf-track, html[data-theme="light"] .aa-pf-track {
     background: rgba(255, 255, 255, 0.10);
   }
-  html.dark .aa-pf-row:hover, html[data-theme="dark"] .aa-pf-row:hover {
+  html.dark .aa-pf-row:hover, html[data-theme="light"] .aa-pf-row:hover {
     background: rgba(255, 255, 255, 0.04);
   }
-  html.dark #aa-pf-tip, html[data-theme="dark"] #aa-pf-tip {
+  html.dark #aa-pf-tip, html[data-theme="light"] #aa-pf-tip {
     background: #0B0D11;
     color: #F8FAFC;
     border: 1px solid rgba(56, 189, 248, 0.45);
   }
 
   /* Light Mode (Warm Ivory & Charcoal) */
-  html:not(.dark):not([data-theme="dark"]) #aa-perf-card {
+  html:not(.dark):not([data-theme="light"]) #aa-perf-card {
     background: var(--bg-card);
     border: 1px solid rgba(226, 210, 185, 0.78);
     box-shadow: 0 18px 40px -20px rgba(45, 36, 24, 0.14), inset 0 1px 0 #FFFFFF;
   }
-  html:not(.dark):not([data-theme="dark"]) .aa-pf-title { color: #111827; }
-  html:not(.dark):not([data-theme="dark"]) .aa-pf-muted { color: #64748B; }
-  html:not(.dark):not([data-theme="dark"]) .aa-pf-pill {
+  html:not(.dark):not([data-theme="light"]) .aa-pf-title { color: #111827; }
+  html:not(.dark):not([data-theme="light"]) .aa-pf-muted { color: #64748B; }
+  html:not(.dark):not([data-theme="light"]) .aa-pf-pill {
     background: #F4EFE6;
     border: 1px solid rgba(226, 210, 185, 0.75);
     color: #334155;
   }
-  html:not(.dark):not([data-theme="dark"]) .aa-pf-divider {
+  html:not(.dark):not([data-theme="light"]) .aa-pf-divider {
     border-top: 1px solid rgba(226, 210, 185, 0.65);
   }
-  html:not(.dark):not([data-theme="dark"]) .aa-pf-track {
+  html:not(.dark):not([data-theme="light"]) .aa-pf-track {
     background: rgba(15, 23, 42, 0.10);
   }
-  html:not(.dark):not([data-theme="dark"]) .aa-pf-row:hover {
+  html:not(.dark):not([data-theme="light"]) .aa-pf-row:hover {
     background: rgba(232, 150, 46, 0.08);
   }
-  html:not(.dark):not([data-theme="dark"]) #aa-pf-tip {
+  html:not(.dark):not([data-theme="light"]) #aa-pf-tip {
     background: #11141B;
     color: #FFFFFF;
     border: 1px solid rgba(232, 150, 46, 0.65);

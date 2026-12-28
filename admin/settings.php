@@ -33,9 +33,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             'social_instagram', 'social_facebook', 'social_youtube',
             'social_telegram', 'social_linkedin', 'social_github', 'tier_price_squad', 'tier_price_mvp', 'tier_price_advisory', 'social_instagram', 'social_gbp', 'social_twitter', 'social_whatsapp_link', 'razorpay_key_id', 'razorpay_key_secret', 'rc_auth_userid', 'rc_api_key', 'rc_env', 'agency_markup_percent', 'calcom_url'
         ];
+            $sectionMap = [
+        "uptime_target"       => ["site_name","business_email","whatsapp_number","contact_phone","location","office_hours","gstin_udyam","uptime_target"],
+        "social_twitter"      => ["social_instagram","social_facebook","social_whatsapp_link","social_telegram","social_youtube","social_linkedin","social_gbp","social_twitter"],
+        "footer_copyright"    => ["footer_tagline","footer_note","footer_copyright"],
+        "tier_price_advisory" => ["tier_price_squad","tier_price_mvp","tier_price_advisory"],
+        "stat_response_sla"   => ["stat_load_time","stat_uptime_sla","stat_response_sla"],
+        "calcom_url"          => ["razorpay_key_id","razorpay_key_secret","rc_auth_userid","rc_api_key","rc_env","agency_markup_percent","calcom_url"],
+        "smtp_pass"           => ["smtp_host","smtp_port","smtp_user","smtp_pass"],
+    ];
+    $activeSection = $_POST["save_section"] ?? "all";
+    $onlyKeys = $sectionMap[$activeSection] ?? null;
         $stmt = $pdo->prepare("INSERT INTO site_settings (setting_key, setting_value) VALUES (?, ?) ON DUPLICATE KEY UPDATE setting_value = VALUES(setting_value)");
         foreach ($keys as $k) {
-            if (array_key_exists($k, $_POST)) {
+            if (array_key_exists($k, $_POST) && ($onlyKeys === null || in_array($k, $onlyKeys, true))) {
                 $stmt->execute([$k, trim($_POST[$k])]);
             }
         }
@@ -145,6 +156,7 @@ require_once __DIR__ . '/../includes/admin_header.php';
           <label class="block text-xs text-muted mb-1">Uptime Target</label>
           <input type="text" name="uptime_target" value="<?= e(getSetting('uptime_target', 'stat_load_time', 'stat_uptime_sla', 'stat_response_sla', '99.9% target')) ?>" class="input-glass text-sm">
         </div>
+        <div class="pt-3"><button type="submit" name="save_section" value="uptime_target" class="btn-primary px-5 py-2 rounded-xl text-xs cursor-pointer">Save Contact Details</button></div>
       </div>
     </div>
 
@@ -185,6 +197,7 @@ require_once __DIR__ . '/../includes/admin_header.php';
           <label class="block text-xs text-muted mb-1">X (Twitter) URL</label>
           <input type="url" name="social_twitter" value="<?= e(getSetting('social_twitter', '')) ?>" placeholder="https://x.com/..." class="input-glass text-sm">
         </div>
+        <div class="pt-3"><button type="submit" name="save_section" value="social_twitter" class="btn-primary px-5 py-2 rounded-xl text-xs cursor-pointer">Save Social Media Links</button></div>
       </div>
     </div>
 
@@ -203,6 +216,7 @@ require_once __DIR__ . '/../includes/admin_header.php';
         <label class="block text-xs text-muted mb-1">Copyright Line</label>
         <input type="text" name="footer_copyright" value="<?= e(getSetting('footer_copyright', '© 2027 All Automation. All rights reserved.')) ?>" class="input-glass text-sm">
       </div>
+        <div class="pt-3"><button type="submit" name="save_section" value="footer_copyright" class="btn-primary px-5 py-2 rounded-xl text-xs cursor-pointer">Save Footer Content</button></div>
     </div>
     <!-- Service Tier Starting Prices -->
     <div class="pt-4 border-t border-white/10">
@@ -221,6 +235,7 @@ require_once __DIR__ . '/../includes/admin_header.php';
           <label class="block text-xs font-medium text-slate-300 mb-1.5">Technical Advisory (Starting Price)</label>
           <input type="text" name="tier_price_advisory" value="<?= e(getSetting('tier_price_advisory', '₹25,000/mo')) ?>" placeholder="e.g. ₹25,000/mo" class="input-glass text-sm">
         </div>
+        <div class="pt-3"><button type="submit" name="save_section" value="tier_price_advisory" class="btn-primary px-5 py-2 rounded-xl text-xs cursor-pointer">Save Starting Prices</button></div>
       </div>
     </div>
 
@@ -243,10 +258,11 @@ require_once __DIR__ . '/../includes/admin_header.php';
           <label class="block text-xs font-medium text-slate-300 mb-1.5">Response SLA</label>
           <input type="text" name="stat_response_sla" value="<?= e(getSetting('stat_response_sla', '24h')) ?>" placeholder="e.g. 24h" class="input-glass text-sm">
         </div>
+        <div class="pt-3"><button type="submit" name="save_section" value="stat_response_sla" class="btn-primary px-5 py-2 rounded-xl text-xs cursor-pointer">Save Hero Stats</button></div>
       </div>
     </div>
 
-    <button type="submit" class="btn-primary px-6 py-2.5 rounded-xl text-xs cursor-pointer">Save All Settings</button>
+    <button type="submit" class="btn-primary px-6 py-2.5 rounded-xl text-xs cursor-pointer" name="save_section" value="all">Save All Settings</button>
   
   <div class="rounded-2xl border border-white/15 bg-slate-900/60 p-6 space-y-4 mt-6">
     <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-3">
@@ -290,6 +306,7 @@ require_once __DIR__ . '/../includes/admin_header.php';
         <label class="block text-xs font-medium text-slate-300 mb-1">Cal.com / Calendly Booking URL</label>
         <input type="url" name="calcom_url" value="<?= e(get_setting('calcom_url', '')) ?>" placeholder="https://cal.com/allautomation/discovery" class="w-full rounded-xl bg-slate-950/70 border border-white/15 px-3.5 py-2.5 text-sm text-white">
       </div>
+        <div class="pt-3"><button type="submit" name="save_section" value="calcom_url" class="btn-primary px-5 py-2 rounded-xl text-xs cursor-pointer">Save API Settings</button></div>
     </div>
           <div class="pt-6 border-t border-white/10 space-y-4">
       <h3 class="text-sm font-semibold text-cyan-300">SMTP Email Settings (hello@allautomation.in)</h3>
@@ -310,6 +327,7 @@ require_once __DIR__ . '/../includes/admin_header.php';
           <label class="block text-xs mb-1 opacity-80">SMTP Password</label>
           <input type="password" name="smtp_pass" value="<?= e(get_setting("smtp_pass", "")) ?>" placeholder="Email password" class="w-full rounded-xl bg-slate-950/70 border border-white/15 px-3 py-2 text-xs">
         </div>
+        <div class="pt-3"><button type="submit" name="save_section" value="smtp_pass" class="btn-primary px-5 py-2 rounded-xl text-xs cursor-pointer">Save SMTP Settings</button></div>
       </div>
     </div>
     <div class="pt-4 border-t border-white/10 flex justify-end">

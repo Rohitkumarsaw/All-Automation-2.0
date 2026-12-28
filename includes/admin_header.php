@@ -24,7 +24,7 @@ $currentAdminPage = basename($_SERVER['SCRIPT_NAME'] ?? '');
 <body class="min-h-screen flex flex-col has-bottom-dock">
 
 <?php if ($currentAdminPage !== 'login.php'): ?>
-<header class="sticky top-0 z-50 px-3 sm:px-6 pt-3">
+<header class="fixed top-0 left-0 right-0 z-50 px-3 sm:px-6 pt-3">
   <div class="max-w-7xl mx-auto liquid-glass rounded-2xl px-4 sm:px-6 py-3 flex items-center justify-between gap-4">
     <a href="/admin/dashboard.php" class="flex items-center gap-2.5 font-bold text-base tracking-tight"><img src="/assets/img/logo.png?v=emblem1" alt="Logo" class="h-7 w-7 rounded-lg object-contain inline-block mr-2 align-middle">
       <span class="flex flex-col leading-tight">
@@ -61,7 +61,7 @@ $currentAdminPage = basename($_SERVER['SCRIPT_NAME'] ?? '');
 </header>
 <?php endif; ?>
 
-<main class="flex-1">
+<main class="flex-1 pt-24">
 
 
 <!-- Bulletproof Admin Mobile Menu -->

@@ -58,41 +58,55 @@ $currentAdminPage = basename($_SERVER['SCRIPT_NAME'] ?? '');
     </div>
   </div>
 
-  <div id="mobileNav" class="hidden md:hidden max-w-7xl mx-auto mt-2 liquid-glass rounded-2xl p-4 space-y-2 text-xs font-semibold">
-    <a href="/admin/works.php" onclick="window.aaToggleMobileMenu()" class="block py-2 px-3 rounded-xl hover:bg-white/10 transition">Our Works</a>
-    <a href="/admin/dashboard.php" class="block py-1.5">Dashboard</a>
-    <a href="/admin/leads.php" class="block py-1.5">Leads</a>
-    <a href="/admin/messages.php" class="block py-1.5">Messages</a>
-    <a href="/admin/projects.php" class="block py-1.5">Projects</a>
-    <a href="/admin/invoices.php" class="block py-1.5">Invoices</a>
-    <a href="/admin/services.php" class="block py-1.5">Services</a>
-    <a href="/admin/faqs.php" class="block py-1.5">FAQs</a>
-      <a href="/admin/tickets.php" class="block py-1.5">Tickets</a>
-    <a href="/admin/domain-orders.php" class="block py-1.5">Domain Orders</a>
-    <a href="/admin/settings.php" class="block py-1.5">Settings</a>
-        <a href="/admin/database.php" class="block py-1.5">Database</a>
-    <a href="/admin/logout.php" class="block py-1.5 text-red-400">Logout</a>
-  </div>
 </header>
 <?php endif; ?>
 
 <main class="flex-1">
 
+
+<!-- Bulletproof Admin Mobile Menu -->
+<div id="mobileNav" onclick="if(event.target === this) window.aaToggleMobileMenu();" style="display:none;position:fixed;inset:0;width:100vw;height:100vh;z-index:2147483647;background:rgba(15,23,42,0.5);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);align-items:center;justify-content:center;padding:16px;box-sizing:border-box;">
+  <div id="mobileNavCard" style="width:100%;max-width:340px;max-height:85vh;overflow-y:auto;background:#ffffff;color:#0f172a;border-radius:24px;padding:20px;box-shadow:0 25px 50px -12px rgba(0,0,0,0.4);box-sizing:border-box;border:1px solid rgba(226,232,240,0.9);">
+    <div style="display:flex;align-items:center;justify-content:space-between;padding-bottom:12px;margin-bottom:8px;border-bottom:1px solid #e2e8f0;">
+      <span style="font-size:15px;font-weight:700;">Admin Menu</span>
+      <button type="button" onclick="window.aaToggleMobileMenu()" aria-label="Close Menu" style="width:32px;height:32px;border-radius:50%;border:1px solid #cbd5e1;background:#f8fafc;color:#0f172a;font-size:18px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;">&times;</button>
+    </div>
+    <nav style="display:flex;flex-direction:column;gap:4px;text-align:center;font-size:14px;font-weight:500;">
+      <a href="/admin/dashboard.php" style="padding:9px;border-radius:10px;text-decoration:none;display:block;">Dashboard</a>
+      <a href="/admin/leads.php" style="padding:9px;border-radius:10px;text-decoration:none;display:block;">Leads</a>
+      <a href="/admin/messages.php" style="padding:9px;border-radius:10px;text-decoration:none;display:block;">Messages</a>
+      <a href="/admin/projects.php" style="padding:9px;border-radius:10px;text-decoration:none;display:block;">Projects</a>
+      <a href="/admin/works.php" style="padding:9px;border-radius:10px;text-decoration:none;display:block;">Our Works</a>
+      <a href="/admin/invoices.php" style="padding:9px;border-radius:10px;text-decoration:none;display:block;">Invoices</a>
+      <a href="/admin/services.php" style="padding:9px;border-radius:10px;text-decoration:none;display:block;">Services</a>
+      <a href="/admin/faqs.php" style="padding:9px;border-radius:10px;text-decoration:none;display:block;">FAQs</a>
+      <a href="/admin/tickets.php" style="padding:9px;border-radius:10px;text-decoration:none;display:block;">Tickets</a>
+      <a href="/admin/domain-orders.php" style="padding:9px;border-radius:10px;text-decoration:none;display:block;">Domain Orders</a>
+      <a href="/admin/settings.php" style="padding:9px;border-radius:10px;text-decoration:none;display:block;">Settings</a>
+      <a href="/admin/database.php" style="padding:9px;border-radius:10px;text-decoration:none;display:block;">Database</a>
+    </nav>
+    <div style="padding-top:12px;margin-top:8px;border-top:1px solid #e2e8f0;">
+      <a href="/admin/logout.php" style="display:block;width:100%;text-align:center;padding:10px;border-radius:12px;background:#ef4444 !important;color:#ffffff !important;font-size:13px;font-weight:600;text-decoration:none;"><span style="color:#ffffff !important;">Logout</span></a>
+    </div>
+  </div>
+</div>
+
 <script id="aaAdminMobileMenuInit">
 window.aaToggleMobileMenu = function() {
-  var nav = document.getElementById("mobileNav") || document.getElementById("adminMobileNav");
-  if (!nav) return;
-  var willOpen = !nav.classList.contains("is-open");
-  if (willOpen) {
-    nav.classList.remove("hidden");
-    nav.classList.add("is-open");
-    nav.style.setProperty("display", "block", "important");
-    nav.style.setProperty("pointer-events", "auto", "important");
-  } else {
-    nav.classList.remove("is-open");
-    nav.classList.add("hidden");
-    nav.style.setProperty("display", "none", "important");
-  }
+  var wrap = document.getElementById("mobileNav");
+  var card = document.getElementById("mobileNavCard");
+  if (!wrap || !card) return;
+  if (wrap.parentElement !== document.body) document.body.appendChild(wrap);
+  var isDark = document.documentElement.classList.contains("dark") || document.documentElement.getAttribute("data-theme") === "dark";
+  card.style.background = isDark ? "#0f172a" : "#ffffff";
+  card.style.color = isDark ? "#f8fafc" : "#0f172a";
+  card.style.borderColor = isDark ? "rgba(255,255,255,0.15)" : "rgba(226,232,240,0.9)";
+  card.querySelectorAll("nav a").forEach(function(a) {
+    a.style.color = isDark ? "#f8fafc" : "#0f172a";
+  });
+  var willOpen = (wrap.style.display === "none" || wrap.style.display === "");
+  wrap.style.display = willOpen ? "flex" : "none";
+  document.body.style.overflow = willOpen ? "hidden" : "";
 };
 window.toggleMobileNav = window.aaToggleMobileMenu;
 </script>

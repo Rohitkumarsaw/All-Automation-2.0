@@ -76,9 +76,10 @@ $ft_socials = array_filter($ft_socials, fn($url) => $url !== '' && $url !== '#')
           <li><a href="/ai-calling.php" class="hover:underline inline-flex items-center gap-1.5">AI Calling <span class="text-[10px] px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-500 font-semibold">Soon</span></a></li>
           <li><a href="/roi.php" class="hover:underline">ROI Calculator (Illustrative)</a></li>
           <li><a href="/playground.php" class="hover:underline">Demo Workflow Preview</a></li>
+          <li><a href="/team.php" class="hover:underline">Our Team Members</a></li>
           <li><a href="/login.php" class="hover:underline">Client Portal Login</a></li>
           <li><a href="/admin/login.php" class="hover:underline">Admin Login</a></li>
-        </ul>
+</ul>
       </div>
 
       <!-- Contact -->
@@ -125,5 +126,30 @@ $ft_socials = array_filter($ft_socials, fn($url) => $url !== '' && $url !== '#')
 <?php require_once __DIR__ . '/bottom_nav.php'; ?>
 <script type="module" src="/assets/js/light-aurora.js?v=6"></script>
 <script type="module" src="/assets/js/dark-3d-engine.js?v=6"></script>
+<!-- Back to Top Button -->
+<button id="aa-back-to-top" type="button" aria-label="Back to top" title="Back to top"
+  class="fixed bottom-6 right-6 z-50 hidden h-11 w-11 items-center justify-center rounded-full border border-slate-300/60 bg-white/80 text-slate-800 shadow-lg backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:bg-cyan-500 hover:text-white dark:border-white/20 dark:bg-slate-900/80 dark:text-cyan-400 dark:hover:bg-cyan-400 dark:hover:text-slate-950 cursor-pointer">
+  <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+    <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+  </svg>
+</button>
+<script>
+(function () {
+  var btn = document.getElementById('aa-back-to-top');
+  if (!btn) return;
+  window.addEventListener('scroll', function () {
+    if (window.scrollY > 250) {
+      btn.classList.remove('hidden');
+      btn.classList.add('flex');
+    } else {
+      btn.classList.add('hidden');
+      btn.classList.remove('flex');
+    }
+  });
+  btn.addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+})();
+</script>
 </body>
 </html>

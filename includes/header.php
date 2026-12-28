@@ -98,8 +98,8 @@ $seo_location  = function_exists("get_setting") ? get_setting("location", "Patna
       <a href="/index.php#home" class="aa-nav-home is-active">Home</a>
           <a href="/index.php#services" class="hover:opacity-80">Services</a>
         <a href="/index.php#our-works">Our Works</a>
-      <a href="/ai-calling.php" class="hover:opacity-80">AI Calling</a>
-      <a href="/domains.php" class="hover:opacity-80">Domains</a>
+      <a href="/ai-calling.php" class="hover:opacity-80">AI Calling <span class="text-[10px] px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-500 font-semibold">Soon</span></a>
+      <a href="/domains.php" class="hover:opacity-80">Domains <span class="text-[10px] px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-500 font-semibold">Soon</span></a>
   <a href="/#comparison" class="text-sm font-medium hover:text-cyan-500 transition">Why Us</a>
 
       <a href="/roi.php" class="hover:opacity-80">ROI Calculator</a>
@@ -114,7 +114,7 @@ $seo_location  = function_exists("get_setting") ? get_setting("location", "Patna
       </button>
 
       <?php if (isLoggedIn()): ?>
-        <a href="<?= isAdmin() ? '/admin/dashboard.php' : '/user/dashboard.php' ?>" class="hidden sm:inline-block btn-primary text-xs px-4 py-2 rounded-xl">Dashboard</a>
+        <a href="<?= isAdmin() ? '/admin/dashboard.php' : '/user/dashboard.php' ?>" class="hidden sm:inline-block btn-primary text-xs px-4 py-2 rounded-xl"><span style="color:#ffffff !important;">Dashboard</span></a>
       <?php else: ?>
         <a href="/login.php" class="hidden sm:inline-block liquid-glass text-xs font-semibold px-4 py-2 rounded-xl">Login</a>
       <?php endif; ?>
@@ -122,48 +122,56 @@ $seo_location  = function_exists("get_setting") ? get_setting("location", "Patna
       <button type="button" id="mobileMenuBtn" aria-controls="mobileNav" aria-expanded="false" onclick="window.aaToggleMobileMenu()" class="md:hidden liquid-glass rounded-xl px-3 py-2 text-xs cursor-pointer" aria-label="Menu">☰</button>
     </div>
   </div>
+</header>
 
-  <div id="mobileNav" class="hidden md:hidden max-w-7xl mx-auto mt-2 liquid-glass rounded-2xl p-4 space-y-2 text-sm font-medium">
-    <a href="/index.php#home" onclick="window.aaToggleMobileMenu()" class="block py-1.5">Home</a>
-    <a href="/index.php#services" onclick="window.aaToggleMobileMenu()" class="block py-1.5">Services</a>
-      <a href="/ai-calling.php" class="hover:opacity-80">AI Calling</a>
-    <a href="/domains.php" class="block py-1.5">Domains</a>
-    <a href="/#comparison" class="block py-1.5">Why Us</a>
-
-    <a href="/roi.php" class="block py-1.5">ROI Calculator</a>
-    <a href="/index.php#faq" onclick="window.aaToggleMobileMenu()" class="block py-1.5">FAQ</a>
-    <a href="/index.php#contact" onclick="window.aaToggleMobileMenu()" class="block py-1.5">Contact</a>
-    <div class="pt-2 border-t border-white/10">
-    <a href="/index.php#our-works" onclick="window.aaToggleMobileMenu()" class="block py-2 px-3 rounded-xl hover:bg-white/10 transition">Our Works</a>
+<!-- Bulletproof Mobile Menu -->
+<div id="mobileNav" onclick="if(event.target === this) window.aaToggleMobileMenu();" style="display:none;position:fixed;inset:0;width:100vw;height:100vh;z-index:2147483647;background:rgba(15,23,42,0.5);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);align-items:center;justify-content:center;padding:16px;box-sizing:border-box;">
+  <div id="mobileNavCard" style="width:100%;max-width:340px;max-height:85vh;overflow-y:auto;background:#ffffff;color:#0f172a;border-radius:24px;padding:20px;box-shadow:0 25px 50px -12px rgba(0,0,0,0.4);box-sizing:border-box;border:1px solid rgba(226,232,240,0.9);">
+    <div style="display:flex;align-items:center;justify-content:space-between;padding-bottom:12px;margin-bottom:8px;border-bottom:1px solid #e2e8f0;">
+      <span style="font-size:15px;font-weight:700;">Menu</span>
+      <button type="button" onclick="window.aaToggleMobileMenu()" aria-label="Close Menu" style="width:32px;height:32px;border-radius:50%;border:1px solid #cbd5e1;background:#f8fafc;color:#0f172a;font-size:18px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;">&times;</button>
+    </div>
+    <nav style="display:flex;flex-direction:column;gap:4px;text-align:center;font-size:14px;font-weight:500;">
+      <a href="/index.php#home" onclick="window.aaToggleMobileMenu()" style="padding:10px;border-radius:10px;text-decoration:none;display:block;">Home</a>
+      <a href="/index.php#services" onclick="window.aaToggleMobileMenu()" style="padding:10px;border-radius:10px;text-decoration:none;display:block;">Services</a>
+      <a href="/index.php#our-works" onclick="window.aaToggleMobileMenu()" style="padding:10px;border-radius:10px;text-decoration:none;display:block;">Our Works</a>
+      <a href="/ai-calling.php" onclick="window.aaToggleMobileMenu()" style="padding:10px;border-radius:10px;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:6px;">AI Calling <span style="font-size:10px;padding:2px 6px;border-radius:4px;background:rgba(245,158,11,0.2);color:#d97706;font-weight:600;">Soon</span></a>
+      <a href="/domains.php" onclick="window.aaToggleMobileMenu()" style="padding:10px;border-radius:10px;text-decoration:none;display:flex;align-items:center;justify-content:center;gap:6px;">Domains <span style="font-size:10px;padding:2px 6px;border-radius:4px;background:rgba(245,158,11,0.2);color:#d97706;font-weight:600;">Soon</span></a>
+      <a href="/#comparison" onclick="window.aaToggleMobileMenu()" style="padding:10px;border-radius:10px;text-decoration:none;display:block;">Why Us</a>
+      <a href="/roi.php" onclick="window.aaToggleMobileMenu()" style="padding:10px;border-radius:10px;text-decoration:none;display:block;">ROI Calculator</a>
+      <a href="/index.php#faq" onclick="window.aaToggleMobileMenu()" style="padding:10px;border-radius:10px;text-decoration:none;display:block;">FAQ</a>
+      <a href="/index.php#contact" onclick="window.aaToggleMobileMenu()" style="padding:10px;border-radius:10px;text-decoration:none;display:block;">Contact</a>
+    </nav>
+    <div style="padding-top:12px;margin-top:8px;border-top:1px solid #e2e8f0;">
       <?php if (isLoggedIn()): ?>
-        <a href="<?= isAdmin() ? '/admin/dashboard.php' : '/user/dashboard.php' ?>" class="block text-center btn-primary py-2 rounded-xl text-xs">Dashboard</a>
+        <a href="<?= isAdmin() ? '/admin/dashboard.php' : '/user/dashboard.php' ?>" style="display:block;width:100%;text-align:center;padding:10px;border-radius:12px;background:#0f172a !important;color:#ffffff !important;font-size:13px;font-weight:600;text-decoration:none;"><span style="color:#ffffff !important;">Dashboard</span></a>
       <?php else: ?>
-        <a href="/login.php" class="block text-center btn-primary py-2 rounded-xl text-xs">Client / Admin Login</a>
+        <a href="/login.php" style="display:block;width:100%;text-align:center;padding:10px;border-radius:12px;background:#0f172a !important;color:#ffffff !important;font-size:13px;font-weight:600;text-decoration:none;"><span style="color:#ffffff !important;">Client / Admin Login</span></a>
       <?php endif; ?>
     </div>
   </div>
-</header>
-
-<main class="flex-1">
+</div>
 
 <script id="aaMobileMenuInit">
 window.aaToggleMobileMenu = function() {
-  var nav = document.getElementById("mobileNav");
-  var btn = document.getElementById("mobileMenuBtn");
-  if (!nav) return;
-  var willOpen = !nav.classList.contains("is-open");
-  if (willOpen) {
-    nav.classList.remove("hidden");
-    nav.classList.add("is-open");
-    nav.style.setProperty("display", "block", "important");
-    nav.style.setProperty("pointer-events", "auto", "important");
-    if (btn) btn.setAttribute("aria-expanded", "true");
-  } else {
-    nav.classList.remove("is-open");
-    nav.classList.add("hidden");
-    nav.style.setProperty("display", "none", "important");
-    if (btn) btn.setAttribute("aria-expanded", "false");
-  }
+  var wrap = document.getElementById("mobileNav");
+  var card = document.getElementById("mobileNavCard");
+  if (!wrap || !card) return;
+  if (wrap.parentElement !== document.body) document.body.appendChild(wrap);
+  var isDark = document.documentElement.classList.contains("dark") || document.documentElement.getAttribute("data-theme") === "dark";
+  card.style.background = isDark ? "#0f172a" : "#ffffff";
+  card.style.color = isDark ? "#f8fafc" : "#0f172a";
+  card.style.borderColor = isDark ? "rgba(255,255,255,0.15)" : "rgba(226,232,240,0.9)";
+  card.querySelectorAll("nav a").forEach(function(a) {
+    a.style.color = isDark ? "#f8fafc" : "#0f172a";
+  });
+  var willOpen = (wrap.style.display === "none" || wrap.style.display === "");
+  wrap.style.display = willOpen ? "flex" : "none";
+  document.body.style.overflow = willOpen ? "hidden" : "";
 };
 window.toggleMobileNav = window.aaToggleMobileMenu;
 </script>
+
+
+
+<main class="flex-1">

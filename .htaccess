@@ -4,3 +4,5 @@
 RewriteEngine On
 RewriteRule ^sitemap\.xml$ sitemap.php [L]
 </IfModule>
+
+ErrorDocument 404 /404.php

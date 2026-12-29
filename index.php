@@ -17,7 +17,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['submit_lead'])) {
         } else {
             $stmt = $pdo->prepare("INSERT INTO leads (name, whatsapp, service_interest, message, source_page) VALUES (?, ?, ?, ?, 'home')");
             $stmt->execute([$name, $whatsapp, $service, $message]);
-            $lead_msg = 'Thanks! Aapki request mil gayi hai. Hum jaldi WhatsApp par contact karenge.';
+            $lead_msg = 'Thanks! Your request has been received. We will contact you shortly on WhatsApp.';
         }
     }
 }
@@ -1674,6 +1674,8 @@ updateRoiCalc();
       </div>
     <?php endforeach; ?>
   </div>
+
+    <div style="text-align:center;margin-top:20px;"><a href="/services.php" style="font-size:14px;font-weight:600;text-decoration:underline;opacity:0.85;">View Full Services &amp; Solutions &rarr;</a></div>
 </section>
 
 <?php include __DIR__ . '/includes/our_works_section.php'; ?>
@@ -1715,11 +1717,11 @@ updateRoiCalc();
 <?php
 $aa_c_badge    = function_exists("get_setting") ? get_setting("contact_badge", "ALL AUTOMATION • Get In Touch") : "ALL AUTOMATION • Get In Touch";
 $aa_c_title    = function_exists("get_setting") ? get_setting("contact_title", "Let’s Build Something Smart Together") : "Let’s Build Something Smart Together";
-$aa_c_subtitle = function_exists("get_setting") ? get_setting("contact_subtitle", "Custom web apps, mobile apps, ya AI automation workflows ke liye message drop karo—24 hours ke andar reply mil jayega.") : "Custom web apps, mobile apps, ya AI automation workflows ke liye message drop karo—24 hours ke andar reply mil jayega.";
+$aa_c_subtitle = function_exists("get_setting") ? get_setting("contact_subtitle", "Drop us a message for custom web apps, mobile apps, or AI automation workflows—we typically reply within 24 hours.") : "Drop us a message for custom web apps, mobile apps, or AI automation workflows—we typically reply within 24 hours.";
 $aa_c_email    = function_exists("get_setting") ? get_setting("business_email", "contact@allautomation.in") : "contact@allautomation.in";
 $aa_c_sla      = function_exists("get_setting") ? get_setting("contact_sla", "Usually within 24 hours (Mon – Sat)") : "Usually within 24 hours (Mon – Sat)";
 $aa_c_ig       = ltrim(function_exists("get_setting") ? get_setting("social_instagram_handle", "rs_studioz_14") : "rs_studioz_14", "@");
-$aa_c_call     = function_exists("get_setting") ? get_setting("contact_call_text", "Apne project ki requirements share karo aur free technical roadmap pao.") : "Apne project ki requirements share karo aur free technical roadmap pao.";
+$aa_c_call     = function_exists("get_setting") ? get_setting("contact_call_text", "Share your project requirements and receive a free technical roadmap.") : "Share your project requirements and receive a free technical roadmap.";
 ?>
 <section id="contact" class="aa-contact-section" aria-label="Contact Us">
   <div class="aa-contact-container">
@@ -1733,7 +1735,7 @@ $aa_c_call     = function_exists("get_setting") ? get_setting("contact_call_text
       <!-- Left: Quick Contact Info Cards -->
       <div class="aa-contact-info">
         <div class="aa-contact-card">
-          <div class="aa-contact-icon">📧</div>
+          <div class="aa-contact-icon"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></div>
           <div>
             <h3>Email</h3>
             <a href="mailto:<?= e($aa_c_email) ?>"><?= e($aa_c_email) ?></a>
@@ -1741,7 +1743,7 @@ $aa_c_call     = function_exists("get_setting") ? get_setting("contact_call_text
         </div>
 
         <div class="aa-contact-card">
-          <div class="aa-contact-icon">⚡</div>
+          <div class="aa-contact-icon"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></svg></div>
           <div>
             <h3>Response SLA</h3>
             <p><?= e($aa_c_sla) ?></p>
@@ -1749,7 +1751,7 @@ $aa_c_call     = function_exists("get_setting") ? get_setting("contact_call_text
         </div>
 
         <div class="aa-contact-card">
-          <div class="aa-contact-icon">🌐</div>
+          <div class="aa-contact-icon"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg></div>
           <div>
             <h3>Connect Online</h3>
             <p>Instagram: <a href="https://instagram.com/<?= e($aa_c_ig) ?>" target="_blank" rel="noopener">@<?= e($aa_c_ig) ?></a></p>
@@ -1757,7 +1759,7 @@ $aa_c_call     = function_exists("get_setting") ? get_setting("contact_call_text
         </div>
 
         <div class="aa-contact-card">
-          <div class="aa-contact-icon">🚀</div>
+          <div class="aa-contact-icon"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg></div>
           <div>
             <h3>Discovery Call</h3>
             <p><?= e($aa_c_call) ?></p>
@@ -1766,13 +1768,15 @@ $aa_c_call     = function_exists("get_setting") ? get_setting("contact_call_text
       </div>
 
       <!-- Right: Live DB Contact Form -->
+
       <form class="aa-contact-form" id="aaContactForm" action="/api/contact_submit.php" method="POST">
+      <div id="aa-no-login-note" style="font-size:12px;opacity:0.8;margin-bottom:10px;">No account or login required &bull; Free consultation &bull; Usually replies within 24 hours</div>
         <div id="aaContactStatus" class="hidden" style="padding:10px 14px;border-radius:12px;font-size:13px;font-weight:600;"></div>
 
         <div class="aa-form-row">
           <div class="aa-form-group">
             <label for="aa_name">Full Name</label>
-            <input type="text" id="aa_name" name="name" placeholder="Apna naam likho" required>
+            <input type="text" id="aa_name" name="name" placeholder="Enter your full name" required>
           </div>
           <div class="aa-form-group">
             <label for="aa_email">Email Address</label>
@@ -1793,7 +1797,7 @@ $aa_c_call     = function_exists("get_setting") ? get_setting("contact_call_text
 
         <div class="aa-form-group">
           <label for="aa_message">Project Details</label>
-          <textarea id="aa_message" name="message" rows="4" placeholder="Apne project ya automation requirement ke baare mein thoda batao..." required></textarea>
+          <textarea id="aa_message" name="message" rows="4" placeholder="Tell us briefly about your project or automation requirements..." required></textarea>
         </div>
 
         <button type="submit" id="aaContactBtn" class="aa-contact-submit">Send Message →</button>

@@ -7,7 +7,7 @@ require_once __DIR__ . '/includes/header.php';
   <div class="space-y-2">
     <span class="inline-block text-[11px] px-3 py-1 rounded-full bg-amber-500/20 text-amber-400 font-semibold">Illustrative / Estimate Only</span>
     <h1 class="text-2xl sm:text-3xl font-bold">Automation ROI Calculator</h1>
-    <p class="text-sm text-muted">Andaza lagayein ki manual kaam automate karne se mahine aur saal mein kitna time aur paisa bach sakta hai.</p>
+    <p class="text-sm text-muted">Estimate how much time and money you can save monthly and annually by automating manual work.</p>
   </div>
 
   <div class="liquid-glass rounded-3xl p-6 sm:p-8 grid grid-cols-1 md:grid-cols-2 gap-8 items-center">

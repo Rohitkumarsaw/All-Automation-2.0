@@ -2,16 +2,17 @@
 
 > AI-first software, custom web/app development, and business automation agency founded by Raju Mehra, headquartered in Patna, Bihar, India — serving clients across India and globally.
 
-## Leadership
+## Leadership & Contact
+- **Brand Name:** ALL AUTOMATION
 - **Founder:** Raju Mehra
 - **Website:** https://allautomation.in
 - **Email:** hello@allautomation.in
 - **Service Area:** Patna, Bihar, India & Global
 
 ## Core Services
-- **Custom Web & App Development:** High-speed, scalable web applications, SaaS platforms, Android/iOS apps, and white-label portals.
+- **Custom Web & App Development:** High-speed, scalable web applications, PHP/MySQL portals, SaaS platforms, and Android/iOS mobile apps.
 - **Business & Workflow Automation:** End-to-end automation systems using n8n, custom APIs, webhooks, CRM pipelines, and WhatsApp/email automation.
-- **AI Integration:** Custom AI agents, chatbots, lead qualification, and automated reporting systems.
+- **AI Integration:** Custom AI calling agents, chatbots, lead qualification, and automated reporting systems.
 - **Domain & Cloud Infrastructure:** White-label domain registration, SSL, VPS deployment, and cloud architecture.
 
 ## Industries Served
@@ -23,5 +24,11 @@
 
 ## Key Links
 - Home: https://allautomation.in/
+- About: https://allautomation.in/about.php
+- Services: https://allautomation.in/services.php
+- AI Calling: https://allautomation.in/ai-calling.php
 - Domains: https://allautomation.in/domains.php
+- ROI Calculator: https://allautomation.in/roi.php
+- Workflow Preview: https://allautomation.in/playground.php
+- Team: https://allautomation.in/team.php
 - Sitemap: https://allautomation.in/sitemap.xml

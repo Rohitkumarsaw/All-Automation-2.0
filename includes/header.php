@@ -25,21 +25,6 @@ $seo_location  = function_exists("get_setting") ? get_setting("location", "Patna
   <meta name="theme-color" content="#0A0A0A">
   <link rel="canonical" href="<?= e($seo_canonical) ?>">
 
-  <!-- Open Graph / WhatsApp / LinkedIn Preview -->
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="<?= e($seo_site_name) ?>">
-  <meta property="og:locale" content="en_IN">
-  <meta property="og:title" content="<?= e($PAGE_TITLE) ?>">
-  <meta property="og:description" content="<?= e($seo_desc) ?>">
-  <meta property="og:url" content="<?= e($seo_canonical) ?>">
-  <meta property="og:image" content="<?= e($seo_image) ?>">
-
-  <!-- Twitter / X Card -->
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="<?= e($PAGE_TITLE) ?>">
-  <meta name="twitter:description" content="<?= e($seo_desc) ?>">
-  <meta name="twitter:image" content="<?= e($seo_image) ?>">
-
   <!-- JSON-LD Structured Data (Organization + LocalBusiness + WebSite) -->
   <script type="application/ld+json">
   {
@@ -48,6 +33,7 @@ $seo_location  = function_exists("get_setting") ? get_setting("location", "Patna
       {
         "@type": "Organization",
         "@id": "https://allautomation.in/#organization",
+        "founder": { "@type": "Person", "name": "Raju Mehra" },
         "name": <?= json_encode($seo_site_name) ?>,
         "url": "https://allautomation.in/",
         "logo": <?= json_encode($seo_image) ?>,
@@ -82,12 +68,29 @@ $seo_location  = function_exists("get_setting") ? get_setting("location", "Patna
     <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+  <!-- Open Graph / WhatsApp Link Preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="All Automation">
+  <meta property="og:title" content="All Automation | Websites, PHP/MySQL Portals &amp; Workflow Automation">
+  <meta property="og:description" content="Fast, reliable websites, custom PHP/MySQL portals, and workflow automation built for growing businesses and institutions in India.">
+  <meta property="og:url" content="https://allautomation.in/">
+  <meta property="og:image" content="https://allautomation.in/assets/img/og-banner.jpg?v=1">
+  <meta property="og:image:secure_url" content="https://allautomation.in/assets/img/og-banner.jpg?v=1">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="All Automation - Your Vision Our Technology">
+  <!-- Twitter / X Large Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="All Automation | Websites &amp; Workflow Automation">
+  <meta name="twitter:description" content="Fast, reliable websites, custom PHP/MySQL portals, and workflow automation for Indian businesses.">
+  <meta name="twitter:image" content="https://allautomation.in/assets/img/og-banner.jpg?v=1">
 </head>
 <body class="min-h-screen flex flex-col has-bottom-dock">
 
 <header class="fixed top-0 left-0 right-0 z-50 px-3 sm:px-6 pt-3">
   <div class="max-w-7xl mx-auto liquid-glass rounded-2xl px-4 sm:px-6 py-3 flex items-center justify-between gap-4">
-    <a href="/index.php" class="flex items-center gap-2.5 font-bold text-lg tracking-tight"><img src="/assets/img/logo.png?v=emblem1" alt="Logo" class="h-7 w-7 rounded-lg object-contain inline-block mr-2 align-middle">
+    <a href="/index.php" class="flex items-center gap-2.5 font-bold text-lg tracking-tight"><img src="/assets/img/logo.png?v=emblem1" alt="All Automation Logo" width="28" height="28" decoding="async" class="h-7 w-7 rounded-lg object-contain inline-block mr-2 align-middle">
       <span class="flex flex-col leading-tight">
         <span><?= e($SITE_NAME) ?></span>
         <span class="text-[11.5px] font-medium tracking-wide text-slate-500 dark:text-slate-400 mt-0.5">Your Vision Our Technology</span>
@@ -104,6 +107,7 @@ $seo_location  = function_exists("get_setting") ? get_setting("location", "Patna
 
       <a href="/roi.php" class="hover:opacity-80">ROI Calculator</a>
       <a href="/index.php#faq" class="hover:opacity-80">FAQ</a>
+      <a href="/about.php" class="hover:opacity-80">About</a>
       <a href="/index.php#contact" class="hover:opacity-80">Contact</a>
     </nav>
 
@@ -140,6 +144,7 @@ $seo_location  = function_exists("get_setting") ? get_setting("location", "Patna
       <a href="/#comparison" onclick="window.aaToggleMobileMenu()" style="padding:10px;border-radius:10px;text-decoration:none;display:block;">Why Us</a>
       <a href="/roi.php" onclick="window.aaToggleMobileMenu()" style="padding:10px;border-radius:10px;text-decoration:none;display:block;">ROI Calculator</a>
       <a href="/index.php#faq" onclick="window.aaToggleMobileMenu()" style="padding:10px;border-radius:10px;text-decoration:none;display:block;">FAQ</a>
+      <a href="/about.php" onclick="window.aaToggleMobileMenu()" style="padding:10px;border-radius:10px;text-decoration:none;display:block;">About</a>
       <a href="/index.php#contact" onclick="window.aaToggleMobileMenu()" style="padding:10px;border-radius:10px;text-decoration:none;display:block;">Contact</a>
     </nav>
     <div style="padding-top:12px;margin-top:8px;border-top:1px solid #e2e8f0;">

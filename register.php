@@ -17,12 +17,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $password = $_POST['password'] ?? '';
 
         if ($name === '' || $email === '' || strlen($password) < 6) {
-            $err = 'Naam, valid email aur kam se kam 6 characters ka password zaroori hai.';
+            $err = 'Name, a valid email address, and a password of at least 6 characters are required.';
         } else {
             $check = $pdo->prepare("SELECT id FROM users WHERE email = ? LIMIT 1");
             $check->execute([$email]);
             if ($check->fetch()) {
-                $err = 'Ye email pehle se registered hai. Please login.';
+                $err = 'This email is already registered. Please log in.';
             } else {
                 $hash = password_hash($password, PASSWORD_DEFAULT);
                 $stmt = $pdo->prepare("INSERT INTO users (name, email, phone, company, password_hash, role) VALUES (?, ?, ?, ?, ?, 'user')");
@@ -67,7 +67,7 @@ $PAGE_TITLE = 'Register — ' . $SITE_NAME;
   <div class="liquid-glass rounded-3xl p-6 sm:p-8 space-y-5">
     <div class="text-center space-y-1">
       <h1 class="text-2xl font-bold">Client Account Banayein</h1>
-      <p class="text-xs text-muted">Apne projects, invoices aur support tickets ek jagah track karein.</p>
+      <p class="text-xs text-muted">Track your projects, invoices, and support tickets in one place.</p>
     </div>
 
     <?php if ($err): ?>

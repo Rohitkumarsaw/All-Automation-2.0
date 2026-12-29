@@ -11,4 +11,21 @@ Disallow: /logout.php
 Disallow: /invoice_pdf.php
 Disallow: /clean_sandbox.php
 
+# Search & AI Search crawlers (explicitly allowed)
+User-agent: Googlebot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+# Model-training crawlers (keep as separate policy decision; uncomment to disallow)
+# User-agent: GPTBot
+# Disallow: /
+#
+# User-agent: Google-Extended
+# Disallow: /
+
 Sitemap: https://allautomation.in/sitemap.xml

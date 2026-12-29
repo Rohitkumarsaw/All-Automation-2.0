@@ -13,3 +13,5 @@ node_modules/
 *.sql
 Thumbs.db
 uploads/leads.log
+backups_*/
+audit_phase1_report.txt

@@ -18,7 +18,7 @@ $pdo->exec("
   ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 ");
 
-$msg = '';
+$msg = $_GET['msg'] ?? '';
 $err = '';
 $editWork = null;
 
@@ -44,6 +44,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $title       = trim($_POST['title'] ?? '');
     $category    = trim($_POST['category'] ?? 'Website');
     $projectType = ($_POST['project_type'] ?? 'demo') === 'real' ? 'real' : 'demo';
+    $status = in_array($_POST['status'] ?? 'completed', ['pending','in_progress','completed'], true) ? $_POST['status'] : 'completed';
     $description = trim($_POST['description'] ?? '');
     $demoUrl     = trim($_POST['demo_url'] ?? '');
     $imageUrl    = trim($_POST['image_url'] ?? '');
@@ -69,20 +70,49 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 
     if (!$err) {
-        if ($id > 0) {
-            $stmt = $pdo->prepare("UPDATE our_works SET title=?, category=?, project_type=?, description=?, image_url=?, demo_url=?, is_featured=?, sort_order=? WHERE id=?");
-            $stmt->execute([$title, $category, $projectType, $description, $imageUrl, $demoUrl, $isFeatured, $sortOrder, $id]);
-            $msg = "Project updated successfully.";
-            $editWork = null;
-        } else {
-            $stmt = $pdo->prepare("INSERT INTO our_works (title, category, project_type, description, image_url, demo_url, is_featured, sort_order) VALUES (?,?,?,?,?,?,?,?)");
-            $stmt->execute([$title, $category, $projectType, $description, $imageUrl, $demoUrl, $isFeatured, $sortOrder]);
-            $msg = "New project added to Our Works!";
+        try {
+            if ($id > 0) {
+                $stmt = $pdo->prepare("UPDATE our_works SET title=?, category=?, project_type=?, status=?, description=?, image_url=?, demo_url=?, is_featured=?, sort_order=? WHERE id=?");
+                $stmt->execute([$title, $category, $projectType, $status, $description, $imageUrl, $demoUrl, $isFeatured, $sortOrder, $id]);
+                header("Location: works.php?msg=" . urlencode("Project updated successfully."));
+                exit;
+            } else {
+                $stmt = $pdo->prepare("INSERT INTO our_works (title, category, project_type, status, description, image_url, demo_url, is_featured, sort_order) VALUES (?,?,?,?,?,?,?,?,?)");
+                $stmt->execute([$title, $category, $projectType, $status, $description, $imageUrl, $demoUrl, $isFeatured, $sortOrder]);
+                header("Location: works.php?msg=" . urlencode("New project added to Our Works!"));
+                exit;
+            }
+        } catch (Throwable $e) {
+            $err = "Save error: " . $e->getMessage();
         }
     }
 }
 
-$works = $pdo->query("SELECT * FROM our_works ORDER BY is_featured DESC, sort_order ASC, id DESC")->fetchAll(PDO::FETCH_ASSOC);
+$filterStatus = $_GET['status'] ?? 'all';
+if (!in_array($filterStatus, ['pending', 'in_progress', 'completed'], true)) {
+    $filterStatus = 'all';
+}
+$searchQuery = trim($_GET['q'] ?? '');
+
+$whereParts = [];
+$params = [];
+if ($filterStatus !== 'all') {
+    $whereParts[] = "status = ?";
+    $params[] = $filterStatus;
+}
+if ($searchQuery !== '') {
+    $whereParts[] = "(title LIKE ? OR category LIKE ? OR description LIKE ? OR project_type LIKE ?)";
+    $like = "%" . $searchQuery . "%";
+    $params[] = $like;
+    $params[] = $like;
+    $params[] = $like;
+    $params[] = $like;
+}
+
+$whereSql = !empty($whereParts) ? ("WHERE " . implode(" AND ", $whereParts)) : "";
+$wStmt = $pdo->prepare("SELECT * FROM our_works $whereSql ORDER BY is_featured DESC, sort_order ASC, id DESC");
+$wStmt->execute($params);
+$works = $wStmt->fetchAll(PDO::FETCH_ASSOC);
 
 include __DIR__ . '/../includes/admin_header.php';
 ?>
@@ -109,6 +139,41 @@ include __DIR__ . '/../includes/admin_header.php';
     </div>
   <?php endif; ?>
 
+  <?php
+$aaStats = ['total' => 0, 'pending' => 0, 'in_progress' => 0, 'completed' => 0];
+try {
+    $sRow = $pdo->query("SELECT COUNT(*) AS total,
+        SUM(CASE WHEN status='pending' THEN 1 ELSE 0 END) AS pending,
+        SUM(CASE WHEN status='in_progress' THEN 1 ELSE 0 END) AS in_progress,
+        SUM(CASE WHEN status='completed' THEN 1 ELSE 0 END) AS completed
+        FROM our_works")->fetch(PDO::FETCH_ASSOC);
+    if ($sRow) {
+        $aaStats['total']       = (int)($sRow['total'] ?? 0);
+        $aaStats['pending']     = (int)($sRow['pending'] ?? 0);
+        $aaStats['in_progress'] = (int)($sRow['in_progress'] ?? 0);
+        $aaStats['completed']   = (int)($sRow['completed'] ?? 0);
+    }
+} catch (Throwable $e) {}
+?>
+  <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+    <div class="liquid-glass rounded-2xl p-4 sm:p-5 border border-black/5 dark:border-white/10">
+      <p class="text-[11px] font-semibold uppercase tracking-wider text-muted">Total Projects</p>
+      <p class="text-2xl sm:text-3xl font-extrabold mt-1"><?= $aaStats['total'] ?></p>
+    </div>
+    <div class="liquid-glass rounded-2xl p-4 sm:p-5 border border-amber-500/20">
+      <p class="text-[11px] font-semibold uppercase tracking-wider text-amber-600 dark:text-amber-400">Pending</p>
+      <p class="text-2xl sm:text-3xl font-extrabold mt-1 text-amber-600 dark:text-amber-400"><?= $aaStats['pending'] ?></p>
+    </div>
+    <div class="liquid-glass rounded-2xl p-4 sm:p-5 border border-cyan-500/20">
+      <p class="text-[11px] font-semibold uppercase tracking-wider text-cyan-600 dark:text-cyan-400">In Progress</p>
+      <p class="text-2xl sm:text-3xl font-extrabold mt-1 text-cyan-600 dark:text-cyan-400"><?= $aaStats['in_progress'] ?></p>
+    </div>
+    <div class="liquid-glass rounded-2xl p-4 sm:p-5 border border-emerald-500/20">
+      <p class="text-[11px] font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Completed</p>
+      <p class="text-2xl sm:text-3xl font-extrabold mt-1 text-emerald-600 dark:text-emerald-400"><?= $aaStats['completed'] ?></p>
+    </div>
+  </div>
+
   <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
     <!-- Add / Edit Form -->
     <section class="lg:col-span-5">
@@ -126,11 +191,39 @@ include __DIR__ . '/../includes/admin_header.php';
           <div class="grid grid-cols-2 gap-3">
             <div>
               <label class="block text-xs font-semibold mb-1.5 text-muted">Category</label>
-              <select name="category" class="input-glass w-full rounded-xl px-3 py-2.5 text-sm">
-                <?php foreach (['Website', 'AI Calling', 'Automation', 'App', '3D Motion', 'Branding'] as $cat): ?>
-                  <option value="<?= $cat ?>" <?= (($editWork['category'] ?? 'Website') === $cat) ? 'selected' : '' ?>><?= $cat ?></option>
-                <?php endforeach; ?>
-              </select>
+                          <select name="category" class="input-glass w-full rounded-xl px-4 py-2.5 text-sm">
+              <?php
+              $aaCategories = [
+                  "Website",
+                  "Web Application / Portal",
+                  "E-Commerce Website",
+                  "SaaS Platform",
+                  "Mobile App (Android / iOS)",
+                  "App",
+                  "AI Calling",
+                  "AI Agent / Chatbot",
+                  "Automation",
+                  "WhatsApp Automation",
+                  "n8n / Workflow Automation",
+                  "CRM / ERP System",
+                  "API & Webhook Integration",
+                  "Custom Software",
+                  "3D Motion",
+                  "UI/UX Design",
+                  "Branding",
+                  "Logo & Brand Identity",
+                  "Video / Reels Promo",
+                  "Domain & Cloud Setup",
+                  "SEO & Digital Marketing",
+                  "Data Analytics / Dashboard",
+                  "Other"
+              ];
+              $curCat = $editWork['category'] ?? 'Website';
+              foreach ($aaCategories as $cat):
+              ?>
+                <option value="<?= htmlspecialchars($cat) ?>" <?= $curCat === $cat ? 'selected' : '' ?>><?= htmlspecialchars($cat) ?></option>
+              <?php endforeach; ?>
+            </select>
             </div>
             <div>
               <label class="block text-xs font-semibold mb-1.5 text-muted">Project Type</label>
@@ -139,6 +232,17 @@ include __DIR__ . '/../includes/admin_header.php';
                 <option value="real" <?= (($editWork['project_type'] ?? '') === 'real') ? 'selected' : '' ?>>Real Client</option>
               </select>
             </div>
+          </div>
+
+          <div>
+                      <div>
+            <label class="block text-xs font-semibold mb-1.5 text-muted">Project Status</label>
+            <select name="status" class="input-glass w-full rounded-xl px-4 py-2.5 text-sm">
+              <?php $curStatus = $editWork['status'] ?? 'completed'; ?>
+              <option value="pending" <?= $curStatus === 'pending' ? 'selected' : '' ?>>Pending</option>
+              <option value="in_progress" <?= $curStatus === 'in_progress' ? 'selected' : '' ?>>In Progress</option>
+              <option value="completed" <?= $curStatus === 'completed' ? 'selected' : '' ?>>Completed</option>
+            </select>
           </div>
 
           <div>
@@ -164,14 +268,14 @@ include __DIR__ . '/../includes/admin_header.php';
               placeholder="/assets/img/works/... or https://..." class="input-glass w-full rounded-xl px-4 py-2.5 text-sm">
           </div>
 
-          <div class="flex items-center justify-between gap-4 pt-1">
-            <label class="inline-flex items-center gap-2 text-xs font-medium cursor-pointer">
-              <input type="checkbox" name="is_featured" value="1" <?= !empty($editWork['is_featured']) ? 'checked' : '' ?> class="rounded">
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+            <label class="inline-flex items-center gap-2 text-xs font-medium cursor-pointer shrink-0">
+              <input type="checkbox" name="is_featured" value="1" <?= !empty($editWork['is_featured']) ? 'checked' : '' ?> style="width: auto !important; min-width: 0 !important;" class="rounded">
               Mark as Featured
             </label>
-            <div class="flex items-center gap-2">
-              <span class="text-xs text-muted">Order:</span>
-              <input type="number" name="sort_order" value="<?= (int)($editWork['sort_order'] ?? 0) ?>" class="input-glass w-16 rounded-lg px-2 py-1 text-xs text-center">
+            <div class="flex items-center gap-2 shrink-0">
+              <span class="text-xs text-muted whitespace-nowrap">Order:</span>
+              <input type="number" name="sort_order" value="<?= (int)($editWork['sort_order'] ?? 0) ?>" style="width: 72px !important; min-width: 72px !important; max-width: 72px !important; padding: 6px 8px !important;" class="input-glass rounded-lg text-xs text-center">
             </div>
           </div>
 
@@ -190,8 +294,20 @@ include __DIR__ . '/../includes/admin_header.php';
     <!-- Project List -->
     <section class="lg:col-span-7">
       <div class="liquid-glass rounded-3xl p-6">
-        <div class="flex items-center justify-between mb-4">
+        <div class="flex flex-col gap-3 w-full mb-4">
           <h2 class="text-lg font-bold">All Projects (<?= count($works) ?>)</h2>
+        <div class="flex flex-wrap items-center gap-2 mt-3">
+          <a href="works.php<?= $searchQuery !== '' ? '?q=' . urlencode($searchQuery) : '' ?>" class="px-3 py-1 rounded-full text-xs font-semibold transition <?= $filterStatus === 'all' ? 'btn-primary' : 'liquid-glass hover:bg-white/10' ?>">All (<?= $aaStats['total'] ?>)</a>
+          <a href="works.php?status=completed<?= $searchQuery !== '' ? '&q=' . urlencode($searchQuery) : '' ?>" class="px-3 py-1 rounded-full text-xs font-semibold transition <?= $filterStatus === 'completed' ? 'bg-emerald-600 text-white' : 'liquid-glass text-emerald-600 dark:text-emerald-400 hover:bg-emerald-500/10' ?>">Completed (<?= $aaStats['completed'] ?>)</a>
+          <a href="works.php?status=in_progress<?= $searchQuery !== '' ? '&q=' . urlencode($searchQuery) : '' ?>" class="px-3 py-1 rounded-full text-xs font-semibold transition <?= $filterStatus === 'in_progress' ? 'bg-cyan-600 text-white' : 'liquid-glass text-cyan-600 dark:text-cyan-400 hover:bg-cyan-500/10' ?>">In Progress (<?= $aaStats['in_progress'] ?>)</a>
+          <a href="works.php?status=pending<?= $searchQuery !== '' ? '&q=' . urlencode($searchQuery) : '' ?>" class="px-3 py-1 rounded-full text-xs font-semibold transition <?= $filterStatus === 'pending' ? 'bg-amber-500 text-white' : 'liquid-glass text-amber-600 dark:text-amber-400 hover:bg-amber-500/10' ?>">Pending (<?= $aaStats['pending'] ?>)</a>
+        </div>
+                <div style="width:100%; max-width:100%; margin-top:6px;">
+          <input type="text" id="aaLiveSearch" value="<?= htmlspecialchars($searchQuery ?? '') ?>"
+            placeholder="Type to search by title, category, description..."
+            style="width:100% !important; max-width:100% !important; box-sizing:border-box !important;"
+            class="input-glass rounded-xl px-4 py-2.5 text-xs sm:text-sm" autocomplete="off">
+        </div>
         </div>
 
         <?php if (empty($works)): ?>
@@ -199,7 +315,7 @@ include __DIR__ . '/../includes/admin_header.php';
         <?php else: ?>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <?php foreach ($works as $w): ?>
-              <div class="liquid-glass rounded-2xl overflow-hidden flex flex-col">
+              <div class="aa-work-card liquid-glass rounded-2xl overflow-hidden flex flex-col">
                 <?php if (!empty($w['image_url'])): ?>
                   <img src="<?= htmlspecialchars($w['image_url']) ?>" alt="<?= htmlspecialchars($w['title']) ?>" class="w-full h-36 object-cover">
                 <?php else: ?>
@@ -233,5 +349,74 @@ include __DIR__ . '/../includes/admin_header.php';
     </section>
   </div>
 </main>
+<script>
+(function() {
+  const input = document.getElementById("aaLiveSearch");
+  if (!input) return;
+
+  // Find project cards inside the All Projects list container
+  const listContainer = input.closest("div.liquid-glass, section, main") || document;
+  function getCards() {
+    // Select each project card wrapper inside the right column list
+    return Array.from(document.querySelectorAll(".aa-work-card"));
+  }
+
+  function runFilter() {
+    const q = input.value.trim().toLowerCase();
+    const cards = getCards();
+    let visibleCount = 0;
+
+    cards.forEach(card => {
+      // Skip if card is empty-state message without edit/delete links
+      const text = (card.innerText || card.textContent || "").toLowerCase();
+      if (!q || text.includes(q)) {
+        card.style.display = "";
+        visibleCount++;
+      } else {
+        card.style.display = "none";
+      }
+    });
+
+    // Optional: show/hide "No matching projects" note
+    let emptyNote = document.getElementById("aaLiveSearchEmpty");
+    if (visibleCount === 0 && cards.length > 0 && q) {
+      if (!emptyNote) {
+        emptyNote = document.createElement("div");
+        emptyNote.id = "aaLiveSearchEmpty";
+        emptyNote.className = "text-center text-xs text-muted py-8";
+        emptyNote.textContent = "No matching projects found.";
+        cards[0].parentElement.appendChild(emptyNote);
+      }
+      emptyNote.style.display = "";
+    } else if (emptyNote) {
+      emptyNote.style.display = "none";
+    }
+  }
+
+  input.addEventListener("input", runFilter);
+  if (input.value.trim()) runFilter();
+})();
+</script>
 
 <?php include __DIR__ . '/../includes/admin_footer.php'; ?>
+
+<style>
+  input[type="file"]::file-selector-button {
+    background-color: #0f172a !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    border: none !important;
+    padding: 6px 14px !important;
+    border-radius: 8px !important;
+    margin-right: 10px !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    cursor: pointer !important;
+  }
+  html.dark input[type="file"]::file-selector-button,
+  html[data-theme="dark"] input[type="file"]::file-selector-button {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+  }
+</style>

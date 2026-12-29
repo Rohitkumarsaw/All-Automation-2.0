@@ -200,7 +200,7 @@ include __DIR__ . '/../includes/admin_header.php';
 
       <div>
         <label class="block text-xs font-semibold mb-1.5 text-muted">Subtitle</label>
-        <textarea name="contact_subtitle" id="aaSubtitleField" rows="2" class="w-full rounded-xl px-4 py-2.5 text-sm bg-black/20 border border-white/10 focus:outline-none focus:border-amber-400"><?= e(get_setting('contact_subtitle', 'Custom web apps, mobile apps, ya AI automation workflows ke liye message drop karo—24 hours ke andar reply mil jayega.')) ?></textarea>
+        <textarea name="contact_subtitle" id="aaSubtitleField" rows="2" class="w-full rounded-xl px-4 py-2.5 text-sm bg-black/20 border border-white/10 focus:outline-none focus:border-amber-400"><?= e(get_setting('contact_subtitle', 'Drop us a message for custom web apps, mobile apps, or AI automation workflows—we typically reply within 24 hours.')) ?></textarea>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4">

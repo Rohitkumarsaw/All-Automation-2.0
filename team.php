@@ -13,6 +13,8 @@ $pageTitle = 'Our Team Members | All Automation';
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title><?= htmlspecialchars($pageTitle) ?></title>
+  <meta name="description" content="Meet the team behind All Automation (allautomation.in), led by Founder Raju Mehra, building custom software, mobile apps, and AI workflow automation.">
+  <link rel="canonical" href="https://allautomation.in/team.php">
   <script src="https://cdn.tailwindcss.com"></script>
   <?php if (file_exists('assets/css/aa-master-theme.css')): ?>
     <link rel="stylesheet" href="/assets/css/aa-master-theme.css?v=91">
@@ -26,6 +28,9 @@ $pageTitle = 'Our Team Members | All Automation';
       else document.documentElement.classList.remove('dark');
     })();
   </script>
+  <link rel="icon" type="image/png" href="/assets/img/favicon.png?v=emblem1">
+  <link rel="shortcut icon" type="image/png" href="/assets/img/favicon.png?v=emblem1">
+  <link rel="apple-touch-icon" href="/assets/img/favicon.png?v=emblem1">
 </head>
 <body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen flex flex-col">
 
@@ -40,7 +45,7 @@ if (file_exists('includes/header.php')) {
 <main class="flex-1 py-20 px-4 sm:px-6 lg:px-8 max-w-6xl mx-auto w-full">
   <div class="text-center max-w-2xl mx-auto mb-14">
     <span class="inline-block px-4 py-1.5 rounded-full text-xs font-semibold tracking-wide uppercase bg-cyan-500/10 text-cyan-700 dark:text-cyan-400 border border-cyan-500/20 mb-4">
-      All Automation Team
+      Core Principals &amp; Engineering Crew
     </span>
     <h1 class="text-3xl sm:text-5xl font-bold tracking-tight mb-4 text-slate-900 dark:text-white">
       Meet Our Team Members

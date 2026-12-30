@@ -1,8 +1,16 @@
-
 # Dynamic XML Sitemap
 <IfModule mod_rewrite.c>
 RewriteEngine On
 RewriteRule ^sitemap\.xml$ sitemap.php [L]
+</IfModule>
+
+# Prevent stale caching on InfinityFree / browsers for PHP pages
+<IfModule mod_headers.c>
+<FilesMatch "\.(php)$">
+    Header set Cache-Control "no-store, no-cache, must-revalidate, max-age=0"
+    Header set Pragma "no-cache"
+    Header set Expires "0"
+</FilesMatch>
 </IfModule>
 
 ErrorDocument 404 /404.php

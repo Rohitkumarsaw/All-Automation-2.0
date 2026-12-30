@@ -6,7 +6,7 @@ $err = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!verify_csrf($_POST['csrf_token'] ?? '')) {
-        $err = 'Security token mismatch. Page refresh karke dobara try karein.';
+        $err = 'Security token mismatch. Please refresh the page and try again.';
     } elseif (isset($_POST['add_testimonial'])) {
         $name = trim($_POST['client_name'] ?? '');
         $company = trim($_POST['company'] ?? '');
@@ -16,9 +16,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if ($name !== '' && $quote !== '') {
             $pdo->prepare("INSERT INTO testimonials (client_name, company, quote, is_sample, is_active) VALUES (?, ?, ?, ?, 1)")
                 ->execute([$name, $company, $quote, $isSample]);
-            $msg = 'Testimonial add ho gaya!';
+            $msg = 'Testimonial added!';
         } else {
-            $err = 'Client Name aur Quote zaroori hai.';
+            $err = 'Client Name and Quote are required.';
         }
     } elseif (isset($_POST['update_testimonial'])) {
         $id = (int)($_POST['testimonial_id'] ?? 0);
@@ -31,13 +31,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if ($id > 0 && $name !== '' && $quote !== '') {
             $pdo->prepare("UPDATE testimonials SET client_name=?, company=?, quote=?, is_sample=?, is_active=? WHERE id=?")
                 ->execute([$name, $company, $quote, $isSample, $isActive, $id]);
-            $msg = "Testimonial #$id update ho gaya!";
+            $msg = "Testimonial #$id updated!";
         }
     } elseif (isset($_POST['delete_testimonial'])) {
         $id = (int)($_POST['testimonial_id'] ?? 0);
         if ($id > 0) {
             $pdo->prepare("DELETE FROM testimonials WHERE id=?")->execute([$id]);
-            $msg = "Testimonial #$id delete ho gaya!";
+            $msg = "Testimonial #$id deleted!";
         }
     }
 }
@@ -50,7 +50,7 @@ require_once __DIR__ . '/../includes/admin_header.php';
   <div class="flex flex-wrap items-center justify-between gap-4">
     <div>
       <h1 class="text-2xl font-bold">Client Testimonials</h1>
-      <p class="text-xs text-muted">Homepage par dikhne wale client feedback yahan se Add, Edit ya Remove karein.</p>
+      <p class="text-xs text-muted">Add, edit, or remove client feedback shown on the homepage.</p>
     </div>
     <a href="/admin/dashboard.php" class="liquid-glass px-4 py-2 rounded-xl text-xs font-semibold">← Admin Dashboard</a>
   </div>
@@ -77,7 +77,7 @@ require_once __DIR__ . '/../includes/admin_header.php';
 
   <div class="space-y-4">
     <?php if (empty($testimonials)): ?>
-      <div class="liquid-glass rounded-2xl p-6 text-center text-xs text-muted">Abhi koi testimonial add nahi hai.</div>
+      <div class="liquid-glass rounded-2xl p-6 text-center text-xs text-muted">No testimonials added yet.</div>
     <?php else: foreach ($testimonials as $t): ?>
       <div class="liquid-glass rounded-2xl p-5 space-y-3 text-sm">
         <form method="POST" class="space-y-3">

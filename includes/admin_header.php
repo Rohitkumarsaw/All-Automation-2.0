@@ -47,6 +47,7 @@ $currentAdminPage = basename($_SERVER['SCRIPT_NAME'] ?? '');
       <a href="/admin/about.php" class="<?= $currentAdminPage==='about.php'?'text-white':'' ?> hover:opacity-80">About</a>
       <a href="/admin/settings.php" class="<?= $currentAdminPage==='settings.php'?'text-white':'' ?> hover:opacity-80">Settings</a>
       <a href="/admin/database.php" class="<?= $currentAdminPage==='database.php'?'text-white':'' ?> hover:opacity-80">Database</a>
+      <a href="/admin/updates.php" class="<?= $currentAdminPage==='updates.php'?'text-white':'' ?> hover:opacity-80">Updates</a>
     </nav>
 
     <div class="flex items-center gap-2 shrink-0">
@@ -86,6 +87,7 @@ $currentAdminPage = basename($_SERVER['SCRIPT_NAME'] ?? '');
       <a href="/admin/about.php" style="padding:9px;border-radius:10px;text-decoration:none;display:block;">About</a>
       <a href="/admin/settings.php" style="padding:9px;border-radius:10px;text-decoration:none;display:block;">Settings</a>
       <a href="/admin/database.php" style="padding:9px;border-radius:10px;text-decoration:none;display:block;">Database</a>
+      <a href="/admin/updates.php" style="padding:9px;border-radius:10px;text-decoration:none;display:block;">About &amp; Updates</a>
     </nav>
     <div style="padding-top:12px;margin-top:8px;border-top:1px solid #e2e8f0;">
       <a href="/admin/logout.php" style="display:block;width:100%;text-align:center;padding:10px;border-radius:12px;background:#ef4444 !important;color:#ffffff !important;font-size:13px;font-weight:600;text-decoration:none;"><span style="color:#ffffff !important;">Logout</span></a>

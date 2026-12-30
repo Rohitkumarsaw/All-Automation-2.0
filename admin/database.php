@@ -55,20 +55,20 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_FILES["sql_file"])) {
 
     if ($_FILES["sql_file"]["error"] !== UPLOAD_ERR_OK) {
         $uploadErrs = [
-            UPLOAD_ERR_INI_SIZE   => "File PHP upload_max_filesize limit se badi hai.",
-            UPLOAD_ERR_FORM_SIZE  => "File form limit se badi hai.",
-            UPLOAD_ERR_PARTIAL    => "File poori upload nahi hui. Dobara try karein.",
-            UPLOAD_ERR_NO_FILE    => "Koi file select nahi hui.",
+            UPLOAD_ERR_INI_SIZE   => "File exceeds the PHP upload_max_filesize limit.",
+            UPLOAD_ERR_FORM_SIZE  => "File exceeds the form size limit.",
+            UPLOAD_ERR_PARTIAL    => "File was only partially uploaded. Please try again.",
+            UPLOAD_ERR_NO_FILE    => "No file was selected.",
         ];
-        $err = $uploadErrs[$_FILES["sql_file"]["error"]] ?? "File upload fail hua (Code: " . $_FILES["sql_file"]["error"] . ").";
+        $err = $uploadErrs[$_FILES["sql_file"]["error"]] ?? "File upload failed (Code: " . $_FILES["sql_file"]["error"] . ").";
     } else {
         $ext = strtolower(pathinfo($_FILES["sql_file"]["name"], PATHINFO_EXTENSION));
         if ($ext !== "sql") {
-            $err = "Sirf .sql file upload karein.";
+            $err = "Please upload a .sql file only.";
         } else {
             $handle = @fopen($_FILES["sql_file"]["tmp_name"], "r");
             if (!$handle) {
-                $err = "Uploaded .sql file read nahi ho saki.";
+                $err = "Could not read the uploaded .sql file.";
             } else {
                 try {
                     $pdo->exec("SET FOREIGN_KEY_CHECKS = 0;");
@@ -107,7 +107,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST" && isset($_FILES["sql_file"])) {
                     $pdo->exec("SET AUTOCOMMIT = 1;");
                     $pdo->exec("SET UNIQUE_CHECKS = 1;");
                     $pdo->exec("SET FOREIGN_KEY_CHECKS = 1;");
-                    $msg = "Database fast import ho gaya! ({$executed} SQL queries execute hui.)";
+                    $msg = "Database imported successfully! ({$executed} SQL queries executed.)";
                 } catch (Throwable $e) {
                     if (is_resource($handle)) fclose($handle);
                     if ($pdo->inTransaction()) $pdo->rollBack();
@@ -180,7 +180,7 @@ require_once __DIR__ . '/../includes/admin_header.php';
   <div class="flex flex-wrap items-center justify-between gap-3">
     <div>
       <h1 class="text-2xl font-bold tracking-tight">Database Import &amp; Export</h1>
-      <p class="text-xs text-muted mt-1">One-click SQL backup download aur .sql file se database restore.</p>
+      <p class="text-xs text-muted mt-1">One-click SQL backup download and database restore from a .sql file.</p>
     </div>
     <a href="/admin/index.php" class="liquid-glass px-4 py-2 rounded-xl text-xs font-semibold">&larr; Dashboard</a>
   </div>
@@ -202,7 +202,7 @@ require_once __DIR__ . '/../includes/admin_header.php';
     <section class="liquid-glass rounded-2xl p-6 space-y-4">
       <div>
         <h2 class="text-base font-bold">Export Database (.sql)</h2>
-        <p class="text-xs text-muted mt-1">Saari tables aur records ka fresh SQL backup download karein.</p>
+        <p class="text-xs text-muted mt-1">Download a fresh SQL backup of all tables and records.</p>
       </div>
       <a href="/admin/database.php?action=export" class="btn-primary inline-flex items-center justify-center px-5 py-2.5 rounded-xl text-xs font-semibold">
         Download SQL Backup
@@ -213,9 +213,9 @@ require_once __DIR__ . '/../includes/admin_header.php';
     <section class="liquid-glass rounded-2xl p-6 space-y-4">
       <div>
         <h2 class="text-base font-bold">Import Database (.sql)</h2>
-        <p class="text-xs text-muted mt-1">Warning: Import karne se existing matching tables replace/update ho sakti hain.</p>
+        <p class="text-xs text-muted mt-1">Warning: Importing may replace or update existing matching tables.</p>
       </div>
-      <form method="POST" enctype="multipart/form-data" class="space-y-3" onsubmit="return confirm('Kya aap sure hain ki is .sql file ko import karna chahte hain?');">
+      <form method="POST" enctype="multipart/form-data" class="space-y-3" onsubmit="return confirm('Are you sure you want to import this .sql file?');">
         <div class="flex flex-wrap items-center gap-3 rounded-xl border border-black/15 dark:border-white/20 p-2.5 bg-white/50 dark:bg-white/5">
   <label for="aaSqlFile" class="cursor-pointer px-4 py-2 rounded-lg text-xs font-semibold bg-slate-900 text-white dark:bg-white dark:text-slate-900 hover:opacity-90 transition">
     Choose .sql File

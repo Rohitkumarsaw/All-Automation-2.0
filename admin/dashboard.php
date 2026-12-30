@@ -15,7 +15,7 @@ require_once __DIR__ . '/../includes/admin_header.php';
   <div class="flex flex-wrap items-center justify-between gap-4">
     <div>
       <h1 class="text-2xl font-bold">Admin Dashboard</h1>
-      <p class="text-xs text-muted">Welcome, <?= e($_SESSION['user_name']) ?> — Leads, clients, projects aur settings manage karein.</p>
+      <p class="text-xs text-muted">Welcome, <?= e($_SESSION['user_name']) ?> — Manage leads, clients, projects, and settings.</p>
     </div>
     
   </div>
@@ -50,7 +50,7 @@ require_once __DIR__ . '/../includes/admin_header.php';
 </div>
     </div>
     <?php if (empty($recentLeads)): ?>
-      <p class="text-xs text-muted">Abhi koi lead nahi aayi hai.</p>
+      <p class="text-xs text-muted">No leads received yet.</p>
     <?php else: ?>
       <div class="overflow-x-auto">
         <table class="w-full text-sm text-left">

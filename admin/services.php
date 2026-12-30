@@ -6,7 +6,7 @@ $err = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!verify_csrf($_POST['csrf_token'] ?? '')) {
-        $err = 'Security token mismatch. Page refresh karke dobara try karein.';
+        $err = 'Security token mismatch. Please refresh the page and try again.';
     } elseif (isset($_POST['add_service'])) {
         $title = trim($_POST['title'] ?? '');
         $slug = trim($_POST['slug'] ?? '') ?: strtolower(preg_replace('/[^a-zA-Z0-9]+/', '-', $title));
@@ -20,12 +20,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             try {
                 $pdo->prepare("INSERT INTO services (title, slug, category, short_desc, starting_price, is_featured, sort_order, status) VALUES (?, ?, ?, ?, ?, ?, ?, 'active')")
                     ->execute([$title, $slug, $cat, $desc, $price, $featured, $sort]);
-                $msg = "Service '$title' add ho gayi!";
+                $msg = "Service '$title' added!";
             } catch (Exception $e) {
-                $err = 'Slug pehle se exist karta hai, alag title ya slug try karein.';
+                $err = 'Slug already exists. Please try a different title or slug.';
             }
         } else {
-            $err = 'Title aur short description zaroori hai.';
+            $err = 'Title and short description are required.';
         }
     } elseif (isset($_POST['update_service'])) {
         $id = (int)($_POST['service_id'] ?? 0);
@@ -40,13 +40,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if ($id > 0 && $title !== '' && $desc !== '') {
             $pdo->prepare("UPDATE services SET title=?, category=?, short_desc=?, starting_price=?, is_featured=?, sort_order=?, status=? WHERE id=?")
                 ->execute([$title, $cat, $desc, $price, $featured, $sort, $status, $id]);
-            $msg = "Service #$id update ho gayi!";
+            $msg = "Service #$id updated!";
         }
     } elseif (isset($_POST['delete_service'])) {
         $id = (int)($_POST['service_id'] ?? 0);
         if ($id > 0) {
             $pdo->prepare("DELETE FROM services WHERE id=?")->execute([$id]);
-            $msg = "Service #$id delete ho gayi!";
+            $msg = "Service #$id deleted!";
         }
     }
 }
@@ -59,7 +59,7 @@ require_once __DIR__ . '/../includes/admin_header.php';
   <div class="flex flex-wrap items-center justify-between gap-4">
     <div>
       <h1 class="text-2xl font-bold">Services & Pricing Management</h1>
-      <p class="text-xs text-muted">Homepage ke service cards aur starting prices yahan se Add, Edit ya Remove karein.</p>
+      <p class="text-xs text-muted">Add, edit, or remove homepage service cards and starting prices here.</p>
     </div>
     <a href="/admin/dashboard.php" class="liquid-glass px-4 py-2 rounded-xl text-xs font-semibold">← Admin Dashboard</a>
   </div>

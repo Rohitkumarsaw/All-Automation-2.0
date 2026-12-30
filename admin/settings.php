@@ -109,7 +109,7 @@ require_once __DIR__ . '/../includes/admin_header.php';
   <div class="flex flex-wrap items-center justify-between gap-4">
     <div>
       <h1 class="text-2xl font-bold">Contact, Social & Footer Settings</h1>
-      <p class="text-xs text-muted">Yahan se Contact Details, Social Links aur Footer text live update/remove karein. Jo field khali chhodoge wo website par hide ho jayegi.</p>
+      <p class="text-xs text-muted">Update or remove Contact Details, Social Links, and Footer text live. Any field left blank will be hidden on the website.</p>
     </div>
     <a href="/admin/dashboard.php" class="liquid-glass px-4 py-2 rounded-xl text-xs font-semibold">← Admin Dashboard</a>
   </div>
@@ -163,7 +163,7 @@ require_once __DIR__ . '/../includes/admin_header.php';
     <!-- Social Media Links -->
     <div class="space-y-3 pt-2">
       <h2 class="font-bold text-base border-b border-white/10 pb-2">Social Media Links</h2>
-      <p class="text-[11px] text-muted">Poora URL daalein (e.g. <code>https://instagram.com/allautomation</code>). Jis link ko hatana ho usse khali karke Save karein.</p>
+      <p class="text-[11px] text-muted">Enter the full URL (e.g. <code>https://instagram.com/allautomation</code>). To remove a link, leave it blank and click Save.</p>
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <div>
           <label class="block text-xs text-muted mb-1">Instagram URL</label>
@@ -221,7 +221,7 @@ require_once __DIR__ . '/../includes/admin_header.php';
     <!-- Service Tier Starting Prices -->
     <div class="pt-4 border-t border-white/10">
       <h3 class="text-sm font-semibold text-white mb-1">Service Tier Starting Prices</h3>
-      <p class="text-xs text-slate-400 mb-4">Yeh starting prices homepage/pricing section ke liye database mein save honge.</p>
+      <p class="text-xs text-slate-400 mb-4">These starting prices will be saved to the database for the homepage/pricing section.</p>
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
         <div>
           <label class="block text-xs font-medium text-slate-300 mb-1.5">Dedicated Squad (Starting Price)</label>
@@ -243,7 +243,7 @@ require_once __DIR__ . '/../includes/admin_header.php';
         <div class="rounded-2xl border border-white/15 bg-slate-900/60 p-6 space-y-4 mt-6">
       <div class="border-b border-white/10 pb-3">
         <h2 class="text-base font-bold">Hero Stats (Load Time, Uptime SLA, Response SLA)</h2>
-        <p class="text-xs text-muted mt-1">Yeh teeno numbers homepage ke hero section mein dikhenge.</p>
+        <p class="text-xs text-muted mt-1">These three numbers will be displayed in the homepage hero section.</p>
       </div>
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
         <div>

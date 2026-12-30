@@ -36,7 +36,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $stmt->execute([$uid, $title, $service, $staging, $prog]);
             $msg = "Project '$title' created ({$prog}%)!";
         } else {
-            $err = 'Client aur Project Title zaroori hai.';
+            $err = 'Client and Project Title are required.';
         }
     } elseif (isset($_POST['update_project'])) {
         $pid = (int)($_POST['project_id'] ?? 0);

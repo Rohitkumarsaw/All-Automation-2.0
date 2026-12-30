@@ -19,7 +19,7 @@ require_once __DIR__ . '/../includes/header.php';
   <div class="flex flex-wrap items-center justify-between gap-4">
     <div>
       <h1 class="text-2xl font-bold">Welcome, <?= e($_SESSION['user_name']) ?></h1>
-      <p class="text-xs text-muted">Client Portal — Apne projects, support tickets aur invoices yahan track karein.</p>
+      <p class="text-xs text-muted">Client Portal — Track your projects, support tickets, and invoices here.</p>
   <!-- PC-only Quick Navigation Pill Bar -->
   <div class="hidden md:flex flex-wrap items-center gap-2 pt-2">
     <a href="/domains.php" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-gradient-to-r from-cyan-400 to-purple-500 text-slate-950 hover:opacity-90 transition">🔍 Search Domain</a>
@@ -54,7 +54,7 @@ require_once __DIR__ . '/../includes/header.php';
       <a href="/user/projects.php" class="text-xs underline">View All</a>
     </div>
     <?php if (empty($projects)): ?>
-      <p class="text-xs text-muted">Abhi koi project assign nahi hua hai. Naya project start karne ke liye WhatsApp par message karein.</p>
+      <p class="text-xs text-muted">No projects have been assigned yet. Message us on WhatsApp to start a new project.</p>
     <?php else: ?>
       <div class="space-y-3">
         <?php foreach ($projects as $p): ?>

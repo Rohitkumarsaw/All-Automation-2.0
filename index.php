@@ -1758,11 +1758,36 @@ $aa_c_call     = function_exists("get_setting") ? get_setting("contact_call_text
           </div>
         </div>
 
-        <div class="aa-contact-card">
-          <div class="aa-contact-icon"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg></div>
-          <div>
-            <h3>Discovery Call</h3>
-            <p><?= e($aa_c_call) ?></p>
+        <div class="aa-contact-card" style="align-items:flex-start;">
+          <div class="aa-contact-icon"><svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+          <div style="width:100%;">
+            <h3>Call Our Team</h3>
+            <?php
+              $aaMembersCard = json_decode((string)get_setting('contact_members_json', '[]'), true);
+              $aaMembersShown = 0;
+            ?>
+            <?php if (is_array($aaMembersCard) && !empty($aaMembersCard)): ?>
+              <div style="display:flex;flex-direction:column;gap:6px;margin-top:6px;">
+                <?php foreach ($aaMembersCard as $cm):
+                  $cName = trim((string)($cm['name'] ?? ''));
+                  $cRole = trim((string)($cm['role'] ?? ''));
+                  $cPhone = trim((string)($cm['phone'] ?? ''));
+                  $cDial = preg_replace('/[^0-9+]/', '', $cPhone);
+                  if ($cName === '' && $cPhone === '') continue;
+                  $aaMembersShown++;
+                ?>
+                  <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 10px;font-size:13px;">
+                    <span><strong><?= e($cName) ?></strong><?php if ($cRole !== ''): ?> <span style="opacity:0.75;font-size:12px;">(<?= e($cRole) ?>)</span><?php endif; ?></span>
+                    <?php if ($cPhone !== ''): ?>
+                      <a href="tel:<?= e($cDial) ?>" style="font-weight:600;text-decoration:none;"><?= e($cPhone) ?></a>
+                    <?php endif; ?>
+                  </div>
+                <?php endforeach; ?>
+              </div>
+            <?php endif; ?>
+            <?php if ($aaMembersShown === 0): ?>
+              <p><?= e($aa_c_call) ?></p>
+            <?php endif; ?>
           </div>
         </div>
       </div>

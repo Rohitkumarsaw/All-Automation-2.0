@@ -50,7 +50,7 @@ include __DIR__ . '/includes/header.php';
   </div>
 
   <div class="flex flex-wrap gap-3">
-    <a href="/services.php" class="px-5 py-2.5 rounded-xl bg-black text-white dark:bg-white dark:text-black text-sm font-semibold">Explore Our Services &rarr;</a>
+    <a href="/services.php" class="btn-primary px-5 py-2.5 rounded-xl text-sm font-semibold inline-block transition hover:opacity-90" style="text-decoration:none;">Explore Our Services &rarr;</a>
     <a href="/index.php#contact" class="px-5 py-2.5 rounded-xl border border-slate-300 dark:border-white/20 text-sm font-medium">Contact Us</a>
   </div>
 </main>

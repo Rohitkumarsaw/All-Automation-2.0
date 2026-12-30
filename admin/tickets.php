@@ -29,7 +29,7 @@ require_once __DIR__ . '/../includes/admin_header.php';
 
   <div class="space-y-4">
     <?php if (empty($tickets)): ?>
-      <div class="liquid-glass rounded-2xl p-6 text-center text-xs text-muted">Abhi koi support ticket nahi hai.</div>
+      <div class="liquid-glass rounded-2xl p-6 text-center text-xs text-muted">No support tickets found.</div>
     <?php else: foreach ($tickets as $t):
       $repStmt = $pdo->prepare("SELECT r.*, u.name AS sender_name, u.role AS sender_role FROM ticket_replies r JOIN users u ON r.user_id = u.id WHERE r.ticket_id = ? ORDER BY r.id ASC");
       $repStmt->execute([$t['id']]);
@@ -67,7 +67,7 @@ require_once __DIR__ . '/../includes/admin_header.php';
         </div>
 
         <div class="flex flex-col sm:flex-row gap-2 pt-2 border-t border-white/10">
-          <input type="text" name="reply" placeholder="Reply likhein (optional)..." class="input-glass text-xs flex-1">
+          <input type="text" name="reply" placeholder="Write a reply (optional)..." class="input-glass text-xs flex-1">
           <button type="submit" name="reply_ticket" class="btn-primary px-4 py-2 rounded-xl text-xs cursor-pointer">Send / Update</button>
         </div>
       </form>

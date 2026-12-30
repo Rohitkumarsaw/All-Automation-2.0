@@ -18,7 +18,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $pdo->prepare("INSERT INTO ticket_replies (ticket_id, user_id, message) VALUES (?, ?, ?)")->execute([$tid, $uid, $body]);
             $msg = 'Ticket submitted successfully!';
         } else {
-            $err = 'Subject aur message dono zaroori hain.';
+            $err = 'Both subject and message are required.';
         }
     } elseif (isset($_POST['reply_ticket'])) {
         $tid = (int)($_POST['ticket_id'] ?? 0);
@@ -65,14 +65,14 @@ require_once __DIR__ . '/../includes/header.php';
           <option value="high">High Priority</option>
         </select>
       </div>
-      <textarea name="message" rows="3" required placeholder="Apni problem ya request likhein..." class="input-glass text-sm"></textarea>
+      <textarea name="message" rows="3" required placeholder="Describe your issue or request..." class="input-glass text-sm"></textarea>
       <button type="submit" name="create_ticket" class="btn-primary px-5 py-2.5 rounded-xl text-xs cursor-pointer">Submit Ticket</button>
     </form>
   </div>
 
   <div class="space-y-4">
     <?php if (empty($tickets)): ?>
-      <div class="liquid-glass rounded-2xl p-6 text-center text-xs text-muted">Abhi koi ticket nahi banaya gaya hai.</div>
+      <div class="liquid-glass rounded-2xl p-6 text-center text-xs text-muted">No support tickets have been created yet.</div>
     <?php else: foreach ($tickets as $t):
       $repStmt = $pdo->prepare("SELECT r.*, u.name AS sender_name, u.role AS sender_role FROM ticket_replies r JOIN users u ON r.user_id = u.id WHERE r.ticket_id = ? ORDER BY r.id ASC");
       $repStmt->execute([$t['id']]);
@@ -107,11 +107,11 @@ require_once __DIR__ . '/../includes/header.php';
           <form method="POST" class="flex flex-col sm:flex-row gap-2 pt-2 border-t border-white/10">
             <input type="hidden" name="csrf_token" value="<?= e(csrf_token()) ?>">
             <input type="hidden" name="ticket_id" value="<?= (int)$t['id'] ?>">
-            <input type="text" name="reply_message" required placeholder="Reply likhein..." class="input-glass text-xs flex-1">
+            <input type="text" name="reply_message" required placeholder="Write a reply..." class="input-glass text-xs flex-1">
             <button type="submit" name="reply_ticket" class="btn-primary px-4 py-2 rounded-xl text-xs cursor-pointer">Send Reply</button>
           </form>
         <?php else: ?>
-          <div class="text-[11px] text-muted text-center">Ye ticket closed hai. Nayi query ke liye upar se naya ticket create karein.</div>
+          <div class="text-[11px] text-muted text-center">This ticket is closed. Please create a new ticket above for any new query.</div>
         <?php endif; ?>
       </div>
     <?php endforeach; endif; ?>

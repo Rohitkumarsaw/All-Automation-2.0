@@ -6,7 +6,7 @@ $err = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!verify_csrf($_POST['csrf_token'] ?? '')) {
-        $err = 'Security token mismatch. Page refresh karke dobara try karein.';
+        $err = 'Security token mismatch. Please refresh the page and try again.';
     } elseif (isset($_POST['add_faq'])) {
         $q = trim($_POST['question'] ?? '');
         $a = trim($_POST['answer'] ?? '');
@@ -14,9 +14,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if ($q !== '' && $a !== '') {
             $pdo->prepare("INSERT INTO faqs (question, answer, sort_order, is_active) VALUES (?, ?, ?, 1)")
                 ->execute([$q, $a, $sort]);
-            $msg = 'Naya FAQ add ho gaya!';
+            $msg = 'New FAQ added!';
         } else {
-            $err = 'Question aur Answer dono zaroori hain.';
+            $err = 'Both Question and Answer are required.';
         }
     } elseif (isset($_POST['update_faq'])) {
         $id = (int)($_POST['faq_id'] ?? 0);
@@ -27,13 +27,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if ($id > 0 && $q !== '' && $a !== '') {
             $pdo->prepare("UPDATE faqs SET question=?, answer=?, sort_order=?, is_active=? WHERE id=?")
                 ->execute([$q, $a, $sort, $active, $id]);
-            $msg = "FAQ #$id update ho gaya!";
+            $msg = "FAQ #$id updated!";
         }
     } elseif (isset($_POST['delete_faq'])) {
         $id = (int)($_POST['faq_id'] ?? 0);
         if ($id > 0) {
             $pdo->prepare("DELETE FROM faqs WHERE id=?")->execute([$id]);
-            $msg = "FAQ #$id delete ho gaya!";
+            $msg = "FAQ #$id deleted!";
         }
     }
 }
@@ -46,7 +46,7 @@ require_once __DIR__ . '/../includes/admin_header.php';
   <div class="flex flex-wrap items-center justify-between gap-4">
     <div>
       <h1 class="text-2xl font-bold">FAQ Management</h1>
-      <p class="text-xs text-muted">Homepage ke FAQs yahan se Add, Edit ya Remove karein.</p>
+      <p class="text-xs text-muted">Add, edit, or remove homepage FAQs here.</p>
     </div>
     <a href="/admin/dashboard.php" class="liquid-glass px-4 py-2 rounded-xl text-xs font-semibold">← Admin Dashboard</a>
   </div>
@@ -58,10 +58,10 @@ require_once __DIR__ . '/../includes/admin_header.php';
     <input type="hidden" name="csrf_token" value="<?= e(csrf_token()) ?>">
     <div class="font-bold">Add New FAQ</div>
     <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
-      <input type="text" name="question" required placeholder="Question likhein..." class="input-glass sm:col-span-3 text-sm">
+      <input type="text" name="question" required placeholder="Enter question..." class="input-glass sm:col-span-3 text-sm">
       <input type="number" name="sort_order" value="0" placeholder="Order" class="input-glass text-sm">
     </div>
-    <textarea name="answer" rows="2" required placeholder="Answer likhein..." class="input-glass text-sm"></textarea>
+    <textarea name="answer" rows="2" required placeholder="Enter answer..." class="input-glass text-sm"></textarea>
     <button type="submit" name="add_faq" class="btn-primary px-5 py-2.5 rounded-xl text-xs cursor-pointer">+ Add FAQ</button>
   </form>
 

@@ -59,7 +59,7 @@ $PAGE_TITLE = 'Admin Login — ' . $SITE_NAME;
     <div class="text-center space-y-1">
       <div class="inline-block text-[10px] uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-400 font-semibold">Admin Control</div>
       <h1 class="text-2xl font-bold">Admin Sign In</h1>
-      <p class="text-xs text-muted">Sirf authorized administrators ke liye.</p>
+      <p class="text-xs text-muted">For authorized administrators only.</p>
     </div>
 
     <?php if ($err): ?>

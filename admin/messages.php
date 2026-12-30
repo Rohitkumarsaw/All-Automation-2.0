@@ -34,7 +34,7 @@ $pdo->exec("
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4
 ");
 
-$msg = '';
+$msg = isset($_GET['saved']) ? 'Contact section details & member numbers updated successfully!' : '';
 $err = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
@@ -59,8 +59,25 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     $stmt->execute([$k, trim($_POST[$k])]);
                 }
             }
+            if (isset($_POST['member_name']) && is_array($_POST['member_name'])) {
+                $membersOut = [];
+                foreach ($_POST['member_name'] as $i => $mName) {
+                    $mName = trim((string)$mName);
+                    $mRole = trim((string)($_POST['member_role'][$i] ?? ''));
+                    $mPhone = trim((string)($_POST['member_phone'][$i] ?? ''));
+                    if ($mName !== '' || $mPhone !== '') {
+                        $membersOut[] = [
+                            'name' => $mName,
+                            'role' => $mRole,
+                            'phone' => $mPhone,
+                        ];
+                    }
+                }
+                $stmt->execute(['contact_members_json', json_encode($membersOut, JSON_UNESCAPED_UNICODE)]);
+            }
             unset($GLOBALS["_AA_SETTINGS_CACHE"]);
-            $msg = 'Contact section details updated successfully!';
+            header("Location: messages.php?saved=1");
+            exit;
         } elseif ($action === 'toggle_read') {
             $id = (int)($_POST['id'] ?? 0);
             $newState = (int)($_POST['is_read'] ?? 1);
@@ -155,7 +172,7 @@ include __DIR__ . '/../includes/admin_header.php';
   <div class="flex flex-wrap items-center justify-between gap-4">
     <div>
       <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">Contact Messages & Details</h1>
-      <p class="text-sm text-muted mt-1">Home page ke #contact section ki details update karo aur form submissions manage karo.</p>
+      <p class="text-sm text-muted mt-1">Update the homepage #contact section details and manage form submissions.</p>
     </div>
     <div class="flex items-center gap-3">
       <span class="liquid-glass rounded-full px-4 py-1.5 text-xs font-semibold">
@@ -219,8 +236,47 @@ include __DIR__ . '/../includes/admin_header.php';
       </div>
 
       <div>
-        <label class="block text-xs font-semibold mb-1.5 text-muted">Discovery Call Card Text</label>
-        <input type="text" name="contact_call_text" value="<?= e(get_setting('contact_call_text', 'Apne project ki requirements share karo aur free technical roadmap pao.')) ?>" class="w-full rounded-xl px-4 py-2.5 text-sm bg-black/20 border border-white/10 focus:outline-none focus:border-amber-400">
+        <div class="flex items-center justify-between mb-2">
+          <label class="block text-xs font-semibold text-muted">Team Contact Numbers (shown in Contact card)</label>
+          <button type="button" id="aaAddMemberBtn" class="text-xs font-semibold px-3 py-1 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 cursor-pointer">+ Add Member</button>
+        </div>
+        <?php
+          $aaMembersRaw = get_setting('contact_members_json', '[]');
+          $aaMembersList = json_decode($aaMembersRaw, true);
+          if (!is_array($aaMembersList) || empty($aaMembersList)) {
+              $aaMembersList = [
+                  ['name' => 'Raju Mehra', 'role' => 'CO & Founder', 'phone' => ''],
+                  ['name' => 'Piyush Kumar', 'role' => 'Manager', 'phone' => ''],
+                  ['name' => 'Rohit Kumar', 'role' => 'Developer', 'phone' => ''],
+              ];
+          }
+        ?>
+        <div id="aaMembersWrap" class="space-y-2.5">
+          <?php foreach ($aaMembersList as $m): ?>
+            <div class="aa-member-row grid grid-cols-1 sm:grid-cols-12 gap-2 items-center">
+              <input type="text" name="member_name[]" value="<?= e($m['name'] ?? '') ?>" placeholder="Member Name" class="sm:col-span-4 rounded-xl px-3.5 py-2 text-sm bg-black/20 border border-white/10 focus:outline-none focus:border-amber-400">
+              <input type="text" name="member_role[]" value="<?= e($m['role'] ?? '') ?>" placeholder="Role (e.g. Founder)" class="sm:col-span-3 rounded-xl px-3.5 py-2 text-sm bg-black/20 border border-white/10 focus:outline-none focus:border-amber-400">
+              <input type="text" name="member_phone[]" value="<?= e($m['phone'] ?? '') ?>" placeholder="+91 98XXXXXXXX" class="sm:col-span-4 rounded-xl px-3.5 py-2 text-sm bg-black/20 border border-white/10 focus:outline-none focus:border-amber-400">
+              <button type="button" onclick="this.closest('.aa-member-row').remove()" class="sm:col-span-1 rounded-xl px-2 py-2 text-xs font-semibold text-red-400 hover:bg-red-500/15 border border-red-500/20 cursor-pointer" title="Remove">✕</button>
+            </div>
+          <?php endforeach; ?>
+        </div>
+        <script>
+          (function(){
+            const btn = document.getElementById('aaAddMemberBtn');
+            const wrap = document.getElementById('aaMembersWrap');
+            if (!btn || !wrap) return;
+            btn.addEventListener('click', function(){
+              const row = document.createElement('div');
+              row.className = 'aa-member-row grid grid-cols-1 sm:grid-cols-12 gap-2 items-center';
+              row.innerHTML = '<input type="text" name="member_name[]" placeholder="Member Name" class="sm:col-span-4 rounded-xl px-3.5 py-2 text-sm bg-black/20 border border-white/10 focus:outline-none focus:border-amber-400">' +
+                '<input type="text" name="member_role[]" placeholder="Role (e.g. Manager)" class="sm:col-span-3 rounded-xl px-3.5 py-2 text-sm bg-black/20 border border-white/10 focus:outline-none focus:border-amber-400">' +
+                '<input type="text" name="member_phone[]" placeholder="+91 98XXXXXXXX" class="sm:col-span-4 rounded-xl px-3.5 py-2 text-sm bg-black/20 border border-white/10 focus:outline-none focus:border-amber-400">' +
+                '<button type="button" onclick="this.closest(\'.aa-member-row\').remove()" class="sm:col-span-1 rounded-xl px-2 py-2 text-xs font-semibold text-red-400 hover:bg-red-500/15 border border-red-500/20 cursor-pointer" title="Remove">✕</button>';
+              wrap.appendChild(row);
+            });
+          })();
+        </script>
       </div>
 
       <button type="submit" class="btn-gradient rounded-full px-6 py-2.5 text-sm font-semibold cursor-pointer">
@@ -234,7 +290,7 @@ include __DIR__ . '/../includes/admin_header.php';
     <h2 class="text-lg font-bold mb-4">Contact Form Submissions</h2>
 
     <?php if (empty($messages)): ?>
-      <p class="text-sm text-muted py-8 text-center">Abhi tak koi message nahi aaya hai.</p>
+      <p class="text-sm text-muted py-8 text-center">No messages received yet.</p>
     <?php else: ?>
       <div class="space-y-4">
         <?php foreach ($messages as $item): ?>

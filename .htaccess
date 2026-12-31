@@ -1,16 +1,23 @@
-# Dynamic XML Sitemap
-<IfModule mod_rewrite.c>
 RewriteEngine On
+
+# 1. Force HTTPS + non-www (allautomation.in)
+RewriteCond %{HTTPS} off [OR]
+RewriteCond %{HTTP_HOST} ^www\.allautomation\.in$ [NC]
+RewriteRule ^(.*)$ https://allautomation.in/$1 [L,R=301]
+
+# 2. Clean URLs: remove .php extension
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}\.php -f
+RewriteRule ^([^/]+)/?$ $1.php [L]
+
+# 3. Serve dynamic sitemap.xml from sitemap.php
 RewriteRule ^sitemap\.xml$ sitemap.php [L]
-</IfModule>
 
-# Prevent stale caching on InfinityFree / browsers for PHP pages
-<IfModule mod_headers.c>
-<FilesMatch "\.(php)$">
-    Header set Cache-Control "no-store, no-cache, must-revalidate, max-age=0"
-    Header set Pragma "no-cache"
-    Header set Expires "0"
-</FilesMatch>
-</IfModule>
+# 4. Block access to sensitive folders and files
+RedirectMatch 403 ^/config/
+RedirectMatch 403 ^/cron/
+RedirectMatch 403 ^/database\.sql$
+RedirectMatch 403 ^/\.git
 
-ErrorDocument 404 /404.php
+# 5. Disable directory listing
+Options -Indexes

@@ -1348,13 +1348,13 @@ require_once __DIR__ . '/includes/header.php';
       <div class="space-y-1">
         <h3 class="text-xl font-bold text-white">Brief Received! Pick Your Time Slot</h3>
         <p class="text-xs sm:text-sm text-slate-400">
-          A summary has been queued for <strong class="text-cyan-300">hello@allautomation.in</strong>. Select a slot below to lock your discovery call:
+          A summary has been queued for <strong class="text-cyan-300">contact@allautomation.in</strong>. Select a slot below to lock your discovery call:
         </p>
       </div>
       <div class="rounded-2xl border border-white/15 bg-slate-950/80 p-6 space-y-3">
-        <p class="text-xs text-slate-400">Calendar Embed Placeholder (replace URL with client's Cal.com / Calendly link):</p>
+        <p class="text-xs text-slate-400">Book a discovery call directly via email or WhatsApp below:</p>
         <div class="flex flex-wrap justify-center gap-3">
-          <a href="mailto:hello@allautomation.in?subject=Discovery%20Call%20Booking" class="px-5 py-2.5 rounded-xl text-xs font-semibold bg-cyan-400 text-slate-950 hover:opacity-95 transition">Schedule via Email</a>
+          <a href="mailto:contact@allautomation.in?subject=Discovery%20Call%20Booking" class="px-5 py-2.5 rounded-xl text-xs font-semibold bg-cyan-400 text-slate-950 hover:opacity-95 transition">Schedule via Email</a>
           <button type="button" onclick="resetLeadFlow()" class="px-5 py-2.5 rounded-xl text-xs font-semibold text-slate-200 bg-white/5 border border-white/10 hover:bg-white/10 transition">Start Another Inquiry</button>
         </div>
       </div>
@@ -1490,7 +1490,7 @@ function resetLeadFlow() {
       <div class="rounded-2xl bg-gradient-to-r from-cyan-500/10 to-purple-500/10 border border-white/10 p-4 space-y-1.5">
         <div class="text-xs font-semibold uppercase tracking-wider text-emerald-300">Verified Client Quote</div>
         <p id="modal-quote" class="text-slate-200 italic text-sm leading-relaxed"></p>
-        <div class="text-[11px] text-slate-400">— Verified client quote placeholder (to be updated after client sign-off)</div>
+        <div class="text-[11px] text-slate-400">— Client Testimonial (Available upon request)</div>
       </div>
     </div>
   </div>

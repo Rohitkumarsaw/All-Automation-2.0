@@ -5,8 +5,9 @@
 ## Leadership & Contact
 - **Brand Name:** ALL AUTOMATION
 - **Founder:** Raju Mehra
-- **Website:** https://allautomation.in
-- **Email:** hello@allautomation.in
+- **Website:** https://allautomation.in/
+- **Email:** contact@allautomation.in
+- **WhatsApp:** +91 9257796174
 - **Service Area:** Patna, Bihar, India & Global
 
 ## Core Services
@@ -24,11 +25,10 @@
 
 ## Key Links
 - Home: https://allautomation.in/
-- About: https://allautomation.in/about.php
-- Services: https://allautomation.in/services.php
-- AI Calling: https://allautomation.in/ai-calling.php
-- Domains: https://allautomation.in/domains.php
-- ROI Calculator: https://allautomation.in/roi.php
-- Workflow Preview: https://allautomation.in/playground.php
-- Team: https://allautomation.in/team.php
+- About: https://allautomation.in/about
+- Services: https://allautomation.in/services
+- AI Calling: https://allautomation.in/ai-calling
+- Domains: https://allautomation.in/domains
+- ROI Calculator: https://allautomation.in/roi
+- Team: https://allautomation.in/team
 - Sitemap: https://allautomation.in/sitemap.xml

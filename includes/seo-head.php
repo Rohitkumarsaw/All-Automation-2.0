@@ -1,8 +1,20 @@
 <?php
 $seoTitle = $seoTitle ?? 'ALL AUTOMATION | Custom Apps, AI & Workflow Automation Agency';
 $seoDesc  = $seoDesc  ?? 'ALL AUTOMATION, founded by Raju Mehra, builds custom web & mobile apps, AI agents, and business automation systems for startups and enterprises in Patna, Bihar, India & globally.';
-$seoUrl   = $seoUrl   ?? ('https://allautomation.in' . ($_SERVER['REQUEST_URI'] ?? '/'));
-$seoImage = $seoImage ?? 'https://allautomation.in/assets/og-card.png'; // Use 1200x630 PNG/JPG for best WhatsApp/IG support
+
+// Strip ?i=1 and any query strings, remove .php extension for clean canonical URL
+$requestPath = strtok($_SERVER['REQUEST_URI'] ?? '/', '?');
+$requestPath = preg_replace('/\.php$/', '', $requestPath);
+if ($requestPath === '/index' || $requestPath === '') {
+    $requestPath = '/';
+} elseif ($requestPath !== '/') {
+    $requestPath = rtrim($requestPath, '/');
+}
+$seoUrl   = $seoUrl   ?? ('https://allautomation.in' . $requestPath);
+$seoImage = $seoImage ?? 'https://allautomation.in/assets/og-card.png';
+
+$founderSameAs = $founderSameAs ?? [];
+$orgSameAs     = $orgSameAs     ?? [];
 
 $schemaGraph = [
     '@context' => 'https://schema.org',
@@ -20,7 +32,8 @@ $schemaGraph = [
             '@id' => 'https://allautomation.in/#organization',
             'name' => 'ALL AUTOMATION',
             'url' => 'https://allautomation.in',
-            'email' => 'hello@allautomation.in',
+            'email' => 'contact@allautomation.in',
+            'telephone' => '+91-9257796174',
             'founder' => ['@id' => 'https://allautomation.in/#founder'],
             'logo' => $seoImage,
             'image' => $seoImage,
@@ -79,7 +92,7 @@ $schemaGraph = [
                     'name' => 'How can I contact ALL AUTOMATION for a project?',
                     'acceptedAnswer' => [
                         '@type' => 'Answer',
-                        'text' => 'You can reach ALL AUTOMATION directly via email at hello@allautomation.in or explore services and domains at https://allautomation.in.'
+                        'text' => 'You can reach ALL AUTOMATION directly via email at contact@allautomation.in, WhatsApp at +91 9257796174, or explore services and domains at https://allautomation.in.'
                     ]
                 ]
             ]

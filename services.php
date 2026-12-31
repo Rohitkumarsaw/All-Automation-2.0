@@ -86,7 +86,7 @@ include __DIR__ . '/includes/header.php';
       </div>
       <div>
         <h3 class="font-semibold text-slate-900 dark:text-white mb-1">How do I get a quote for my project?</h3>
-        <p>Use the Contact form on our homepage or email hello@allautomation.in with your requirements for a free roadmap and estimate.</p>
+        <p>Use the Contact form on our homepage or email contact@allautomation.in with your requirements for a free roadmap and estimate.</p>
       </div>
     </div>
   </section>

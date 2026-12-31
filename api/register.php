@@ -99,7 +99,7 @@ try {
     $dbOrderId = 'AA-DOM-' . strtoupper(substr(md5(time() . $domain), 0, 8));
 }
 
-// 4. Send white-label confirmation email from hello@allautomation.in
+// 4. Send white-label confirmation email from contact@allautomation.in
 $mailerFile = __DIR__ . '/../includes/mailer.php';
 if (file_exists($mailerFile)) {
     require_once $mailerFile;
@@ -113,7 +113,7 @@ if (file_exists($mailerFile)) {
                . "<tr><td style=\"padding:8px;border-bottom:1px solid #e2e8f0;color:#64748b;\">Amount Paid</td><td style=\"padding:8px;border-bottom:1px solid #e2e8f0;font-weight:bold;\">&#8377;" . number_format($amountInr, 0) . "</td></tr>"
                . "<tr><td style=\"padding:8px;color:#64748b;\">Status</td><td style=\"padding:8px;font-weight:bold;color:#059669;\">" . ucfirst($status) . "</td></tr>"
                . "</table>"
-               . "<p style=\"color:#475569;font-size:13px;\">Need help? Reply directly to <a href=\"mailto:hello@allautomation.in\">hello@allautomation.in</a>.</p>"
+               . "<p style=\"color:#475569;font-size:13px;\">Need help? Reply directly to <a href=\"mailto:contact@allautomation.in\">contact@allautomation.in</a>.</p>"
                . "</div>";
     @send_agency_email($email, $name, $emailSubject, $emailHtml);
 }

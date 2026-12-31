@@ -17,7 +17,7 @@ $seo_canonical = "https://allautomation.in/" . ($seo_script === "index.php" ? ""
 $seo_noindex   = in_array($seo_script, ["login.php", "register.php", "forgot-password.php", "reset-password.php", "logout.php", "invoice_pdf.php", "clean_sandbox.php"], true);
 $seo_robots    = $seo_noindex ? "noindex, nofollow" : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1";
 $seo_image     = "https://allautomation.in/assets/img/favicon.png";
-$seo_email     = function_exists("get_setting") ? get_setting("business_email", "info@allautomation.in") : "info@allautomation.in";
+$seo_email     = function_exists("get_setting") ? get_setting("business_email", "contact@allautomation.in") : "contact@allautomation.in";
 $seo_phone     = function_exists("get_setting") ? get_setting("whatsapp_number", "919257796174") : "919257796174";
 $seo_location  = function_exists("get_setting") ? get_setting("location", "Patna, Bihar, India") : "Patna, Bihar, India";
 ?>

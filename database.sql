@@ -135,7 +135,7 @@ INSERT IGNORE INTO users (name, email, phone, company, password_hash, role) VALU
 
 INSERT IGNORE INTO site_settings (setting_key, setting_value) VALUES
 ('site_name', 'All Automation'),
-('business_email', 'info@allautomation.in'),
+('business_email', 'contact@allautomation.in'),
 ('whatsapp_number', '919257796174'),
 ('location', 'Patna, Bihar, India'),
 ('gstin_udyam', 'Add GSTIN / Udyam Number'),

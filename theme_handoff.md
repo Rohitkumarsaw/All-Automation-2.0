@@ -39,7 +39,7 @@ $schemaGraph = [
             '@id' => 'https://allautomation.in/#organization',
             'name' => 'ALL AUTOMATION',
             'url' => 'https://allautomation.in',
-            'email' => 'hello@allautomation.in',
+            'email' => 'contact@allautomation.in',
             'founder' => ['@id' => 'https://allautomation.in/#founder'],
             'logo' => $seoImage,
             'image' => $seoImage,
@@ -98,7 +98,7 @@ $schemaGraph = [
                     'name' => 'How can I contact ALL AUTOMATION for a project?',
                     'acceptedAnswer' => [
                         '@type' => 'Answer',
-                        'text' => 'You can reach ALL AUTOMATION directly via email at hello@allautomation.in or explore services and domains at https://allautomation.in.'
+                        'text' => 'You can reach ALL AUTOMATION directly via email at contact@allautomation.in or explore services and domains at https://allautomation.in.'
                     ]
                 ]
             ]
@@ -341,7 +341,7 @@ if (!isset($PAGE_TITLE)) $PAGE_TITLE = $SITE_NAME . ' — Automation & Custom We
       <div class="space-y-3">
         <h4 class="text-xs font-bold uppercase tracking-widest text-muted">Contact</h4>
         <ul class="space-y-2 text-xs text-muted">
-          <li>Email: <a href="mailto:info@allautomation.in" class="hover:underline text-current font-medium">info@allautomation.in</a></li>
+          <li>Email: <a href="mailto:contact@allautomation.in" class="hover:underline text-current font-medium">contact@allautomation.in</a></li>
           <?php if (!empty($WHATSAPP_NUM)): ?>
             <li>WhatsApp: <a href="https://wa.me/<?= e($WHATSAPP_NUM) ?>" target="_blank" rel="noopener" class="hover:underline text-current font-medium">+<?= e($WHATSAPP_NUM) ?></a></li>
           <?php else: ?>

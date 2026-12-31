@@ -1,6 +1,6 @@
 <?php
 /**
- * Send email from hello@allautomation.in
+ * Send email from contact@allautomation.in
  * Uses SMTP if configured in site_settings, otherwise falls back to PHP mail().
  */
 function send_agency_email(string $toEmail, string $toName, string $subject, string $htmlBody): bool {
@@ -8,7 +8,7 @@ function send_agency_email(string $toEmail, string $toName, string $subject, str
         return false;
     }
 
-    $fromEmail = function_exists('get_setting') ? get_setting('smtp_from_email', 'hello@allautomation.in') : 'hello@allautomation.in';
+    $fromEmail = function_exists('get_setting') ? get_setting('smtp_from_email', 'contact@allautomation.in') : 'contact@allautomation.in';
     $fromName  = function_exists('get_setting') ? get_setting('smtp_from_name', 'ALL AUTOMATION') : 'ALL AUTOMATION';
     $host      = function_exists('get_setting') ? get_setting('smtp_host', '') : '';
     $port      = (int)(function_exists('get_setting') ? get_setting('smtp_port', '465') : 465);

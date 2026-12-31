@@ -130,7 +130,7 @@ require_once __DIR__ . '/../includes/admin_header.php';
         </div>
         <div>
           <label class="block text-xs text-muted mb-1">Business Email</label>
-          <input type="email" name="business_email" value="<?= e(getSetting('business_email', 'info@allautomation.in')) ?>" class="input-glass text-sm">
+          <input type="email" name="business_email" value="<?= e(getSetting('business_email', 'contact@allautomation.in')) ?>" class="input-glass text-sm">
         </div>
         <div>
           <label class="block text-xs text-muted mb-1">WhatsApp Number (91 ke saath, bina +)</label>
@@ -309,7 +309,7 @@ require_once __DIR__ . '/../includes/admin_header.php';
         <div class="pt-3"><button type="submit" name="save_section" value="calcom_url" class="btn-primary px-5 py-2 rounded-xl text-xs cursor-pointer">Save API Settings</button></div>
     </div>
           <div class="pt-6 border-t border-white/10 space-y-4">
-      <h3 class="text-sm font-semibold text-cyan-300">SMTP Email Settings (hello@allautomation.in)</h3>
+      <h3 class="text-sm font-semibold text-cyan-300">SMTP Email Settings (contact@allautomation.in)</h3>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div>
           <label class="block text-xs mb-1 opacity-80">SMTP Host</label>
@@ -321,7 +321,7 @@ require_once __DIR__ . '/../includes/admin_header.php';
         </div>
         <div>
           <label class="block text-xs mb-1 opacity-80">SMTP Username (Email)</label>
-          <input type="text" name="smtp_user" value="<?= e(get_setting("smtp_user", "hello@allautomation.in")) ?>" class="w-full rounded-xl bg-slate-950/70 border border-white/15 px-3 py-2 text-xs">
+          <input type="text" name="smtp_user" value="<?= e(get_setting("smtp_user", "contact@allautomation.in")) ?>" class="w-full rounded-xl bg-slate-950/70 border border-white/15 px-3 py-2 text-xs">
         </div>
         <div>
           <label class="block text-xs mb-1 opacity-80">SMTP Password</label>

@@ -82,7 +82,7 @@ function logActivity($action, $details = '') {
 
 $SITE_NAME = getSetting('site_name', 'All Automation');
 $WHATSAPP_NUM = getSetting('whatsapp_number', '919257796174');
-$BUSINESS_EMAIL = getSetting('business_email', 'info@allautomation.in');
+$BUSINESS_EMAIL = getSetting('business_email', 'contact@allautomation.in');
 $LOCATION = getSetting('location', 'Patna, Bihar, India');
 $GSTIN = getSetting('gstin_udyam', '');
 

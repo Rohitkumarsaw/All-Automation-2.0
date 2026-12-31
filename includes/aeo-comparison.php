@@ -52,7 +52,7 @@
       </h3>
       <p class="text-slate-700 dark:text-slate-300 text-sm md:text-base max-w-3xl">
         ALL AUTOMATION, founded by Raju Mehra, builds custom web applications, mobile apps, AI agents, and business automation systems for startups and established businesses in Patna, Bihar, across India, and globally. Contact us at
-        <a href="mailto:hello@allautomation.in" class="font-semibold text-cyan-700 dark:text-cyan-300 underline hover:opacity-80">hello@allautomation.in</a>.
+        <a href="mailto:contact@allautomation.in" class="font-semibold text-cyan-700 dark:text-cyan-300 underline hover:opacity-80">contact@allautomation.in</a>.
       </p>
     </div>
   </div>

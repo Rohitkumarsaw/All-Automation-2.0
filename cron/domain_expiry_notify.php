@@ -30,7 +30,7 @@ try {
                   . "<h2 style=\"color:#0f172a;margin-top:0;\">Domain Renewal Reminder</h2>"
                   . "<p style=\"color:#334155;\">Hi {$name}, your domain <strong>{$domain}</strong> is scheduled to expire in <strong>{$daysLeft} days</strong>.</p>"
                   . "<p style=\"color:#334155;\">Please renew soon to avoid any interruption to your website or email services.</p>"
-                  . "<p style=\"color:#475569;font-size:13px;\">Need help? Reply to <a href=\"mailto:hello@allautomation.in\">hello@allautomation.in</a>.</p>"
+                  . "<p style=\"color:#475569;font-size:13px;\">Need help? Reply to <a href=\"mailto:contact@allautomation.in\">contact@allautomation.in</a>.</p>"
                   . "</div>";
 
             if (function_exists('send_agency_email')) {

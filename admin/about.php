@@ -16,7 +16,7 @@ $fields = [
     'about_founder_role' => ['label' => 'Founder Role / Title', 'default' => 'Founder', 'type' => 'text'],
     'about_founder_bio'  => ['label' => 'Founder Bio (short)', 'default' => 'Leading product architecture, automation systems, and client solutions at All Automation.', 'type' => 'textarea'],
     'about_website'      => ['label' => 'Official Website URL', 'default' => 'https://allautomation.in', 'type' => 'url'],
-    'about_email'        => ['label' => 'Official Email', 'default' => 'hello@allautomation.in', 'type' => 'email'],
+    'about_email'        => ['label' => 'Official Email', 'default' => 'contact@allautomation.in', 'type' => 'email'],
     'about_phone'        => ['label' => 'Official Phone / WhatsApp', 'default' => '+91', 'type' => 'text'],
     'about_location'     => ['label' => 'Headquarters / Location', 'default' => 'Patna, Bihar, India', 'type' => 'text'],
     'about_service_area' => ['label' => 'Service Area', 'default' => 'Patna, Bihar, India & Global', 'type' => 'text'],

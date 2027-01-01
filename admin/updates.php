@@ -2,14 +2,28 @@
 require_once __DIR__ . '/../config/config.php';
 requireAdmin();
 
-$currentVersion = 'v2.1.0';
-$releaseDate = '30 December 2026';
+$currentVersion = 'v2.2.0';
+$releaseDate = '1 January 2027';
 
 $changelog = [
     [
+        'version' => 'v2.2.0',
+        'date' => '1 January 2027',
+        'tag' => 'Latest',
+        'title' => 'SEO Schema, DB-Driven Our Works Grid & Navigation Order',
+        'changes' => [
+            'Removed stray ">" character leaking above the header and cleaned duplicate id="hero" on the home section.',
+            'Rebuilt includes/our_works_section.php to read dynamically from the our_works table (no hardcoded cards) with compact 3-column desktop / 1-column mobile layout and Previous/Next pagination (works_page).',
+            'Removed the empty-state notice message from Our Works when no projects are published.',
+            'Moved services-comparison-block.php and voice-answers-block.php above Contact Us and removed the duplicate faq-block.php include.',
+            'Synced desktop/mobile navigation order and clean URLs in header.php and footer.php (/about, /team, /privacy, /terms).',
+            'Verified HTTP 200 status and zero broken internal links across all 8 routes and 28 unique internal URLs (commit af046a0).'
+        ]
+    ],
+    [
         'version' => 'v2.1.0',
         'date' => '30 December 2026',
-        'tag' => 'Latest',
+        'tag' => 'Release',
         'title' => 'InfinityFree Caching Fix, Dynamic Contacts & Clean DB',
         'changes' => [
             'Added dynamic "Call Our Team" contact section powered by site_settings (contact_members_json) and editable from Admin → Messages.',

@@ -31,7 +31,7 @@ require_once __DIR__ . '/includes/header.php';
 ?>
 
 <!-- HERO -->
-<section id="home" id="hero" class="relative max-w-7xl mx-auto px-4 sm:px-6 pt-12 sm:pt-20 pb-14 overflow-hidden">
+<section id="home" class="relative max-w-7xl mx-auto px-4 sm:px-6 pt-12 sm:pt-20 pb-14 overflow-hidden">
   <!-- Subtle ambient glow -->
   <div class="pointer-events-none absolute -top-24 left-1/4 h-72 w-72 rounded-full bg-cyan-500/15 blur-3xl"></div>
   <div class="pointer-events-none absolute top-10 right-1/4 h-72 w-72 rounded-full bg-purple-500/15 blur-3xl"></div>
@@ -1714,6 +1714,8 @@ updateRoiCalc();
   </div>
 </section>
 <?php include __DIR__ . '/includes/aeo-comparison.php'; ?>
+<?php include_once __DIR__ . "/includes/services-comparison-block.php"; ?>
+<?php include_once __DIR__ . "/includes/voice-answers-block.php"; ?>
 <!-- === CONTACT SECTION (All Automation) === -->
 <?php
 $aa_c_badge    = function_exists("get_setting") ? get_setting("contact_badge", "ALL AUTOMATION • Get In Touch") : "ALL AUTOMATION • Get In Touch";
@@ -1874,7 +1876,6 @@ $aa_c_call     = function_exists("get_setting") ? get_setting("contact_call_text
 })();
 </script>
 <!-- === /CONTACT SECTION === -->
-
 <?php require_once __DIR__ . '/includes/footer.php'; ?>
 
 
@@ -1937,7 +1938,3 @@ $aa_c_call     = function_exists("get_setting") ? get_setting("contact_call_text
   }, true);
 })();
 </script>
-
-<?php include_once __DIR__ . "/includes/services-comparison-block.php"; ?>
-<?php include_once __DIR__ . "/includes/voice-answers-block.php"; ?>
-<?php include_once __DIR__ . "/includes/faq-block.php"; ?>

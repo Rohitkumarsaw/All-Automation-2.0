@@ -48,7 +48,7 @@ $ft_socials = array_filter($ft_socials, fn($url) => $url !== '' && $url !== '#')
           <li><a href="/index.php#services" class="hover:underline">Services</a></li>
           <li><a href="/ai-calling.php" class="hover:underline inline-flex items-center gap-1.5">AI Calling <span class="text-[10px] px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-500 font-semibold">Soon</span></a></li>
           <li><a href="/roi.php" class="hover:underline">ROI Calculator</a></li>
-          <li><a href="/team.php" class="hover:underline">Our Team</a></li>
+          <li><a href="/team" class="hover:underline">Our Team</a></li>
           <li><a href="/login.php" class="hover:underline">Client Login</a></li>
           <li><a href="/admin/login.php" class="hover:underline">Admin Login</a></li>
         </ul>
@@ -79,8 +79,8 @@ $ft_socials = array_filter($ft_socials, fn($url) => $url !== '' && $url !== '#')
     <div class="mt-6 pt-4 border-t border-black/10 dark:border-white/10 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-muted sm:pr-12">
       <div><?= e($ft_copyright) ?></div>
       <div class="flex items-center gap-5">
-        <a href="/privacy.php" class="hover:underline">Privacy Policy</a>
-        <a href="/terms.php" class="hover:underline">Terms of Service</a>
+        <a href="/privacy" class="hover:underline">Privacy Policy</a>
+        <a href="/terms" class="hover:underline">Terms of Service</a>
       </div>
     </div>
   </div>

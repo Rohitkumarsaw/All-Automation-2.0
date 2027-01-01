@@ -23,7 +23,6 @@ $seo_location  = function_exists("get_setting") ? get_setting("location", "Patna
 ?>
   <meta name="robots" content="<?= e($seo_robots) ?>">
   <meta name="theme-color" content="#0A0A0A">
-">
 
   <!-- JSON-LD Structured Data (Organization + LocalBusiness + WebSite) -->
   <script src="https://cdn.tailwindcss.com"></script>

@@ -14,7 +14,7 @@ $seo_site_name = function_exists("get_setting") ? get_setting("site_name", "All 
 $seo_desc      = isset($PAGE_DESC) && $PAGE_DESC !== "" ? $PAGE_DESC : "Custom websites, PHP/MySQL portals, workflow automation, AI calling agents, and business dashboards for growing businesses and institutions in India.";
 $seo_script    = basename($_SERVER["SCRIPT_NAME"] ?? "index.php");
 $seo_canonical = "https://allautomation.in/" . ($seo_script === "index.php" ? "" : $seo_script);
-$seo_noindex   = in_array($seo_script, ["login.php", "register.php", "forgot-password.php", "reset-password.php", "logout.php", "invoice_pdf.php", "clean_sandbox.php"], true);
+$seo_noindex   = in_array($seo_script, ["login.php", "register.php", "forgot-password.php", "reset-password.php", "logout.php", "invoice_pdf.php"], true);
 $seo_robots    = $seo_noindex ? "noindex, nofollow" : "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1";
 $seo_image     = "https://allautomation.in/assets/img/favicon.png";
 $seo_email     = function_exists("get_setting") ? get_setting("business_email", "contact@allautomation.in") : "contact@allautomation.in";
@@ -23,46 +23,18 @@ $seo_location  = function_exists("get_setting") ? get_setting("location", "Patna
 ?>
   <meta name="robots" content="<?= e($seo_robots) ?>">
   <meta name="theme-color" content="#0A0A0A">
-  <link rel="canonical" href="<?= e($seo_canonical) ?>">
+">
 
   <!-- JSON-LD Structured Data (Organization + LocalBusiness + WebSite) -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "Organization",
-        "@id": "https://allautomation.in/#organization",
-        "founder": { "@type": "Person", "name": "Raju Mehra" },
-        "name": <?= json_encode($seo_site_name) ?>,
-        "url": "https://allautomation.in/",
-        "logo": <?= json_encode($seo_image) ?>,
-        "email": <?= json_encode($seo_email) ?>,
-        "telephone": <?= json_encode("+" . ltrim(preg_replace("/\D+/", "", $seo_phone), "+")) ?>,
-        "address": {
-          "@type": "PostalAddress",
-          "addressLocality": <?= json_encode($seo_location) ?>,
-          "addressCountry": "IN"
-        }
-      },
-      {
-        "@type": "WebSite",
-        "@id": "https://allautomation.in/#website",
-        "url": "https://allautomation.in/",
-        "name": <?= json_encode($seo_site_name) ?>,
-        "publisher": { "@id": "https://allautomation.in/#organization" },
-        "inLanguage": "en-IN"
-      }
-    ]
-  }
-  </script>
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = { darkMode: 'class' };
   </script>
   <link rel="stylesheet" href="/assets/css/style.css?v=1797664087">
-    <link rel="icon" type="image/png" href="/assets/img/favicon.png?v=emblem1">
-  <link rel="shortcut icon" type="image/png" href="/assets/img/favicon.png?v=emblem1">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/css/aa-master-theme.css?v=91">
 <script src="/assets/js/star-rain.js?v=36" defer></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">

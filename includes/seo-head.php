@@ -14,7 +14,7 @@ $seoUrl   = $seoUrl   ?? ('https://allautomation.in' . $requestPath);
 $seoImage = $seoImage ?? 'https://allautomation.in/assets/og-card.png';
 
 $founderSameAs = $founderSameAs ?? [];
-$orgSameAs     = $orgSameAs     ?? [];
+$orgSameAs     = $orgSameAs     ?? ['https://instagram.com/alpha_anylist'];
 
 $schemaGraph = [
     '@context' => 'https://schema.org',
@@ -35,6 +35,10 @@ $schemaGraph = [
             'email' => 'contact@allautomation.in',
             'telephone' => '+91-9257796174',
             'founder' => ['@id' => 'https://allautomation.in/#founder'],
+            'manager' => [
+                '@type' => 'Person',
+                'name' => 'Piyush Kumar',
+            ],
             'logo' => $seoImage,
             'image' => $seoImage,
             'priceRange' => '₹₹',
@@ -123,5 +127,7 @@ $schemaGraph = [
 <!-- Unified AIO / Local SEO / FAQPage JSON-LD Knowledge Graph -->
 <script type="application/ld+json"><?= json_encode($schemaGraph, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) ?></script>
 
-<link rel="icon" type="image/png" href="/assets/img/favicon.png?v=emblem1">
-<link rel="icon" type="image/x-icon" href="/assets/img/favicon.png?v=emblem1">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">

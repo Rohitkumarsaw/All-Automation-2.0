@@ -1,3 +1,4 @@
+<?php include_once __DIR__ . "/includes/seo-head.php"; ?>
 <?php
 require_once __DIR__ . '/config/config.php';
 
@@ -1720,7 +1721,7 @@ $aa_c_title    = function_exists("get_setting") ? get_setting("contact_title", "
 $aa_c_subtitle = function_exists("get_setting") ? get_setting("contact_subtitle", "Drop us a message for custom web apps, mobile apps, or AI automation workflows—we typically reply within 24 hours.") : "Drop us a message for custom web apps, mobile apps, or AI automation workflows—we typically reply within 24 hours.";
 $aa_c_email    = function_exists("get_setting") ? get_setting("business_email", "contact@allautomation.in") : "contact@allautomation.in";
 $aa_c_sla      = function_exists("get_setting") ? get_setting("contact_sla", "Usually within 24 hours (Mon – Sat)") : "Usually within 24 hours (Mon – Sat)";
-$aa_c_ig       = ltrim(function_exists("get_setting") ? get_setting("social_instagram_handle", "rs_studioz_14") : "rs_studioz_14", "@");
+$aa_c_ig       = ltrim(function_exists("get_setting") ? get_setting("social_instagram_handle", "alpha_anylist") : "alpha_anylist", "@");
 $aa_c_call     = function_exists("get_setting") ? get_setting("contact_call_text", "Share your project requirements and receive a free technical roadmap.") : "Share your project requirements and receive a free technical roadmap.";
 ?>
 <section id="contact" class="aa-contact-section" aria-label="Contact Us">

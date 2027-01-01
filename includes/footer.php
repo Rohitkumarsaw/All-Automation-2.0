@@ -48,7 +48,6 @@ $ft_socials = array_filter($ft_socials, fn($url) => $url !== '' && $url !== '#')
           <li><a href="/index.php#services" class="hover:underline">Services</a></li>
           <li><a href="/ai-calling.php" class="hover:underline inline-flex items-center gap-1.5">AI Calling <span class="text-[10px] px-1.5 py-0.5 rounded bg-amber-500/20 text-amber-500 font-semibold">Soon</span></a></li>
           <li><a href="/roi.php" class="hover:underline">ROI Calculator</a></li>
-          <li><a href="/playground.php" class="hover:underline">Demo Preview</a></li>
           <li><a href="/team.php" class="hover:underline">Our Team</a></li>
           <li><a href="/login.php" class="hover:underline">Client Login</a></li>
           <li><a href="/admin/login.php" class="hover:underline">Admin Login</a></li>
@@ -119,3 +118,8 @@ $ft_socials = array_filter($ft_socials, fn($url) => $url !== '' && $url !== '#')
   <script src="/assets/js/aa-analytics.js?v=1" defer></script>
 </body>
 </html>
+<div class="text-center py-3 text-xs opacity-85">
+  <a href="tel:+919257796174" class="underline hover:opacity-100">Call +91-9257796174</a>
+  <span class="mx-2">·</span>
+  <span>Mon–Sat, 10:00–19:00 IST</span>
+</div>

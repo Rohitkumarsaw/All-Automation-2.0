@@ -46,8 +46,10 @@ $PAGE_TITLE = 'Admin Login — ' . $SITE_NAME;
   <script src="https://cdn.tailwindcss.com"></script>
   <script>tailwind.config = { darkMode: "class" };</script>
   <link rel="stylesheet" href="/assets/css/style.css?v=1797664087">
-  <link rel="icon" type="image/png" href="/assets/img/favicon.png?v=emblem1">
-  <link rel="shortcut icon" type="image/png" href="/assets/img/favicon.png?v=emblem1">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <link rel="stylesheet" href="/assets/css/premium-dark.css?v=1797667974">
   <link rel="stylesheet" href="/assets/css/premium-light.css?v=1797668056">
 <link rel="stylesheet" href="/assets/css/aa-master-theme.css?v=91">

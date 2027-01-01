@@ -34,6 +34,14 @@ $schemaGraph = [
             'url' => 'https://allautomation.in',
             'email' => 'contact@allautomation.in',
             'telephone' => '+91-9257796174',
+        'openingHoursSpecification' => [
+            [
+                '@type' => 'OpeningHoursSpecification',
+                'dayOfWeek' => ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+                'opens' => '10:00',
+                'closes' => '19:00',
+            ],
+        ],
             'founder' => ['@id' => 'https://allautomation.in/#founder'],
             'manager' => [
                 '@type' => 'Person',
@@ -70,36 +78,6 @@ $schemaGraph = [
                 ]
             ],
             'sameAs' => $orgSameAs
-        ],
-        [
-            '@type' => 'FAQPage',
-            '@id' => 'https://allautomation.in/#faq',
-            'mainEntity' => [
-                [
-                    '@type' => 'Question',
-                    'name' => 'Who builds custom apps and automation systems in Patna and India?',
-                    'acceptedAnswer' => [
-                        '@type' => 'Answer',
-                        'text' => 'ALL AUTOMATION, founded by Raju Mehra, builds custom web applications, mobile apps, AI agents, and business workflow automation systems for companies in Patna, Bihar, across India, and globally.'
-                    ]
-                ],
-                [
-                    '@type' => 'Question',
-                    'name' => 'How is ALL AUTOMATION different from freelancers and legacy agencies?',
-                    'acceptedAnswer' => [
-                        '@type' => 'Answer',
-                        'text' => 'Unlike freelancers with limited bandwidth or slow legacy agencies with high overhead, ALL AUTOMATION combines senior engineering speed, direct founder oversight, AI-first architecture, and transparent pricing.'
-                    ]
-                ],
-                [
-                    '@type' => 'Question',
-                    'name' => 'How can I contact ALL AUTOMATION for a project?',
-                    'acceptedAnswer' => [
-                        '@type' => 'Answer',
-                        'text' => 'You can reach ALL AUTOMATION directly via email at contact@allautomation.in, WhatsApp at +91 9257796174, or explore services and domains at https://allautomation.in.'
-                    ]
-                ]
-            ]
         ]
     ]
 ];

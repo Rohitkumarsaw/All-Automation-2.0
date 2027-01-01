@@ -1937,3 +1937,7 @@ $aa_c_call     = function_exists("get_setting") ? get_setting("contact_call_text
   }, true);
 })();
 </script>
+
+<?php include_once __DIR__ . "/includes/services-comparison-block.php"; ?>
+<?php include_once __DIR__ . "/includes/voice-answers-block.php"; ?>
+<?php include_once __DIR__ . "/includes/faq-block.php"; ?>

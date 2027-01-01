@@ -13,8 +13,10 @@ $currentAdminPage = basename($_SERVER['SCRIPT_NAME'] ?? '');
   <script src="https://cdn.tailwindcss.com"></script>
   <script>tailwind.config = { darkMode: 'class' };</script>
   <link rel="stylesheet" href="/assets/css/style.css?v=<?= @filemtime(__DIR__ . "/../assets/css/style.css") ?: time() ?>">
-    <link rel="icon" type="image/png" href="/assets/img/favicon.png?v=emblem1">
-  <link rel="shortcut icon" type="image/png" href="/assets/img/favicon.png?v=emblem1">
+  <link rel="icon" type="image/x-icon" href="/favicon.ico">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/assets/css/aa-master-theme.css?v=<?= @filemtime(__DIR__ . "/../assets/css/aa-master-theme.css") ?: time() ?>">
 <script src="/assets/js/star-rain.js?v=<?= @filemtime(__DIR__ . "/../assets/js/star-rain.js") ?: time() ?>" defer></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">

@@ -41,6 +41,7 @@ $currentAdminPage = basename($_SERVER['SCRIPT_NAME'] ?? '');
       <a href="/admin/messages.php" class="<?= $currentAdminPage==='messages.php'?'text-white':'' ?> hover:opacity-80">Messages</a>
       <a href="/admin/projects.php" class="<?= $currentAdminPage==='projects.php'?'text-white':'' ?> hover:opacity-80">Projects</a>
       <a href="/admin/works.php">Our Works</a>
+      <a href="/admin/feedbacks.php" class="<?= $currentAdminPage==='feedbacks.php'?'text-white':'' ?> hover:opacity-80">Feedbacks</a>
       <a href="/admin/invoices.php" class="<?= $currentAdminPage==='invoices.php'?'text-white':'' ?> hover:opacity-80">Invoices</a>
       <a href="/admin/services.php" class="block py-1.5">Services</a>
     <a href="/admin/faqs.php" class="block py-1.5">FAQs</a>
@@ -81,6 +82,7 @@ $currentAdminPage = basename($_SERVER['SCRIPT_NAME'] ?? '');
       <a href="/admin/messages.php" style="padding:9px;border-radius:10px;text-decoration:none;display:block;">Messages</a>
       <a href="/admin/projects.php" style="padding:9px;border-radius:10px;text-decoration:none;display:block;">Projects</a>
       <a href="/admin/works.php" style="padding:9px;border-radius:10px;text-decoration:none;display:block;">Our Works</a>
+      <a href="/admin/feedbacks.php" style="padding:9px;border-radius:10px;text-decoration:none;display:block;">Feedbacks</a>
       <a href="/admin/invoices.php" style="padding:9px;border-radius:10px;text-decoration:none;display:block;">Invoices</a>
       <a href="/admin/services.php" style="padding:9px;border-radius:10px;text-decoration:none;display:block;">Services</a>
       <a href="/admin/faqs.php" style="padding:9px;border-radius:10px;text-decoration:none;display:block;">FAQs</a>

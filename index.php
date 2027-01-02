@@ -1726,6 +1726,7 @@ $aa_c_sla      = function_exists("get_setting") ? get_setting("contact_sla", "Us
 $aa_c_ig       = ltrim(function_exists("get_setting") ? get_setting("social_instagram_handle", "alpha_anylist") : "alpha_anylist", "@");
 $aa_c_call     = function_exists("get_setting") ? get_setting("contact_call_text", "Share your project requirements and receive a free technical roadmap.") : "Share your project requirements and receive a free technical roadmap.";
 ?>
+<?php include_once __DIR__ . '/includes/feedback_section.php'; ?>
 <section id="contact" class="aa-contact-section" aria-label="Contact Us">
   <div class="aa-contact-container">
     <div class="aa-contact-header">

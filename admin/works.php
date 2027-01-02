@@ -1,5 +1,6 @@
 <?php
 require_once __DIR__ . '/../config/config.php';
+requireAdmin();
 
 
 // Ensure table exists (auto-setup so no manual SQL import needed)

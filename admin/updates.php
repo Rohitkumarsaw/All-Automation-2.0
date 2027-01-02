@@ -3,13 +3,25 @@ require_once __DIR__ . '/../config/config.php';
 requireAdmin();
 
 $currentVersion = 'v2.2.0';
-$releaseDate = '1 January 2027';
+$releaseDate = '2 January 2027';
 
 $changelog = [
     [
+        'version' => 'v2.2.1',
+        'date' => '2 January 2027',
+        'tag' => 'Latest',
+        'title' => 'Customer Feedback Section, All-Device Nav & Read-Only Admin Inbox',
+        'changes' => [
+            'Added homepage Feedback & Feature Suggestions section (#feedback) above Contact Us with pure white card styling and no visible honeypot field.',
+            'Added api/submit_feedback.php with CSRF verification, validation, and MySQL feedbacks table persistence.',
+            'Added Feedback link in desktop header and mobile navigation across public and admin layouts.',
+            'Added simplified read-only admin/feedbacks.php inbox with delete support and no overflow.'
+        ]
+    ],
+    [
         'version' => 'v2.2.0',
         'date' => '1 January 2027',
-        'tag' => 'Latest',
+        'tag' => 'Release',
         'title' => 'SEO Schema, DB-Driven Our Works Grid & Navigation Order',
         'changes' => [
             'Removed stray ">" character leaking above the header and cleaned duplicate id="hero" on the home section.',

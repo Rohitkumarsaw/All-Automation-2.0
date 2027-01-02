@@ -3,6 +3,8 @@ declare(strict_types=1);
 require_once __DIR__ . '/../config/config.php';
 requireAdmin();
 
+$currentAdminPage = 'feedbacks.php';
+
 $pdo->exec("
     CREATE TABLE IF NOT EXISTS feedbacks (
         id INT AUTO_INCREMENT PRIMARY KEY,
@@ -23,106 +25,74 @@ $msg = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (function_exists('verifyCsrfToken') && !verifyCsrfToken($_POST['csrf_token'] ?? '')) {
         $msg = 'Invalid CSRF token.';
-    } else {
-        $action = (string)($_POST['action'] ?? '');
+    } elseif (($_POST['action'] ?? '') === 'delete') {
         $id = (int)($_POST['id'] ?? 0);
-        if ($id > 0 && $action === 'delete') {
+        if ($id > 0) {
             $stmt = $pdo->prepare("DELETE FROM feedbacks WHERE id = ?");
             $stmt->execute([$id]);
             $msg = 'Feedback deleted.';
-        } elseif ($id > 0 && $action === 'update') {
-            $status = (string)($_POST['status'] ?? 'new');
-            $allowed = ['new', 'reviewed', 'planned', 'done'];
-            if (!in_array($status, $allowed, true)) {
-                $status = 'new';
-            }
-            $note = trim((string)($_POST['admin_note'] ?? ''));
-            $stmt = $pdo->prepare("UPDATE feedbacks SET status = ?, admin_note = ? WHERE id = ?");
-            $stmt->execute([$status, $note !== '' ? $note : null, $id]);
-            $msg = 'Feedback updated.';
         }
     }
 }
 
-$filterStatus = (string)($_GET['status'] ?? 'all');
-$allowedFilter = ['all', 'new', 'reviewed', 'planned', 'done'];
-if (!in_array($filterStatus, $allowedFilter, true)) {
-    $filterStatus = 'all';
-}
-
-if ($filterStatus === 'all') {
-    $rows = $pdo->query("SELECT * FROM feedbacks ORDER BY created_at DESC, id DESC")->fetchAll(PDO::FETCH_ASSOC);
-} else {
-    $stmt = $pdo->prepare("SELECT * FROM feedbacks WHERE status = ? ORDER BY created_at DESC, id DESC");
-    $stmt->execute([$filterStatus]);
-    $rows = $stmt->fetchAll(PDO::FETCH_ASSOC);
-}
+$rows = $pdo->query("SELECT id, name, email, type, rating, message, created_at FROM feedbacks ORDER BY created_at DESC, id DESC")->fetchAll(PDO::FETCH_ASSOC);
 
 $csrfToken = function_exists('csrfToken') ? csrfToken() : (string)($_SESSION['csrf_token'] ?? '');
-$PAGE_TITLE = 'Customer Feedback — ' . $SITE_NAME;
+$PAGE_TITLE = 'Customer Feedback — ' . ($SITE_NAME ?? 'All Automation');
 require_once __DIR__ . '/../includes/admin_header.php';
 ?>
-<section class="max-w-6xl mx-auto px-4 sm:px-6 py-10 space-y-6">
-  <div class="flex flex-wrap items-center justify-between gap-4">
+<section style="max-width:1120px;margin:0 auto;padding:36px 16px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;">
+  <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px;">
     <div>
-      <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">Customer Feedback &amp; Suggestions</h1>
-      <p class="text-sm text-muted mt-1">Review incoming suggestions, track roadmap status, and add internal notes.</p>
+      <h1 style="margin:0;font-size:28px;font-weight:700;">Customer Feedback &amp; Suggestions</h1>
+      <p style="margin:4px 0 0;font-size:14px;opacity:0.75;">Read-only inbox of incoming suggestions and feedback.</p>
     </div>
-    <div class="flex flex-wrap gap-2 text-xs">
-      <?php foreach ($allowedFilter as $st): ?>
-        <a href="?status=<?= urlencode($st) ?>" class="px-3 py-1.5 rounded-full <?= $filterStatus === $st ? 'btn-primary' : 'liquid-glass' ?>">
-          <?= ucfirst($st) ?>
-        </a>
-      <?php endforeach; ?>
-    </div>
+    <span style="font-size:13px;padding:6px 12px;border-radius:999px;border:1px solid rgba(15,23,42,0.15);">
+      Total: <?= count($rows) ?>
+    </span>
   </div>
 
   <?php if ($msg !== ''): ?>
-    <div class="liquid-glass rounded-2xl px-4 py-3 text-sm font-medium border border-cyan-500/40">
+    <div style="margin-bottom:16px;padding:12px 16px;border-radius:14px;border:1px solid rgba(8,145,178,0.35);font-size:14px;">
       <?= htmlspecialchars($msg, ENT_QUOTES, 'UTF-8') ?>
     </div>
   <?php endif; ?>
 
   <?php if (empty($rows)): ?>
-    <div class="liquid-glass rounded-2xl p-8 text-center text-sm text-muted">
-      No feedback entries in this filter yet.
+    <div style="padding:32px;border-radius:20px;border:1px solid rgba(15,23,42,0.14);text-align:center;opacity:0.75;">
+      No feedback entries yet.
     </div>
   <?php else: ?>
-    <div class="space-y-4">
+    <div style="display:flex;flex-direction:column;gap:14px;">
       <?php foreach ($rows as $r): ?>
-        <article class="liquid-glass rounded-2xl p-5 border border-white/10 space-y-3">
-          <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
-            <div class="flex flex-wrap items-center gap-2">
-              <span class="font-bold text-sm"><?= htmlspecialchars((string)$r['name'], ENT_QUOTES, 'UTF-8') ?></span>
+        <article style="padding:20px;border-radius:20px;border:1px solid rgba(15,23,42,0.14);background:#ffffff;color:#0f172a;">
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;font-size:13px;">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
+              <strong style="font-size:15px;"><?= htmlspecialchars((string)$r['name'], ENT_QUOTES, 'UTF-8') ?></strong>
               <?php if (!empty($r['email'])): ?>
-                <span class="text-muted">· <?= htmlspecialchars((string)$r['email'], ENT_QUOTES, 'UTF-8') ?></span>
+                <span style="opacity:0.7;">&middot; <?= htmlspecialchars((string)$r['email'], ENT_QUOTES, 'UTF-8') ?></span>
               <?php endif; ?>
-              <span class="px-2 py-0.5 rounded bg-cyan-500/15 text-cyan-400 font-semibold">
+              <span style="padding:2px 8px;border-radius:999px;background:rgba(8,145,178,0.12);color:#0e7490;font-weight:600;">
                 <?= htmlspecialchars((string)$r['type'], ENT_QUOTES, 'UTF-8') ?>
               </span>
-              <span class="px-2 py-0.5 rounded bg-amber-500/15 text-amber-400 font-semibold">
-                <?= (int)$r['rating'] ?> ★
+              <span style="padding:2px 8px;border-radius:999px;background:rgba(245,158,11,0.15);color:#b45309;font-weight:600;">
+                <?= (int)$r['rating'] ?> &#9733;
               </span>
             </div>
-            <span class="text-muted"><?= htmlspecialchars((string)$r['created_at'], ENT_QUOTES, 'UTF-8') ?></span>
+            <span style="opacity:0.7;"><?= htmlspecialchars((string)$r['created_at'], ENT_QUOTES, 'UTF-8') ?></span>
           </div>
 
-          <p class="text-sm leading-relaxed whitespace-pre-line"><?= htmlspecialchars((string)$r['message'], ENT_QUOTES, 'UTF-8') ?></p>
+          <p style="margin:0 0 14px;font-size:14px;line-height:1.6;white-space:pre-line;">
+            <?= htmlspecialchars((string)$r['message'], ENT_QUOTES, 'UTF-8') ?>
+          </p>
 
-          <form method="POST" class="flex flex-col sm:flex-row gap-2 pt-2 border-t border-white/10">
+          <form method="POST" style="margin:0;display:flex;justify-content:flex-end;">
             <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrfToken, ENT_QUOTES, 'UTF-8') ?>">
             <input type="hidden" name="id" value="<?= (int)$r['id'] ?>">
-            <select name="status" class="input-glass rounded-xl px-3 py-2 text-xs">
-              <?php foreach (['new', 'reviewed', 'planned', 'done'] as $st): ?>
-                <option value="<?= $st ?>" <?= $r['status'] === $st ? 'selected' : '' ?>><?= ucfirst($st) ?></option>
-              <?php endforeach; ?>
-            </select>
-            <input type="text" name="admin_note" value="<?= htmlspecialchars((string)($r['admin_note'] ?? ''), ENT_QUOTES, 'UTF-8') ?>"
-                   placeholder="Internal roadmap / improvement note..."
-                   class="input-glass flex-1 rounded-xl px-3 py-2 text-xs">
-            <button type="submit" name="action" value="update" class="btn-primary px-4 py-2 rounded-xl text-xs font-semibold">Save</button>
             <button type="submit" name="action" value="delete" onclick="return confirm('Delete this feedback?')"
-                    class="px-4 py-2 rounded-xl text-xs font-semibold bg-rose-500/20 text-rose-300 border border-rose-500/30">Delete</button>
+                    style="padding:7px 14px;border-radius:10px;border:1px solid rgba(225,29,72,0.3);background:rgba(225,29,72,0.1);color:#be123c;font-size:12px;font-weight:600;cursor:pointer;">
+              Delete
+            </button>
           </form>
         </article>
       <?php endforeach; ?>

@@ -1111,7 +1111,7 @@ require_once __DIR__ . '/includes/header.php';
           <label for="lead-budget" class="block text-xs font-medium text-slate-300">Budget Range</label>
           <select id="lead-budget" class="w-full rounded-xl bg-slate-950/70 border border-white/15 px-4 py-3 text-sm text-white focus:border-cyan-400 focus:outline-none">
             <option value="Under ₹50K">Under ₹50K (~0)</option>
-            <option value="₹50K – ₹1.5L" selected>₹50K – ₹1.5L (~0 – <section id="pricing" class="relative max-w-7xl mx-auto px-4 sm:px-6 py-16 space-y-10">
+            <option value="₹50K – ₹1.5L" selected>₹50K – ₹1.5L</option>
   <div class="text-center max-w-3xl mx-auto space-y-3">
     <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium bg-white/5 border border-white/10 text-purple-300">
       Service Models
@@ -1205,7 +1205,7 @@ require_once __DIR__ . '/includes/header.php';
 
   </div>
 </section>.8K)</option>
-            <option value="₹1.5L – ₹5L">₹1.5L – ₹5L (~<section id="pricing" class="relative max-w-7xl mx-auto px-4 sm:px-6 py-16 space-y-10">
+            <option value="₹1.5L – ₹5L">₹1.5L – ₹5L</option>
   <div class="text-center max-w-3xl mx-auto space-y-3">
     <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium bg-white/5 border border-white/10 text-purple-300">
       Service Models

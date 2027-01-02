@@ -79,6 +79,7 @@ $seo_location  = function_exists("get_setting") ? get_setting("location", "Patna
       <a href="/roi.php" class="hover:opacity-80">ROI Calculator</a>
       <a href="/index.php#faq" class="hover:opacity-80">FAQ</a>
       <a href="/about.php" class="hover:opacity-80">About</a>
+      <a href="/index.php#feedback" class="hover:opacity-80 whitespace-nowrap">Feedback</a>
       <a href="/index.php#contact" class="hover:opacity-80">Contact</a>
     </nav>
 
@@ -116,6 +117,7 @@ $seo_location  = function_exists("get_setting") ? get_setting("location", "Patna
       <a href="/roi.php" onclick="window.aaToggleMobileMenu()" style="padding:10px;border-radius:10px;text-decoration:none;display:block;">ROI Calculator</a>
       <a href="/index.php#faq" onclick="window.aaToggleMobileMenu()" style="padding:10px;border-radius:10px;text-decoration:none;display:block;">FAQ</a>
       <a href="/about.php" onclick="window.aaToggleMobileMenu()" style="padding:10px;border-radius:10px;text-decoration:none;display:block;">About</a>
+      <a href="/index.php#feedback" onclick="window.aaToggleMobileMenu()" style="padding:10px;border-radius:10px;text-decoration:none;display:block;">Feedback</a>
       <a href="/index.php#contact" onclick="window.aaToggleMobileMenu()" style="padding:10px;border-radius:10px;text-decoration:none;display:block;">Contact</a>
     </nav>
     <div style="padding-top:12px;margin-top:8px;border-top:1px solid #e2e8f0;">
